@@ -9,10 +9,15 @@ export default function Problem() {
           <p>{problemCopy.description}</p>
         </div>
         <ul className="problem-list">
-          {problems.map((problem) => (
+          {problems.map((problem, index) => (
             <li key={problem.title}>
-              <h3>{problem.title}</h3>
-              <p>{problem.text}</p>
+              <span className="problem-list__number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>{problem.title}</h3>
+                <p>{problem.text}</p>
+              </div>
             </li>
           ))}
         </ul>
