@@ -19,10 +19,6 @@ body {
   overflow-x: clip;
 }
 
-body.menu-open {
-  overflow: hidden;
-}
-
 body,
 button,
 a {
@@ -167,6 +163,8 @@ p {
   color: var(--text-muted);
 }
 
+
+
 .section-heading {
   display: flex;
   max-width: 34rem;
@@ -242,14 +240,19 @@ p {
 .stat {
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: var(--fs-title-1);
+  font-size: var(--fs-title-2);
   font-weight: var(--fw-display-heavy);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
+/* The typography system sets the customer count at display-2, weight 900. */
+.stat--lead {
+  font-size: var(--fs-display-2);
+}
+
 /* ------------------------------------------------------------------ */
-/* Buttons: one pill shape, three heights, gold reserved for booking  */
+/* Buttons: one pill shape, one height (compact in the header)        */
 /* ------------------------------------------------------------------ */
 
 .button {
@@ -401,7 +404,7 @@ p {
 }
 
 /* ------------------------------------------------------------------ */
-/* App store links                                                     */
+/* App store links: official artwork, never recoloured                */
 /* ------------------------------------------------------------------ */
 
 .store-links {
@@ -412,55 +415,24 @@ p {
 
 .store-link {
   display: inline-flex;
-  min-width: 168px;
-  min-height: var(--control-md);
+  min-height: var(--control-sm);
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-tile);
-  text-align: left;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  border-radius: var(--radius-control);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.store-link img {
+  width: auto;
+  height: var(--control-sm);
 }
 
 .store-link:hover {
-  border-color: var(--border-brand-full);
-  background: var(--fill-subtle);
+  opacity: 0.86;
+  transform: translateY(-2px);
 }
 
 .store-link:active {
-  transform: translateY(1px);
-}
-
-.store-link:focus-visible {
-  border-radius: var(--radius-tile);
-}
-
-.store-link__mark {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-}
-
-.store-link small,
-.store-link strong {
-  display: block;
-  line-height: 1.2;
-}
-
-.store-link small {
-  color: var(--text-tertiary);
-  font-size: var(--fs-caption);
-}
-
-.store-link strong {
-  color: var(--text-primary);
-  font-size: var(--fs-body-sm);
-  font-weight: var(--fw-semibold);
+  transform: translateY(0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -525,6 +497,12 @@ p {
 
 @keyframes enter-fade {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes leave-fade {
+  to {
     opacity: 0;
   }
 }

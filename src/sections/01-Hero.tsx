@@ -1,8 +1,8 @@
-import { Icon } from '../components/Icon'
+import { BookingLink } from '../components/BookingLink'
 import { Photo } from '../components/Photo'
 import { pageCopy } from '../data/content'
 import { photos } from '../data/images'
-import { bookingUrl } from '../data/site'
+import { appStoreUrl, playStoreUrl } from '../data/site'
 
 export default function Hero() {
   const copy = pageCopy.hero
@@ -31,17 +31,20 @@ export default function Hero() {
             {copy.description} <strong>{copy.startingPrice}</strong>
           </p>
           <div className="hero__actions">
-            <a className="button button--gold hero__cta" href={bookingUrl} data-primary-cta>
-              {copy.bookingAction}
-              <Icon name="arrow" />
-            </a>
+            <BookingLink className="hero__cta" watched />
             <p className="hero__proof">{copy.proofLine}</p>
+            <p className="hero__apps">
+              {copy.appsPrefix}{' '}
+              <a href={appStoreUrl}>{pageCopy.storeLinks.appStoreShort}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={playStoreUrl}>{pageCopy.storeLinks.playStoreShort}</a>
+            </p>
           </div>
         </div>
         <dl className="hero__facts" aria-label={copy.factsLabel}>
           {copy.facts.map((fact) => (
             <div className="hero__fact" key={fact.label}>
-              <dt>{fact.label}</dt>
+              <dt>{fact.href ? <a href={fact.href}>{fact.label}</a> : fact.label}</dt>
               <dd>
                 <span className="hero__fact-value">{fact.value}</span>
                 {fact.unit && <span className="hero__fact-unit"> {fact.unit}</span>}

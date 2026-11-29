@@ -2,7 +2,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
 import { faqs } from './src/data/faqs.ts'
-import { claims } from './src/data/claims.ts'
 import { cities } from './src/data/cities.ts'
 import { email, instagramUrl, linkedinUrl, phone, siteUrl } from './src/data/site.ts'
 
@@ -24,11 +23,12 @@ function structuredData(): Plugin {
     areaServed: cities.map((city) => ({ '@type': 'City', name: city.name })),
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: phone.replaceAll(' ', '-'),
-      contactType: 'customer support',
+      telephone: phone,
+      email,
+      contactType: 'customer service',
       areaServed: 'IN',
-      availableLanguage: ['en', 'hi'],
-      hoursAvailable: claims.bookingWindow,
+      // "Available 8 AM – 11 PM" as published; no days of the week are claimed.
+      hoursAvailable: { '@type': 'OpeningHoursSpecification', opens: '08:00', closes: '23:00' },
     },
   }
   const faqPage = {

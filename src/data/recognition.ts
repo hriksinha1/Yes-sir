@@ -1,20 +1,14 @@
-// Both article URLs match the press links on https://yes-sir.in (checked 29 Nov 2026).
-// Other recognition artwork (DPIIT, BBC, EIILM, KVARYS) stays out until docs/OPEN_QUESTIONS.md is answered.
+// Both article URLs match the press links on https://yes-sir.in (checked 29 Nov 2026). They are cited
+// by name in the page's own type: the supplied ANI artwork was illegible at strip size.
+// The live site's DPIIT, BBC and EIILM logos link only to those organisations' home pages, not to
+// coverage of Yes Sir, so they stay out (docs/OPEN_QUESTIONS.md).
 export const recognition = [
   {
     name: 'Business Standard',
-    image: '/images/press-business-standard.webp',
-    width: 240,
-    height: 169,
     href: 'https://www.business-standard.com/content/press-releases-ani/kolkata-s-startup-yes-sir-secures-funding-to-expand-men-only-at-home-massage-grooming-services-across-india-126031000644_1.html',
-    label: 'Read the Business Standard article about Yes Sir',
   },
   {
     name: 'ANI News',
-    image: '/images/press-ani.webp',
-    width: 240,
-    height: 67,
     href: 'https://www.aninews.in/news/business/kolkatas-startup-yes-sir-secures-funding-to-expand-men-only-at-home-massage-amp-grooming-services-across-india20260310124027/',
-    label: 'Read the ANI News article about Yes Sir',
   },
 ]

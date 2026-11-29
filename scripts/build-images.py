@@ -11,6 +11,7 @@ Requires Pillow. Output names are <name>-<width>.webp, so `srcset` can list the
 widths that exist. Widths never exceed the source width (no upscaling).
 """
 
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -42,8 +43,8 @@ MARKS = (
     ("trust-badge-1.png", "badge-privacy", 160),
     ("trust-badge-2.png", "badge-lgbtq", 160),
     ("trust-badge-3.png", "badge-certified", 160),
-    ("award-business-standard.png", "press-business-standard", 240),
-    ("award-ani.png", "press-ani", 240),
+    # Google's official "Get it on Google Play" badge, trimmed of its built-in clear space (3x for retina).
+    ("badge-google-play.png", "store-google-play", 444),
 )
 
 
@@ -84,7 +85,7 @@ def build_icons() -> None:
     logo = logo.crop(logo.getbbox())
     # The yellow 'YES' sits in the left 47% and the top 72% of the trimmed wordmark.
     mark = logo.crop((0, 0, round(logo.width * 0.47), round(logo.height * 0.72)))
-    for size, name in ((32, "favicon-32.png"), (180, "apple-touch-icon.png"), (512, "icon-512.png")):
+    for size, name in ((32, "favicon-32.png"), (180, "apple-touch-icon.png")):
         canvas = Image.new("RGBA", (size, size), (0, 0, 0, 255))
         inner = round(size * 0.84)
         fitted = mark.copy()
@@ -92,6 +93,17 @@ def build_icons() -> None:
         canvas.alpha_composite(fitted, ((size - fitted.width) // 2, (size - fitted.height) // 2))
         canvas.convert("RGB").save(OUTPUT / name, optimize=True)
         print(f"public/images/{name}")
+
+
+def build_exact_copies() -> None:
+    """Artwork that must not be redrawn or recompressed."""
+    # Apple's official "Download on the App Store" badge, byte for byte.
+    shutil.copyfile(SOURCE / "badge-app-store.svg", OUTPUT / "store-app-store.svg")
+    print("public/images/store-app-store.svg")
+    # The business's WhatsApp QR, re-saved losslessly. Verified to decode to wa.me/919147212865?text=Hi.
+    qr = Image.open(SOURCE / "whatsapp-qr.jpg").convert("L")
+    qr.save(OUTPUT / "whatsapp-qr.png", optimize=True)
+    print("public/images/whatsapp-qr.png")
 
 
 def build_share_image() -> None:
@@ -112,4 +124,5 @@ if __name__ == "__main__":
     build_photos()
     build_marks()
     build_icons()
+    build_exact_copies()
     build_share_image()

@@ -1,7 +1,8 @@
-import { Icon } from '../components/Icon'
+import { ArrowUpRight } from 'lucide-react'
+import { BookingLink } from '../components/BookingLink'
 import { SectionHeading } from '../components/SectionHeading'
 import { pageCopy } from '../data/content'
-import { bookingUrl, siteUrl } from '../data/site'
+import { siteUrl } from '../data/site'
 
 export default function HowItWorks() {
   const copy = pageCopy.steps
@@ -27,13 +28,10 @@ export default function HowItWorks() {
         <div className="steps-footer">
           <p className="steps-footer__outcome">{copy.outcome}</p>
           <div className="steps-footer__actions">
-            <a className="button button--gold" href={bookingUrl} data-primary-cta>
-              {copy.bookingAction}
-              <Icon name="arrow" />
-            </a>
+            <BookingLink watched />
             <a className="text-link" href={`${siteUrl}/how-it-works`}>
               {copy.link}
-              <Icon name="arrow-up-right" size={18} />
+              <ArrowUpRight aria-hidden="true" size={18} />
             </a>
           </div>
         </div>

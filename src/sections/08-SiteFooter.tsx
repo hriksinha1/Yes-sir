@@ -1,5 +1,5 @@
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { ExternalLink } from '../components/ExternalLink'
-import { Icon } from '../components/Icon'
 import { StoreLinks } from '../components/StoreLinks'
 import { pageCopy } from '../data/content'
 import { cities } from '../data/cities'
@@ -41,14 +41,19 @@ export default function SiteFooter() {
             <li><ExternalLink href={whatsappUrl}>{pageCopy.contact.whatsappValue}</ExternalLink></li>
           </ul>
           <p className="footer-title footer-title--spaced">{copy.followUs}</p>
-          <div className="social-links">
-            <ExternalLink href={instagramUrl} className="icon-button" aria-label={copy.instagram}>
-              <Icon name="instagram" />
-            </ExternalLink>
-            <ExternalLink href={linkedinUrl} className="icon-button" aria-label={copy.linkedin}>
-              <Icon name="linkedin" />
-            </ExternalLink>
-          </div>
+          {/* Names in type rather than drawn marks: no approximation of either company's logo. */}
+          <ul>
+            <li>
+              <ExternalLink href={instagramUrl}>
+                {copy.instagram} <ArrowUpRight aria-hidden="true" size={14} />
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={linkedinUrl}>
+                {copy.linkedin} <ArrowUpRight aria-hidden="true" size={14} />
+              </ExternalLink>
+            </li>
+          </ul>
         </nav>
         <nav className="footer-group footer-group--cities" aria-label={copy.serve}>
           <p className="footer-title">{copy.serve}</p>
@@ -81,7 +86,7 @@ export default function SiteFooter() {
         <p>{copy.copyright}</p>
         <a href="#top">
           {copy.backToTop}
-          <Icon name="arrow-up" size={16} />
+          <ArrowUp aria-hidden="true" size={16} />
         </a>
       </div>
     </footer>

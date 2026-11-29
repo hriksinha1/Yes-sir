@@ -1,3 +1,5 @@
+import { formatRupees, lowestRate, otherRate } from './cities'
+
 // Each pillar answers the problem with the same index in problems.ts.
 export const pillars = [
   {
@@ -14,7 +16,7 @@ export const pillars = [
   {
     icon: 'receipt',
     title: 'Clear pricing',
-    description: 'From ₹999+GST in Kolkata, ₹1,599+GST elsewhere. No hidden charges.',
+    description: `From ${formatRupees(lowestRate)}+GST in Kolkata, ${formatRupees(otherRate)}+GST elsewhere. No hidden charges.`,
   },
   {
     icon: 'clock',

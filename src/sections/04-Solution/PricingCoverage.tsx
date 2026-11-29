@@ -1,38 +1,41 @@
 import { useState } from 'react'
-import { Icon } from '../../components/Icon'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { SectionHeading } from '../../components/SectionHeading'
 import { pageCopy } from '../../data/content'
-import { cities } from '../../data/cities'
+import { cities, formatRupees, rateTiers } from '../../data/cities'
 import { cityPageUrl } from '../../data/site'
 
 export default function PricingCoverage() {
   const copy = pageCopy.pricing
   const [selectedCitySlug, setSelectedCitySlug] = useState('')
   const selectedCity = cities.find((city) => city.slug === selectedCitySlug)
-  const kolkataSelected = selectedCity?.slug === 'kolkata'
 
   return (
     <section className="pricing-section section" id="pricing" aria-labelledby="pricing-title">
       <div className="container">
         <div className="section-intro">
-          <SectionHeading id="pricing-title" className="section-heading--wide" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} />
-          <div className="section-intro__aside">
-            <p className="section-lead">{copy.description}</p>
-          </div>
+          <SectionHeading
+            id="pricing-title"
+            className="section-heading--wide"
+            eyebrow={copy.eyebrow}
+            title={copy.title}
+            accent={copy.titleAccent}
+          />
+          <p className="section-lead section-intro__aside">{copy.description}</p>
         </div>
         <div className="price-tiers">
-          {copy.tiers.map((tier, index) => {
-            const highlighted = selectedCity !== undefined && (index === 0) === kolkataSelected
+          {rateTiers.map((tier) => {
+            const highlighted = selectedCity?.rate === tier.rate
             return (
-              <article className={`price-tier${highlighted ? ' price-tier--selected' : ''}`} key={tier.price}>
-                <p className="price-tier__cities">{tier.cities}</p>
+              <article className={`price-tier${highlighted ? ' price-tier--selected' : ''}`} key={tier.rate}>
+                <p className="price-tier__cities">{tier.cities.map((city) => city.name).join(' · ')}</p>
                 <p className="price-tier__amount">
                   <span className="price-tier__prefix">{copy.pricePrefix}</span>
-                  <span className="price-tier__value">{tier.price}</span>
+                  <span className="price-tier__value">{formatRupees(tier.rate)}</span>
                   <span className="price-tier__unit">{copy.rateSuffix}</span>
                 </p>
                 <p className="price-tier__note">
-                  {copy.gst} · {tier.note}
+                  {copy.gst} · {copy.tierNote}
                 </p>
               </article>
             )
@@ -55,11 +58,19 @@ export default function PricingCoverage() {
                   </option>
                 ))}
               </select>
-              <Icon name="chevron" size={18} />
+              <ChevronDown aria-hidden="true" size={18} />
             </div>
             <p className="city-check__status" id="city-price-status" role="status">
-              {selectedCity ? copy.selectedRate(selectedCity.name, selectedCity.price) : copy.selectedPrompt}
+              {selectedCity
+                ? copy.selectedRate(selectedCity.name, formatRupees(selectedCity.rate))
+                : copy.selectedPrompt}
             </p>
+            {selectedCity && (
+              <a className="text-link city-check__link" href={cityPageUrl(selectedCity.slug)}>
+                {copy.cityPageLink(selectedCity.name)}
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
+            )}
             <p className="city-check__note">{copy.priceNote}</p>
           </div>
         </div>
@@ -75,9 +86,9 @@ export default function PricingCoverage() {
                 >
                   <span className="city-link__name">{city.name}</span>
                   <span className="city-link__rate">
-                    {pageCopy.cities.ratePrefix} {city.price} {pageCopy.cities.rateSuffix}
+                    {pageCopy.cities.ratePrefix} {formatRupees(city.rate)} {pageCopy.cities.rateSuffix}
                   </span>
-                  <Icon name="arrow-up-right" size={18} />
+                  <ArrowUpRight aria-hidden="true" size={18} />
                 </a>
               </li>
             ))}

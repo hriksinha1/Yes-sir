@@ -1,10 +1,11 @@
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
 import { ExternalLink } from '../components/ExternalLink'
-import { Icon, type IconName } from '../components/Icon'
 import { pageCopy } from '../data/content'
+import { marks } from '../data/images'
 import { email, emailLink, phone, phoneLink, whatsappUrl } from '../data/site'
 
 interface Option {
-  icon: IconName
+  icon: LucideIcon
   label: string
   value: string
   note: string
@@ -15,9 +16,9 @@ interface Option {
 export default function ContactOptions() {
   const copy = pageCopy.contact
   const options: Option[] = [
-    { icon: 'phone', label: copy.call, value: phone, note: copy.callNote, href: phoneLink, external: false },
-    { icon: 'chat', label: copy.whatsapp, value: copy.whatsappValue, note: copy.whatsappNote, href: whatsappUrl, external: true },
-    { icon: 'mail', label: copy.email, value: email, note: copy.emailNote, href: emailLink, external: false },
+    { icon: Phone, label: copy.call, value: phone, note: copy.callNote, href: phoneLink, external: false },
+    { icon: MessageCircle, label: copy.whatsapp, value: copy.whatsappValue, note: copy.whatsappNote, href: whatsappUrl, external: true },
+    { icon: Mail, label: copy.email, value: email, note: copy.emailNote, href: emailLink, external: false },
   ]
 
   return (
@@ -25,18 +26,17 @@ export default function ContactOptions() {
       <p className="contact-options__title">{copy.title}</p>
       <p className="contact-options__description">{copy.description}</p>
       <ul>
-        {options.map((option) => {
+        {options.map(({ icon: Icon, ...option }) => {
+          const Arrow = option.external ? ArrowUpRight : ArrowRight
           const body = (
             <>
-              <span className="contact-option__icon">
-                <Icon name={option.icon} />
-              </span>
+              <Icon className="contact-option__icon" aria-hidden="true" size={22} strokeWidth={1.5} />
               <span className="contact-option__text">
                 <span className="contact-option__label">{option.label}</span>
                 <span className="contact-option__value">{option.value}</span>
                 <span className="contact-option__note">{option.note}</span>
               </span>
-              <Icon name={option.external ? 'arrow-up-right' : 'arrow'} size={18} />
+              <Arrow className="contact-option__arrow" aria-hidden="true" size={18} />
             </>
           )
           return (
@@ -54,6 +54,17 @@ export default function ContactOptions() {
           )
         })}
       </ul>
+      {/* Only useful on a second screen, so touch devices hide it (CSS). */}
+      <figure className="contact-qr">
+        <img
+          src={marks.whatsappQr.src}
+          alt={copy.qrAlt}
+          width={marks.whatsappQr.width}
+          height={marks.whatsappQr.height}
+          loading="lazy"
+        />
+        <figcaption>{copy.qrCaption}</figcaption>
+      </figure>
     </div>
   )
 }

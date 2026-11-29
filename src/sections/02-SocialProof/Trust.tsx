@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { ExternalLink } from '../../components/ExternalLink'
 import { Photo } from '../../components/Photo'
 import { SectionHeading } from '../../components/SectionHeading'
@@ -15,13 +16,17 @@ export default function TrustSection() {
   return (
     <section className="trust-section section" id="trust" aria-labelledby="trust-title">
       <div className="container">
-        <div className="press-row">
+        <div className="press">
           <p className="eyebrow eyebrow--muted">{pageCopy.press.label}</p>
-          <ul className="press-row__list">
+          <ul className="press__list">
             {recognition.map((item) => (
               <li key={item.name}>
-                <ExternalLink href={item.href} className="press-row__link" aria-label={item.label}>
-                  <img src={item.image} alt="" width={item.width} height={item.height} loading="lazy" />
+                <ExternalLink href={item.href} className="press__link">
+                  <span className="press__name">{item.name}</span>
+                  <span className="press__more">
+                    {pageCopy.press.readMore}
+                    <ArrowUpRight aria-hidden="true" size={16} />
+                  </span>
                 </ExternalLink>
               </li>
             ))}
@@ -32,11 +37,17 @@ export default function TrustSection() {
             <Photo photo={photos.trust} sizes="(max-width: 820px) 100vw, 98vw" />
           </figure>
           <div className="trust-copy">
-            <SectionHeading id="trust-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} lead={copy.description} />
+            <SectionHeading
+              id="trust-title"
+              eyebrow={copy.eyebrow}
+              title={copy.title}
+              accent={copy.titleAccent}
+              lead={copy.description}
+            />
             <dl className="trust-stats">
               <div>
                 <dt>{copy.trustedLabel}</dt>
-                <dd className="stat">
+                <dd className="stat stat--lead">
                   {trustedMen}
                   <span className="t-accent">{claims.trustedMenPlus}</span>
                 </dd>

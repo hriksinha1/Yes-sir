@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import { Icon } from '../components/Icon'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { BookingLink } from '../components/BookingLink'
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '../components/ui/sheet'
+import { useMediaQuery } from '../components/useMediaQuery'
 import { pageCopy } from '../data/content'
 import { marks } from '../data/images'
-import { bookingUrl, headerLinks, secondaryLinks } from '../data/site'
+import { headerLinks, secondaryLinks } from '../data/site'
 
 /**
  * The header turns solid once the page scrolls. Its booking button is gold only while no other
@@ -40,109 +43,101 @@ function useHeaderState() {
   return { scrolled, ctaVisible }
 }
 
-export default function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const { scrolled, ctaVisible } = useHeaderState()
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
-  const closeMenu = () => setMenuOpen(false)
+/** The id of the navigation target crossing the middle of the screen, or '' between targets. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState('')
 
   useEffect(() => {
-    if (!menuOpen) return
-    document.body.classList.add('menu-open')
-    panelRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
+    const ids = headerLinks.map((link) => link.href.slice(1)).filter((id) => id !== 'contact')
+    const visible = new Set<string>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) =>
+          entry.isIntersecting ? visible.add(entry.target.id) : visible.delete(entry.target.id),
+        )
+        setCurrent(ids.find((id) => visible.has(id)) ?? '')
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    ids.forEach((id) => {
+      const target = document.getElementById(id)
+      if (target) observer.observe(target)
+    })
+    return () => observer.disconnect()
+  }, [])
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-        toggleRef.current?.focus()
-      }
-    }
-    const desktop = window.matchMedia('(min-width: 821px)')
-    const onResize = () => desktop.matches && setMenuOpen(false)
-    document.addEventListener('keydown', onKey)
-    desktop.addEventListener('change', onResize)
-    return () => {
-      document.body.classList.remove('menu-open')
-      document.removeEventListener('keydown', onKey)
-      desktop.removeEventListener('change', onResize)
-    }
-  }, [menuOpen])
+  return current
+}
 
-  const headerClass = [
-    'site-header',
-    scrolled || menuOpen ? 'site-header--solid' : '',
-    menuOpen ? 'site-header--open' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
+function MobileMenu() {
+  const copy = pageCopy.header
+  const [open, setOpen] = useState(false)
+  const desktop = useMediaQuery('(min-width: 821px)')
+
+  // A menu left open while the window grows past the phone and tablet range closes itself.
+  if (open && desktop) setOpen(false)
 
   return (
-    <header className={headerClass}>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger className="icon-button menu-toggle" aria-label={copy.openMenuLabel}>
+        <Menu aria-hidden="true" size={20} />
+      </SheetTrigger>
+      <SheetContent>
+        <SheetTitle className="sr-only">{copy.menuTitle}</SheetTitle>
+        <div className="container sheet__bar">
+          <img className="sheet__logo" src={marks.logo.src} width={marks.logo.width} height={marks.logo.height} alt="" />
+          <SheetClose className="icon-button" aria-label={copy.closeMenuLabel}>
+            <X aria-hidden="true" size={20} />
+          </SheetClose>
+        </div>
+        <nav className="container sheet__nav" aria-label={copy.navigationLabel}>
+          <ul className="sheet__primary">
+            {headerLinks.map((link) => (
+              <li key={link.href}>
+                <SheetClose asChild>
+                  <a href={link.href}>{link.label}</a>
+                </SheetClose>
+              </li>
+            ))}
+          </ul>
+          <p className="eyebrow sheet__label">{copy.moreLabel}</p>
+          <ul className="sheet__secondary">
+            {secondaryLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>
+                  {link.label}
+                  <ArrowUpRight aria-hidden="true" size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <BookingLink className="sheet__cta" />
+        </nav>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+export default function SiteHeader() {
+  const copy = pageCopy.header
+  const { scrolled, ctaVisible } = useHeaderState()
+  const current = useCurrentSection()
+
+  return (
+    <header className={`site-header${scrolled ? ' site-header--solid' : ''}`}>
       <div className="container site-header__inner">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label={pageCopy.header.brandLabel}>
+        <a className="brand" href="#top" aria-label={copy.brandLabel}>
           <img src={marks.logo.src} width={marks.logo.width} height={marks.logo.height} alt="" />
         </a>
-        <nav className="main-nav" aria-label={pageCopy.header.navigationLabel}>
+        <nav className="main-nav" aria-label={copy.navigationLabel}>
           {headerLinks.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a key={link.href} href={link.href} aria-current={link.href === `#${current}` ? 'location' : undefined}>
               {link.label}
             </a>
           ))}
         </nav>
-        <a
-          className={`button button--sm header-cta ${ctaVisible ? 'button--outline' : 'button--gold'}`}
-          href={bookingUrl}
-        >
-          {pageCopy.header.bookingAction}
-        </a>
-        <button
-          ref={toggleRef}
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? pageCopy.header.closeMenuLabel : pageCopy.header.openMenuLabel}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="menu-toggle__lines" aria-hidden="true">
-            <span />
-            <span />
-          </span>
-        </button>
-      </div>
-      <div
-        ref={panelRef}
-        id="mobile-navigation"
-        className="mobile-menu"
-        hidden={!menuOpen}
-      >
-        <nav className="container mobile-menu__inner" aria-label={pageCopy.header.navigationLabel}>
-          <ul className="mobile-menu__primary">
-            {headerLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="eyebrow mobile-menu__label">{pageCopy.header.moreLabel}</p>
-          <ul className="mobile-menu__secondary">
-            {secondaryLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu}>
-                  {link.label}
-                  <Icon name="arrow-up-right" size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a className="button button--gold mobile-menu__cta" href={bookingUrl} onClick={closeMenu}>
-            {pageCopy.header.bookingAction}
-            <Icon name="arrow" />
-          </a>
-        </nav>
+        <BookingLink className="header-cta" variant={ctaVisible ? 'outline' : 'gold'} size="sm" arrow={false} />
+        <MobileMenu />
       </div>
     </header>
   )

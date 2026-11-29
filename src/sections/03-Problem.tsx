@@ -1,10 +1,17 @@
-import { Icon } from '../components/Icon'
+import { Clock, Lock, ReceiptText, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
 import { pageCopy } from '../data/content'
 import { photos } from '../data/images'
 import { pillars } from '../data/pillars'
 import { problemCopy, problems } from '../data/problems'
+
+const pillarIcons: Record<(typeof pillars)[number]['icon'], LucideIcon> = {
+  'shield-check': ShieldCheck,
+  lock: Lock,
+  receipt: ReceiptText,
+  clock: Clock,
+}
 
 /** Section 3 (the worry) and 4a (the answer) side by side: each pain is paired with its pillar. */
 export default function Problem() {
@@ -14,7 +21,12 @@ export default function Problem() {
     <section className="problem-section section" id="problem" aria-labelledby="problem-title">
       <div className="container">
         <div className="problem-intro">
-          <SectionHeading id="problem-title" eyebrow={copy.eyebrow} title={problemCopy.title} lead={problemCopy.description} />
+          <SectionHeading
+            id="problem-title"
+            eyebrow={copy.eyebrow}
+            title={problemCopy.title}
+            lead={problemCopy.description}
+          />
           <figure className="problem-photo frame">
             <Photo photo={photos.problem} sizes="(max-width: 820px) 100vw, 40vw" />
           </figure>
@@ -28,6 +40,7 @@ export default function Problem() {
           <ol className="answer-table__rows">
             {problems.map((problem, index) => {
               const pillar = pillars[index]
+              const Icon = pillar ? pillarIcons[pillar.icon] : null
               return (
                 <li className="answer-row" key={problem.title}>
                   <span className="answer-row__index" aria-hidden="true">
@@ -37,11 +50,9 @@ export default function Problem() {
                     <h3>{problem.title}</h3>
                     <p>{problem.text}</p>
                   </div>
-                  {pillar && (
+                  {pillar && Icon && (
                     <div className="answer-row__answer">
-                      <span className="answer-row__icon">
-                        <Icon name={pillar.icon} size={22} />
-                      </span>
+                      <Icon className="answer-row__icon" aria-hidden="true" size={24} strokeWidth={1.5} />
                       <div>
                         <p className="answer-row__title">{pillar.title}</p>
                         <p>{pillar.description}</p>

@@ -6,6 +6,5 @@ export const claims = {
   therapistProfiles: '300+',
   firstBookingOffer: '₹100 OFF',
   bookingWindow: '8 AM – 11 PM',
-  cityCount: 10,
   replyTime: 'We reply within 60 minutes',
 }

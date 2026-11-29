@@ -1,5 +1,8 @@
 export const siteUrl = 'https://yes-sir.in'
+/** The therapist listing: the live site's own "Book Massage" navigation destination. */
 export const bookingUrl = `${siteUrl}/home`
+/** Where the live site sends "Request Callback": it asks the visitor to sign in first. */
+export const loginUrl = `${siteUrl}/login`
 
 // Phone and WhatsApp match the live site's active support record
 // (prod-backend.yes-sir.in/api/v2/support-contact/active, updated 5 Nov 2026, checked 29 Nov 2026)
@@ -42,15 +45,16 @@ export const secondaryLinks: readonly NavLink[] = [
   { label: 'Apply for jobs', href: `${siteUrl}/apply-for-jobs` },
 ]
 
+// Paths as the live site's own footer links them; the previous "-policy" paths returned 404.
 export const legalLinks: readonly NavLink[] = [
-  { label: 'How it works', href: `${siteUrl}/how-it-works` },
-  { label: 'Cancellation & refund policy', href: `${siteUrl}/cancellation-refund-policy` },
+  { label: 'Cancellation & refund policy', href: `${siteUrl}/cancellation-policy?section=7` },
   { label: 'Terms of service', href: `${siteUrl}/terms-of-service` },
-  { label: 'Privacy policy', href: `${siteUrl}/privacy-policy` },
+  { label: 'Privacy policy', href: `${siteUrl}/privacy` },
 ]
 
 export const companyLinks: readonly NavLink[] = [
   { label: 'About us', href: `${siteUrl}/about-us` },
+  { label: 'How it works', href: `${siteUrl}/how-it-works` },
   { label: 'Contact us', href: `${siteUrl}/contact-us` },
   { label: 'Blog', href: `${siteUrl}/blog` },
   { label: 'Apply for jobs', href: `${siteUrl}/apply-for-jobs` },

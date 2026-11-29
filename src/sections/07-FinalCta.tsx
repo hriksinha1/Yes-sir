@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Icon } from '../components/Icon'
+import { BookingLink } from '../components/BookingLink'
 import { Photo } from '../components/Photo'
 import { StoreLinks } from '../components/StoreLinks'
 import { claims } from '../data/claims'
 import { pageCopy } from '../data/content'
 import { photos } from '../data/images'
-import { bookingUrl } from '../data/site'
 
 /** One-tap booking on phones, hidden whenever another primary CTA or the footer is on screen. */
 function StickyBookingBar() {
@@ -24,10 +23,7 @@ function StickyBookingBar() {
 
   return (
     <div className={`sticky-booking-bar${hidden ? '' : ' sticky-booking-bar--visible'}`} aria-hidden={hidden}>
-      <a className="button button--gold" href={bookingUrl} tabIndex={hidden ? -1 : undefined}>
-        {pageCopy.finalCta.bookingAction}
-        <Icon name="arrow" />
-      </a>
+      <BookingLink tabIndex={hidden ? -1 : undefined} />
     </div>
   )
 }
@@ -48,10 +44,8 @@ export default function FinalCta() {
               {copy.title}
             </h2>
             <p className="section-lead">{copy.description}</p>
-            <a className="button button--gold" href={bookingUrl} data-primary-cta>
-              {copy.bookingAction}
-              <Icon name="arrow" />
-            </a>
+            <BookingLink watched />
+            <p className="final-cta__proof">{pageCopy.hero.proofLine}</p>
             <p className="final-cta__offer">
               {copy.offerPrefix} <strong>{claims.firstBookingOffer}</strong> {copy.offerSuffix}
             </p>

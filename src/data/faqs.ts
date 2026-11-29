@@ -1,3 +1,6 @@
+import { formatRupees, lowestRate, otherRate } from './cities'
+import { email, phone } from './site'
+
 export const faqs = [
   {
     question: 'Is the service private and safe?',
@@ -12,7 +15,7 @@ export const faqs = [
   {
     question: 'What does a session cost?',
     answer:
-      'Doorstep sessions start from ₹999+GST per hour in Kolkata and from ₹1,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and any add-ons.',
+      `Doorstep sessions start from ${formatRupees(lowestRate)}+GST per hour in Kolkata and from ${formatRupees(otherRate)}+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and any add-ons.`,
   },
   {
     question: 'How does booking work?',
@@ -37,6 +40,6 @@ export const faqs = [
   {
     question: 'How can I contact Yes Sir support?',
     answer:
-      'Call +91 924 024 1690, email accounts@yes-sir.in, or chat with us on WhatsApp. Support hours follow the booking window of 8 AM to 11 PM.',
+      `Call ${phone}, email ${email}, or use WhatsApp chat from the website. Support hours follow the booking window of 8 AM to 11 PM.`,
   },
 ]

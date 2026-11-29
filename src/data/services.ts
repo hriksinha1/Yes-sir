@@ -1,23 +1,28 @@
 import type { Photo } from './images'
-import { bookingUrl, siteUrl } from './site'
+import { bookingUrl, loginUrl, siteUrl } from './site'
 
 export interface Service {
   slug: string
   title: string
   photo: Photo
+  /** Only set where approved copy exists (data/faqs.ts and the hero). Never invented. */
+  description?: string
   tags: readonly string[]
   action: string
   href: string
+  /** True where the destination asks the visitor to sign in before continuing. */
+  signInFirst?: boolean
 }
 
 const standard = [640, 960, 1280, 1672] as const
 
-// TODO(verify): the live homepage carousel names only Massage Therapy in its rendered text; the other
-// five services, their tags and the /contact-us callback route come from the previous build.
+// All six services, their tags and button destinations were read from the client-rendered carousel on
+// https://yes-sir.in on 29 Nov 2026.
 export const services: readonly Service[] = [
   {
     slug: 'massage',
     title: 'Massage Therapy',
+    description: 'Book verified male therapists for private massage at home.',
     photo: {
       stem: 'massage-therapy',
       width: 1672,
@@ -33,6 +38,8 @@ export const services: readonly Service[] = [
   {
     slug: 'yesroom',
     title: 'YesRoom',
+    description:
+      'A private-suite option in select cities: book a hygienic room with an available male therapist when you prefer not to host the session at home.',
     photo: {
       stem: 'yesroom',
       width: 1672,
@@ -41,7 +48,7 @@ export const services: readonly Service[] = [
       alt: 'A private YesRoom treatment suite with a massage table and soft lighting',
       focus: '50% 55%',
     },
-    tags: ['Male-to-male', 'A/C rooms', 'Shower facility', 'Wi-Fi', 'Packaged water'],
+    tags: ['For massage', 'Male-to-male', 'A/C rooms', 'Shower facility', 'Wi-Fi', 'Packaged water'],
     action: 'Book YesRoom',
     href: `${siteUrl}/yesroom`,
   },
@@ -58,7 +65,8 @@ export const services: readonly Service[] = [
     },
     tags: ['Apparel styling', 'Hair styling', 'Beard styling'],
     action: 'Request a callback',
-    href: `${siteUrl}/contact-us`,
+    href: loginUrl,
+    signInFirst: true,
   },
   {
     slug: 'fitness',
@@ -68,12 +76,13 @@ export const services: readonly Service[] = [
       width: 1448,
       height: 1086,
       widths: [640, 960, 1280, 1448],
-      alt: 'A Yes Sir personal trainer standing in a home gym',
+      alt: 'A Yes Sir personal trainer standing in a gym',
       focus: '50% 30%',
     },
     tags: ['Personalised training', 'Customised diet', 'At-home workout'],
     action: 'Request a callback',
-    href: `${siteUrl}/contact-us`,
+    href: loginUrl,
+    signInFirst: true,
   },
   {
     slug: 'meditation',
@@ -88,7 +97,8 @@ export const services: readonly Service[] = [
     },
     tags: ['Mantra meditation', 'Free of cost', 'Spiritual guidance'],
     action: 'Request a callback',
-    href: `${siteUrl}/contact-us`,
+    href: loginUrl,
+    signInFirst: true,
   },
   {
     slug: 'hair-removal',
@@ -103,6 +113,7 @@ export const services: readonly Service[] = [
     },
     tags: ['Trained experts', 'Painless hair removal', 'Full body coverage'],
     action: 'Request a callback',
-    href: `${siteUrl}/contact-us`,
+    href: loginUrl,
+    signInFirst: true,
   },
 ]

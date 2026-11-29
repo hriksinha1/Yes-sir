@@ -10,6 +10,11 @@ export interface Photo {
   widths: readonly number[]
   alt: string
   focus: string
+  /**
+   * Faces and working hands as fractions of the source [left, top, right, bottom]. The browser test
+   * "no text covers a face or hands" reads these, so keep them true if a photograph is replaced.
+   */
+  subjects?: readonly (readonly [number, number, number, number])[]
 }
 
 const standard = [640, 960, 1280, 1672] as const
@@ -21,7 +26,12 @@ export const photos = {
     height: 941,
     widths: standard,
     alt: 'A Yes Sir therapist giving a back massage to a relaxed client in a warmly lit room',
-    focus: '60% 40%',
+    focus: '56% 40%',
+    subjects: [
+      [0.585, 0.02, 0.715, 0.33], // therapist's face
+      [0.31, 0.6, 0.495, 0.93], // client's face and hands
+      [0.665, 0.52, 0.765, 0.68], // therapist's hands
+    ],
   },
   closing: {
     stem: 'trust-session-3',
@@ -29,7 +39,12 @@ export const photos = {
     height: 941,
     widths: standard,
     alt: 'A Yes Sir therapist working on a client’s shoulders during a session',
-    focus: '58% 42%',
+    focus: '52% 42%',
+    subjects: [
+      [0.575, 0.04, 0.7, 0.34],
+      [0.285, 0.5, 0.43, 0.86],
+      [0.43, 0.58, 0.56, 0.69],
+    ],
   },
   trust: {
     stem: 'trust-session',
@@ -63,4 +78,8 @@ export const marks = {
   privacy: { src: '/images/badge-privacy.webp', width: 160, height: 182, alt: '100% privacy' },
   lgbtq: { src: '/images/badge-lgbtq.webp', width: 160, height: 160, alt: 'LGBTQ friendly' },
   certified: { src: '/images/badge-certified.webp', width: 160, height: 182, alt: 'Certified therapists' },
+  /** Official store artwork; do not redraw, recolour or crop it. */
+  appStore: { src: '/images/store-app-store.svg', width: 120, height: 40 },
+  googlePlay: { src: '/images/store-google-play.webp', width: 444, height: 132 },
+  whatsappQr: { src: '/images/whatsapp-qr.png', width: 300, height: 300 },
 }

@@ -6,7 +6,7 @@
 
 /*
  * The solid bar lives on a pseudo-element: a backdrop-filter on the header itself would make it
- * the containing block of the fixed mobile menu and clip the menu to the header's height.
+ * the containing block of any fixed child.
  */
 .site-header::before {
   position: absolute;
@@ -33,12 +33,13 @@
 
 .brand {
   display: inline-flex;
+  min-height: var(--control-sm);
   flex: 0 0 auto;
   align-items: center;
 }
 
 .brand img {
-  width: 132px;
+  width: 128px;
   height: auto;
 }
 
@@ -58,13 +59,14 @@
   color: var(--text-secondary);
   font-size: var(--fs-nav);
   font-weight: var(--fw-medium);
+  white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 .main-nav a::after {
   position: absolute;
   right: var(--space-3);
-  bottom: 10px;
+  bottom: 9px;
   left: var(--space-3);
   height: 1px;
   background: currentColor;
@@ -78,7 +80,12 @@
   color: var(--text-primary);
 }
 
-.main-nav a:hover::after {
+.main-nav a[aria-current] {
+  color: var(--text-brand);
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current]::after {
   transform: scaleX(1);
 }
 
@@ -88,79 +95,68 @@
 
 .menu-toggle {
   display: none;
-  width: var(--control-sm);
-  height: var(--control-sm);
-  flex: 0 0 auto;
-  place-items: center;
   margin-left: auto;
-  padding: 0;
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-circle);
-  background: transparent;
-  cursor: pointer;
 }
 
-.menu-toggle:focus-visible {
-  border-radius: var(--radius-circle);
-}
+/* ------------------------------------------------------------------ */
+/* Phone and tablet menu: a full-screen sheet (Radix Dialog)          */
+/* ------------------------------------------------------------------ */
 
-.menu-toggle__lines {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 10px;
-}
-
-.menu-toggle__lines span {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--text-primary);
-  transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
-}
-
-.menu-toggle__lines span:first-child {
-  top: 0;
-}
-
-.menu-toggle__lines span:last-child {
-  top: 8px;
-}
-
-.site-header--open .menu-toggle__lines span:first-child {
-  top: 4px;
-  transform: rotate(45deg);
-}
-
-.site-header--open .menu-toggle__lines span:last-child {
-  top: 4px;
-  transform: rotate(-45deg);
-}
-
-.mobile-menu {
+.sheet {
   position: fixed;
-  z-index: -1;
+  z-index: 60;
   inset: 0;
-  overflow-y: auto;
-  padding-top: var(--header-height);
-  background: var(--bg-overlay);
-  backdrop-filter: blur(20px);
-}
-
-.mobile-menu[hidden] {
-  display: none;
-}
-
-.mobile-menu__inner {
   display: flex;
-  min-height: 100%;
   flex-direction: column;
-  padding-block: var(--space-6) var(--space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-canvas);
 }
 
-.mobile-menu__primary a {
+.sheet:focus {
+  outline: none;
+}
+
+.sheet[data-state="open"] {
+  animation: enter-fade var(--dur-base) var(--ease-out);
+}
+
+.sheet[data-state="closed"] {
+  animation: leave-fade var(--dur-fast) var(--ease-out) forwards;
+}
+
+.sheet__bar {
+  display: flex;
+  min-height: var(--header-height);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet__logo {
+  width: 116px;
+  height: auto;
+}
+
+.sheet__nav {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding-block: var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+}
+
+.sheet__primary li,
+.sheet__secondary li {
+  animation: enter-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.sheet__primary li:nth-child(2) { animation-delay: 60ms; }
+.sheet__primary li:nth-child(3) { animation-delay: 120ms; }
+.sheet__primary li:nth-child(4) { animation-delay: 180ms; }
+.sheet__primary li:nth-child(5) { animation-delay: 240ms; }
+.sheet__secondary li { animation-delay: 300ms; }
+
+.sheet__primary a {
   display: flex;
   min-height: 60px;
   align-items: center;
@@ -172,51 +168,48 @@
   letter-spacing: -0.01em;
 }
 
-.mobile-menu__primary li,
-.mobile-menu__secondary li {
-  animation: enter-rise var(--dur-slow) var(--ease-out) both;
+.sheet__label {
+  margin-top: var(--space-6);
 }
 
-.mobile-menu__primary li:nth-child(2) { animation-delay: 40ms; }
-.mobile-menu__primary li:nth-child(3) { animation-delay: 80ms; }
-.mobile-menu__primary li:nth-child(4) { animation-delay: 120ms; }
-.mobile-menu__primary li:nth-child(5) { animation-delay: 160ms; }
-
-.mobile-menu__label {
-  margin-top: var(--space-7);
-}
-
-.mobile-menu__secondary {
+.sheet__secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-5);
   margin-top: var(--space-2);
 }
 
-.mobile-menu__secondary a {
+.sheet__secondary a {
   display: flex;
   min-height: var(--control-sm);
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2);
   color: var(--text-secondary);
-  font-size: var(--fs-body);
 }
 
-.mobile-menu__secondary svg {
+.sheet__secondary svg {
+  flex: 0 0 auto;
   color: var(--text-muted);
 }
 
-.mobile-menu .mobile-menu__cta {
+.sheet__nav .sheet__cta {
   width: 100%;
-  margin-top: var(--space-8);
+  flex: 0 0 auto;
+  margin-top: auto;
 }
 
-@media (min-width: 821px) {
-  .mobile-menu {
-    display: none;
-  }
+.sheet__nav ul:last-of-type {
+  margin-bottom: var(--space-6);
 }
 
 @media (max-width: 980px) {
   .site-header__inner {
     gap: var(--space-4);
+  }
+
+  .main-nav {
+    gap: 0;
   }
 
   .main-nav a {
@@ -229,7 +222,7 @@
   }
 
   .brand img {
-    width: 116px;
+    width: 108px;
   }
 }
 

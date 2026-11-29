@@ -1,13 +1,17 @@
 import { claims } from './claims'
+import { cities, formatRupees, lowestRate, lowestRateCityNames } from './cities'
+
+const fromPrice = formatRupees(lowestRate)
 
 export const pageCopy = {
   skipLink: 'Skip to content',
   newTab: '(opens in a new tab)',
+  bookingAction: 'Book a Massage',
   header: {
     brandLabel: 'Yes Sir, back to top',
     logoAlt: 'Yes Sir, at your service',
     navigationLabel: 'Main navigation',
-    bookingAction: 'Book a Massage',
+    menuTitle: 'Menu',
     openMenuLabel: 'Open navigation menu',
     closeMenuLabel: 'Close navigation menu',
     moreLabel: 'More from Yes Sir',
@@ -18,18 +22,19 @@ export const pageCopy = {
     titleAccent: 'for Men,',
     titleRest: ' by Men.',
     description: 'Book verified male therapists for private massage at home.',
-    startingPrice: 'Starting from ₹999+GST.',
-    bookingAction: 'Book a Massage',
+    startingPrice: `Starting from ${fromPrice}+GST.`,
     proofLine: '100% private · Verified therapists · No hidden charges',
+    appsPrefix: 'Or book in the app:',
     factsLabel: 'Yes Sir at a glance',
     facts: [
-      { value: '₹999', unit: '+ GST / hr', label: 'Starting price, Kolkata' },
-      { value: String(claims.cityCount), unit: 'cities', label: 'Across India' },
-      { value: claims.bookingWindow, unit: '', label: 'Booking window' },
+      { value: fromPrice, unit: '+ GST / hr', label: `Starting price, ${lowestRateCityNames}`, href: '#pricing' },
+      { value: String(cities.length), unit: 'cities', label: 'See your city', href: '#cities' },
+      { value: claims.bookingWindow, unit: '', label: 'Booking window', href: '' },
     ],
   },
   press: {
     label: 'In the news',
+    readMore: 'Read the article',
   },
   trust: {
     eyebrow: 'Trusted by men across India',
@@ -45,10 +50,12 @@ export const pageCopy = {
     eyebrow: 'From Google and the Play Store',
     title: 'Real reviews from our',
     titleAccent: 'clients',
-    previous: 'Previous reviews',
-    next: 'Next reviews',
-    page: (current: number, total: number) => `Page ${current} of ${total}`,
-    sourceSuffix: 'review',
+    previous: 'Previous review',
+    next: 'Next review',
+    listLabel: 'Client reviews. Scroll sideways to read more.',
+    position: (first: number, last: number, total: number) =>
+      first === last ? `Review ${first} of ${total}` : `Reviews ${first} to ${last} of ${total}`,
+    readOn: (source: string) => `Read on ${source}`,
   },
   problem: {
     eyebrow: 'Before you book',
@@ -56,26 +63,19 @@ export const pageCopy = {
     answerLabel: 'How Yes Sir handles it',
   },
   services: {
-    eyebrow: 'Six ways to book',
+    eyebrow: 'What Yes Sir offers',
     title: 'Our',
     titleAccent: 'services',
     description: 'Premium, on-demand experiences designed exclusively for men.',
-    note: 'Massage is where most men start. The rest is there when you want more.',
     listLabel: 'Choose a service',
+    signInNote: 'You will be asked to sign in first.',
   },
   pricing: {
     eyebrow: 'Pricing and coverage',
     title: 'What it costs,',
     titleAccent: 'and where',
     description: 'We believe in clear, upfront pricing with no hidden charges.',
-    tiers: [
-      { cities: 'Kolkata', price: '₹999', note: 'doorstep male massage' },
-      {
-        cities: 'Delhi NCR · Mumbai · Bengaluru · Hyderabad · Ahmedabad · Pune · Lucknow',
-        price: '₹1,599',
-        note: 'doorstep male massage',
-      },
-    ],
+    tierNote: 'doorstep male massage',
     pricePrefix: 'Starting from',
     rateSuffix: '/hr',
     gst: '+ GST',
@@ -83,6 +83,7 @@ export const pageCopy = {
     citySelectPlaceholder: 'Select a city',
     selectedRate: (city: string, price: string) => `${city}: from ${price} + GST per hour.`,
     selectedPrompt: 'Choose your city to see its starting rate.',
+    cityPageLink: (city: string) => `See the ${city} page`,
     citiesTitle: 'Massage at home in your city',
     priceNote: 'Confirm your city while booking for the exact rate.',
   },
@@ -98,7 +99,6 @@ export const pageCopy = {
     titleConnector: 'in',
     link: 'See the full booking guide',
     outcome: 'Most bookings take only a few minutes.',
-    bookingAction: 'Book a Massage',
     items: [
       {
         number: '01',
@@ -106,7 +106,11 @@ export const pageCopy = {
         text: `Choose from ${claims.therapistProfiles} verified profiles.`,
       },
       { number: '02', title: 'Schedule Timeslot', text: 'Pick a time between 8 AM and 11 PM.' },
-      { number: '03', title: 'Confirm Booking', text: 'Relax. We will come to your doorstep.' },
+      {
+        number: '03',
+        title: 'Confirm Booking',
+        text: 'Confirm your address, pay, and relax. We will come to your doorstep.',
+      },
     ],
   },
   faq: {
@@ -120,13 +124,13 @@ export const pageCopy = {
     paragraphs: [
       'Yes Sir is a male-to-male home massage booking service built for men who want professional wellness without visiting a crowded salon. Browse verified male therapists, compare profiles, and book a private session at your home or hotel across Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune, and Lucknow.',
       'Every booking emphasises verification, safety, and privacy. Therapists complete identity checks and service onboarding before they appear in the app. Appointment details stay confidential, sessions follow clear hygiene and boundary guidelines, and support is available if you need help before or after your visit.',
-      'Doorstep sessions start from ₹999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in select cities when you do not want to host the session at home. Most appointments can be confirmed online between 8 AM and 11 PM.',
+      `Doorstep sessions start from ${fromPrice}+GST per hour in ${lowestRateCityNames}, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in select cities when you do not want to host the session at home. Most appointments can be confirmed online between 8 AM and 11 PM.`,
       'Choose a therapist near your address, pick a timeslot, confirm your booking, and relax while a trained professional arrives. Whether you need recovery after travel, relief from desk strain, or a quiet reset on a weekend, Yes Sir keeps the experience discreet and professional.',
     ],
   },
   contact: {
     title: 'Prefer to talk first?',
-    description: 'Real people answer, every day from 8 AM to 11 PM.',
+    description: 'Human support: real people, when you need us.',
     call: 'Call us',
     callNote: `Available ${claims.bookingWindow}`,
     whatsapp: 'WhatsApp',
@@ -134,12 +138,13 @@ export const pageCopy = {
     whatsappNote: 'Ask a question or plan a booking',
     email: 'Write to us',
     emailNote: claims.replyTime,
+    qrAlt: 'QR code that opens a WhatsApp chat with Yes Sir',
+    qrCaption: 'Scan with your phone to chat on WhatsApp.',
   },
   finalCta: {
     eyebrow: 'Ready when you are',
     title: 'Your next hour is yours.',
-    description: 'A verified male therapist, at your door, from ₹999+GST.',
-    bookingAction: 'Book a Massage',
+    description: `A verified male therapist, at your door, from ${fromPrice}+GST.`,
     offerPrefix: 'Get',
     offerSuffix: 'on your first booking!',
     appsLabel: 'Or book in the app',
@@ -148,8 +153,8 @@ export const pageCopy = {
     description: 'Verified male therapists for private massage at home across India.',
     contactTitle: 'Contact',
     followUs: 'Follow us',
-    instagram: 'Yes Sir on Instagram',
-    linkedin: 'Yes Sir on LinkedIn',
+    instagram: 'Instagram',
+    linkedin: 'LinkedIn',
     getApp: 'Get the app',
     serve: 'We serve',
     cityLink: (city: string) => `Massage at home in ${city}`,
@@ -159,9 +164,9 @@ export const pageCopy = {
     backToTop: 'Back to top',
   },
   storeLinks: {
-    appStorePrompt: 'Download on the',
-    appStoreName: 'App Store',
-    playStorePrompt: 'Get it on',
-    playStoreName: 'Google Play',
+    appStore: 'Download on the App Store',
+    playStore: 'Get it on Google Play',
+    appStoreShort: 'App Store',
+    playStoreShort: 'Google Play',
   },
 }

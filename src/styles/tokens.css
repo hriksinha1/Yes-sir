@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/*
+ * Tailwind stays imported (its reset is relied on), but source(none) stops it scanning the repo:
+ * without this it wrote about 60 unused utilities, picked up from docs/*.md, into production CSS.
+ */
+@import "tailwindcss" source(none);
 
 @font-face {
   font-family: "League Spartan";
@@ -312,74 +316,6 @@
     --section-pad: 72px;
   }
 }
-
-/* League Spartan: display and titles */
-.t-display-1,
-.t-display-2,
-.t-title-1,
-.t-title-2,
-.t-title-3,
-.t-title-4,
-.t-title-5 {
-  font-family: var(--font-display);
-  text-wrap: balance;
-}
-
-.t-display-1 { font-size: var(--fs-display-1); font-weight: var(--fw-display); line-height: 1; letter-spacing: -0.02em; }
-.t-display-2 { font-size: var(--fs-display-2); font-weight: var(--fw-display); line-height: 1; letter-spacing: -0.02em; }
-.t-title-1 { font-size: var(--fs-title-1); font-weight: var(--fw-display); line-height: 1.05; letter-spacing: -0.02em; }
-.t-title-2 { font-size: var(--fs-title-2); font-weight: var(--fw-display); line-height: 1.1; letter-spacing: -0.015em; }
-.t-title-3 { font-size: var(--fs-title-3); font-weight: var(--fw-title-sm); line-height: 1.15; letter-spacing: -0.01em; }
-.t-title-4 { font-size: var(--fs-title-4); font-weight: var(--fw-title-sm); line-height: 1.2; letter-spacing: -0.005em; }
-.t-title-5 { font-size: var(--fs-title-5); font-weight: var(--fw-title-sm); line-height: 1.25; }
-.t-stat { font-weight: var(--fw-display-heavy); }
-
-/* League Spartan: uppercase labels */
-.t-button-lg,
-.t-button-md,
-.t-button-sm,
-.t-overline-lg,
-.t-overline,
-.t-overline-sm,
-.t-footer-title,
-.t-label-lg,
-.t-label-md {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  font-feature-settings: "case" 1;
-}
-
-.t-button-lg { font-size: var(--fs-button-lg); font-weight: var(--fw-display); line-height: 1.4; letter-spacing: 0.02em; }
-.t-button-md { font-size: var(--fs-button-md); font-weight: var(--fw-display); line-height: 1.5; letter-spacing: 0.03em; }
-.t-button-sm { font-size: var(--fs-button-sm); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.06em; }
-.t-overline-lg { font-size: var(--fs-overline-lg); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.32em; }
-.t-overline { font-size: var(--fs-overline); font-weight: var(--fw-display); line-height: 1.33; letter-spacing: 0.2em; }
-.t-overline-sm { font-size: var(--fs-overline-sm); font-weight: var(--fw-title-sm); line-height: 1.45; letter-spacing: 0.24em; }
-.t-footer-title { font-size: var(--fs-footer-title); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.08em; }
-.t-label-lg { font-size: var(--fs-label-lg); font-weight: var(--fw-display); line-height: 1.33; letter-spacing: 0.02em; }
-.t-label-md { font-size: var(--fs-label-md); font-weight: var(--fw-display); line-height: 1.4; letter-spacing: 0.02em; }
-.t-footer-link { font-size: var(--fs-footer-link); }
-
-/* Poppins: body and UI */
-.t-lead { font: var(--fw-body) var(--fs-lead)/1.625 var(--font-body); }
-.t-body-lg { font: var(--fw-body) var(--fs-body-lg)/1.75rem var(--font-body); }
-.t-body { font: var(--fw-body) var(--fs-body)/1.75rem var(--font-body); }
-.t-body-ui { font: var(--fw-body) var(--fs-body-ui)/1.5rem var(--font-body); }
-.t-body-strong { font: var(--fw-semibold) var(--fs-body-strong)/1.5rem var(--font-body); }
-.t-body-sm { font: var(--fw-body) var(--fs-body-sm)/1.25rem var(--font-body); }
-.t-body-sm-relaxed { font: var(--fw-body) var(--fs-body-sm-relaxed)/1.5rem var(--font-body); }
-.t-nav { font: var(--fw-medium) var(--fs-nav)/1.25rem var(--font-body); }
-.t-review { font: var(--fw-medium) var(--fs-review)/1.625 var(--font-body); }
-.t-review-name { font: var(--fw-medium) var(--fs-review-name)/1.5rem var(--font-body); }
-.t-link-sm { font: var(--fw-semibold) var(--fs-link-sm)/1.25rem var(--font-body); }
-.t-caption { font: var(--fw-body) var(--fs-caption)/1rem var(--font-body); }
-.t-caption-strong { font: var(--fw-semibold) var(--fs-caption-strong)/1rem var(--font-body); }
-.t-micro { font: var(--fw-medium) var(--fs-micro)/1rem var(--font-body); letter-spacing: 0.025em; }
-.t-faq-q { font: var(--fw-semibold) var(--fs-faq-q)/1.5 var(--font-body); }
-
-.t-hero-line2 { font-size: 0.9em; line-height: 1; }
-.t-accent { color: var(--text-brand); font-style: normal; }
-.t-dim { color: var(--text-secondary); }
 
 p,
 li,
