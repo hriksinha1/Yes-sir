@@ -51,6 +51,15 @@ Never invent copy, numbers, ratings, testimonials, awards, links or contact deta
 - Keep external links with `target="_blank"` labelled as safe.
 - Respect the 980/820/640 breakpoint system.
 - Preserve reduced-motion behavior.
+- Motion (the `motion` package, approved 29 Nov 2026) runs the scroll effects from one module,
+  `src/motion/page-motion.ts`, loaded as its own chunk after hydration. Add an effect with a data
+  attribute (`data-reveal`, `data-reveal="group|slide|develop|rule"`, `data-parallax`, `data-count`),
+  never with a new script. The prerendered HTML must stay the finished state: only elements below
+  the fold are hidden, and only from JavaScript. Animate transform, opacity or clip-path only.
+  Hover, press and toggle states stay in CSS. Never put `data-parallax` on the hero's or closing
+  section's photograph frame: the face/hands test measures them at rest.
+- The Motion AI Kit is installed for Claude Code at the workspace root (`.claude/skills/motion`,
+  `.claude/agents/motion-reviewer.md`, and the `motion` MCP server in `.mcp.json`).
 - Gold fill is for "Book a Massage" only, one per viewport; use `<BookingLink watched />` for any new inline booking CTA so the header and sticky bar step aside.
 - Icons come from `lucide-react` (named imports). Never draw a brand logo; store badges are the official artwork in `assets/images-source/`.
 - Contact details: take them from the live support record, never from yes-sir.in's server HTML (it carries a pre-load fallback number). See docs/OPEN_QUESTIONS.md.

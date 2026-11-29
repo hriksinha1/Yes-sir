@@ -23,10 +23,12 @@ export default function PricingCoverage() {
       .then(({ animate }) => {
         if (cancelled) return
         animate(value, { transform: ['translateY(10px)', 'none'], opacity: [0.25, 1] }, { duration: 0.5, ease: EASE_OUT }).then(
-          () => {
-            value.style.removeProperty('transform')
-            value.style.removeProperty('opacity')
-          },
+          () =>
+            // Motion writes the last keyframe inline as it ends; hand the figure back to CSS after.
+            requestAnimationFrame(() => {
+              value.style.removeProperty('transform')
+              value.style.removeProperty('opacity')
+            }),
         )
       })
       .catch(() => {})

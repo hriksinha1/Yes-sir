@@ -30,7 +30,7 @@ journal pages). Only principles were taken, never layouts, copy or effects.
 | Numbered indexes as navigation | Service index (01–06), steps (01–03), worry rows (01–04) |
 | One display face set big, one reading face | League Spartan display and labels; Poppins for every sentence |
 | A single accent used as ink, not paint | Gold ≤ 3% of a viewport; never a gold section ground |
-| Quiet motion that answers the hand | 2px lifts, 1.03 photo zoom, underlines that draw, a one-time hero entrance |
+| Quiet motion that answers the hand | 2px lifts, 1.03 photo zoom, underlines that draw, a one-time hero entrance, parts that arrive once as they scroll in |
 
 ## 3. Decisions
 
@@ -45,7 +45,7 @@ journal pages). Only principles were taken, never layouts, copy or effects.
 | 7 | Card construction | One card, `.panel` (band ground, hairline, 12px). Used where content is a set of equal items: the four worry→answer cards, the three rate cards, the three steps. Ruled rows remain for indexes (services, FAQ, contact). |
 | 8 | CTA placement | "Book a Massage" (one `BookingLink` component) in the hero, in the city-check card, after How it works, in the closing section, in the header (outline while another booking CTA is on screen, gold otherwise) and in a phone sticky bar (only when no other booking CTA or the footer is visible). A test scrolls the page and fails if two gold buttons ever share the screen. All buttons are 12px rounded rectangles. |
 | 9 | Navigation | Fixed header, solid with blur after 8px of scroll; the link for the section in view is gold and underlined (`aria-current`). In-page links only (Services, Pricing, How it works, FAQ, Contact); About, Blog, YesRoom and Apply for jobs live in the mobile menu and footer. Phones: a full-screen shadcn Sheet, modal and focus-trapped. |
-| 10 | Motion language | `--ease-out` cubic-bezier(0.22, 1, 0.36, 1). Hero enters once on load (rise and fade, staggered 90ms). Hover: buttons step their arrow, photos zoom 1.03 inside the frame, links draw an underline, tabs indent. No scroll-triggered reveals, no parallax, no smooth scrolling (it delayed keyboard focus). `prefers-reduced-motion` collapses everything. |
+| 10 | Motion language | One curve, `--ease-out` cubic-bezier(0.22, 1, 0.36, 1); Motion (`motion` 14) for everything tied to the scroll, CSS for states. **On load:** the hero copy rises in a 80ms stagger and its photograph fades in while settling from 1.06. **On scroll, once** (`src/motion/page-motion.ts`): headings and card groups rise 24px with a 70ms stagger; reviews slide in from the right; photograph frames open from the top as they arrive; the steps' rules draw; 1,50,000+ and 300+ count up. **Tied to the scroll:** a page-progress hairline under the header; the trust and services photographs drift ±2.5% inside their frames; the hero photograph eases away as the hero leaves. **Interaction:** one gold bar glides between service tabs on a spring without bounce; choosing a city settles its price into place; buttons step their arrow and press to 0.98, photos zoom 1.03 inside the frame, links draw an underline. The prerendered page is the finished state: nothing on the first screen waits for JavaScript, and reduced motion or no JavaScript shows everything at once. No smooth scrolling (it delayed keyboard focus), no loops, no pinning. |
 
 ## 4. Photography inventory
 

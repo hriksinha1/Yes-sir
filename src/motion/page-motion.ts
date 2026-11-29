@@ -44,6 +44,11 @@ function release(elements: HTMLElement[], properties: string[]) {
   for (const element of elements) for (const property of properties) element.style.removeProperty(property)
 }
 
+/** After an animation: Motion writes the final keyframe inline as it ends, so clear it a frame later. */
+function releaseAfter(elements: HTMLElement[], properties: string[]) {
+  requestAnimationFrame(() => release(elements, properties))
+}
+
 function isBelowFold(element: Element) {
   return element.getBoundingClientRect().top > window.innerHeight
 }
@@ -70,10 +75,10 @@ function setupReveals(m: MotionApi): Cleanup[] {
           trigger,
           () => {
             const opening = m.animate(trigger, { clipPath: [CLOSED, OPEN] }, { duration: 1.1, ease: EASE_OUT })
-            opening.then(() => release([trigger], ['clip-path']))
+            opening.then(() => releaseAfter([trigger], ['clip-path']))
             if (pictures.length) {
               const settling = m.animate(pictures, { transform: ['scale(1.08)', 'none'] }, { duration: 1.4, ease: EASE_OUT })
-              settling.then(() => release(pictures, ['transform']))
+              settling.then(() => releaseAfter(pictures, ['transform']))
             }
           },
           { margin: '0px 0px -12% 0px' },
@@ -90,7 +95,7 @@ function setupReveals(m: MotionApi): Cleanup[] {
           trigger,
           () => {
             m.animate(trigger, { transform: ['scaleX(0)', 'none'] }, { duration: 0.9, delay: 0.2, ease: EASE_OUT }).then(() =>
-              release([trigger], ['transform']),
+              releaseAfter([trigger], ['transform']),
             )
           },
           { margin: '0px 0px -12% 0px' },
@@ -113,7 +118,7 @@ function setupReveals(m: MotionApi): Cleanup[] {
             items,
             { opacity: [0, 1], transform: [from, 'none'] },
             { duration: kind === 'slide' ? 0.8 : 0.7, ease: EASE_OUT, delay: m.stagger(kind === 'slide' ? 0.09 : 0.07) },
-          ).then(() => release(items, ['opacity', 'transform']))
+          ).then(() => releaseAfter(items, ['opacity', 'transform']))
         },
         { margin: '0px 0px -10% 0px' },
       ),
@@ -170,7 +175,7 @@ function setupCounts(m: MotionApi): Cleanup[] {
             },
           }).then(() => {
             figure.textContent = format.format(value)
-            release([figure], ['min-width'])
+            releaseAfter([figure], ['min-width'])
           })
         },
         { margin: '0px 0px -10% 0px' },

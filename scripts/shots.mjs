@@ -19,10 +19,20 @@ const outputDir = 'docs/screenshots/redesign'
 await mkdir(outputDir, { recursive: true })
 const browser = await chromium.launch({ headless: true })
 
+// Captures wait for the hero entrance and the scroll reveals to finish. Scroll-linked animations
+// (on a ScrollTimeline) never finish; they rest wherever the page is scrolled to.
+async function settle(page) {
+  await page.waitForTimeout(150)
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.timeline !== document.timeline || animation.playState !== 'running'),
+  )
+}
+
 for (const [width, height] of viewports) {
   const page = await browser.newPage({ viewport: { width, height } })
   await page.goto(baseUrl, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
+  await settle(page)
   await page.screenshot({ path: `${outputDir}/${width}x${height}-fold.png` })
 
   // Walk the page so lazy photographs load before the full-page capture.
@@ -34,7 +44,7 @@ for (const [width, height] of viewports) {
     window.scrollTo({ top: 0, behavior: 'instant' })
   })
   await page.waitForLoadState('networkidle')
-  await page.waitForTimeout(500)
+  await settle(page)
 
   const metrics = await page.evaluate(() => ({
     height: document.documentElement.scrollHeight,

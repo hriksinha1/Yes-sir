@@ -72,7 +72,7 @@ Fonts and detailed metrics come from the [typography system](/home/hrik-sinha/De
 - Sticky mobile booking: one fixed primary action; hide it while the hero or final booking section is visible.
 - Buttons use the existing component classes in `src/components/Button.tsx`.
 
-No new component library, icon library or animation dependency may be added without approval.
+No new component library, icon library or animation dependency may be added without approval. Approved: `lucide-react`, `radix-ui` (shadcn sources) and `motion` (scroll motion, see `src/motion/`).
 
 ## 5. Layout principles
 
