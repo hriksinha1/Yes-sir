@@ -1,3 +1,4 @@
+// Each pillar answers the problem with the same index in problems.ts.
 export const pillars = [
   {
     icon: 'shield-check',

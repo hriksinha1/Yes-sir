@@ -251,7 +251,67 @@
   --radius-control: 8px;
   --radius-scrollbar: 10px;
   --radius-circle: 50%;
+  --radius-photo: 2px;
   --content: 1240px;
+
+  /* Spacing: one 4px-based scale for every gap, padding and margin. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+
+  /* Layout */
+  --gutter: 24px;
+  --grid-gap: clamp(24px, 3vw, 40px);
+  --section-pad: clamp(88px, 9vw, 136px);
+  --header-height: 76px;
+  --measure: 60ch;
+  --measure-narrow: 44ch;
+
+  /* Controls: one height per size, every target at least 44px. */
+  --control-sm: 44px;
+  --control-md: 52px;
+  --control-lg: 60px;
+
+  /* Motion: weighted, decelerating; never the browser default curve. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --dur-enter: 900ms;
+
+  /* Photography: one grade for every frame; scrims only where text meets a photo. */
+  --photo-filter: saturate(0.92) contrast(1.04);
+  --scrim-0: rgb(0 0 0 / 0);
+  --scrim-55: rgb(0 0 0 / 0.55);
+  --bg-header: rgb(0 0 0 / 0.82);
+  --bg-overlay: rgb(0 0 0 / 0.96);
+  --g-photo-edge: linear-gradient(90deg, var(--bg-canvas) 0%, var(--scrim-55) 14%, var(--scrim-0) 34%);
+  --g-photo-floor: linear-gradient(0deg, var(--bg-canvas) 0%, var(--scrim-0) 38%);
+  --g-photo-top: linear-gradient(180deg, var(--scrim-55) 0%, var(--scrim-0) 32%);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --gutter: 18px;
+    --header-height: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+    --section-pad: 72px;
+  }
 }
 
 /* League Spartan: display and titles */

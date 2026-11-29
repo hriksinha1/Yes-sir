@@ -1,70 +1,108 @@
+import type { Photo } from './images'
 import { bookingUrl, siteUrl } from './site'
 
-export const services = [
+export interface Service {
+  slug: string
+  title: string
+  photo: Photo
+  tags: readonly string[]
+  action: string
+  href: string
+}
+
+const standard = [640, 960, 1280, 1672] as const
+
+// TODO(verify): the live homepage carousel names only Massage Therapy in its rendered text; the other
+// five services, their tags and the /contact-us callback route come from the previous build.
+export const services: readonly Service[] = [
   {
+    slug: 'massage',
     title: 'Massage Therapy',
-    image: '/images/massage-therapy.webp',
-    alt: 'A Yes Sir therapist providing a massage in a private treatment room',
-    width: 1672,
-    height: 941,
-    imagePosition: '42% 48%',
-    tags: ['Male-to-Male', 'Verified Therapists', '60–90 Mins Delivery'],
-    action: 'See Profiles',
+    photo: {
+      stem: 'massage-therapy',
+      width: 1672,
+      height: 941,
+      widths: standard,
+      alt: 'A Yes Sir therapist providing a back massage in a private treatment room',
+      focus: '62% 45%',
+    },
+    tags: ['Male-to-male', 'Verified therapists', '60–90 min delivery'],
+    action: 'See profiles',
     href: bookingUrl,
   },
   {
-    title: 'Yes Room',
-    image: '/images/yesroom.webp',
-    alt: 'A private Yes Room treatment suite',
-    width: 1672,
-    height: 941,
-    imagePosition: '50% 52%',
-    tags: ['Male-to-Male', 'A/C Rooms', 'Shower Facility', 'Wi-Fi', 'Packaged Water'],
-    action: 'Book Yes Room',
+    slug: 'yesroom',
+    title: 'YesRoom',
+    photo: {
+      stem: 'yesroom',
+      width: 1672,
+      height: 941,
+      widths: standard,
+      alt: 'A private YesRoom treatment suite with a massage table and soft lighting',
+      focus: '50% 55%',
+    },
+    tags: ['Male-to-male', 'A/C rooms', 'Shower facility', 'Wi-Fi', 'Packaged water'],
+    action: 'Book YesRoom',
     href: `${siteUrl}/yesroom`,
   },
   {
+    slug: 'looks',
     title: 'Looks Makeover',
-    image: '/images/looks-makeover.webp',
-    alt: 'A men’s grooming and styling session',
-    width: 1672,
-    height: 941,
-    imagePosition: '50% 45%',
-    tags: ['Apparel Styling', 'Hair Styling', 'Beard Styling'],
-    action: 'Request Callback',
+    photo: {
+      stem: 'looks-makeover',
+      width: 1672,
+      height: 941,
+      widths: standard,
+      alt: 'A man being groomed and styled by two stylists',
+      focus: '50% 35%',
+    },
+    tags: ['Apparel styling', 'Hair styling', 'Beard styling'],
+    action: 'Request a callback',
     href: `${siteUrl}/contact-us`,
   },
   {
+    slug: 'fitness',
     title: 'Fitness Training',
-    image: '/images/fitness-training.webp',
-    alt: 'A personal trainer in a gym',
-    width: 1448,
-    height: 1086,
-    imagePosition: '48% 42%',
-    tags: ['Personalized Training', 'Customized Diet', 'At Home Workout'],
-    action: 'Request Callback',
+    photo: {
+      stem: 'fitness-training',
+      width: 1448,
+      height: 1086,
+      widths: [640, 960, 1280, 1448],
+      alt: 'A Yes Sir personal trainer standing in a home gym',
+      focus: '50% 30%',
+    },
+    tags: ['Personalised training', 'Customised diet', 'At-home workout'],
+    action: 'Request a callback',
     href: `${siteUrl}/contact-us`,
   },
   {
+    slug: 'meditation',
     title: 'Meditation Lesson',
-    image: '/images/meditation.webp',
-    alt: 'A meditation lesson in a calm indoor setting',
-    width: 1672,
-    height: 941,
-    imagePosition: '50% 44%',
-    tags: ['Mantra Meditation', 'Free of cost', 'Spiritual Guidance'],
-    action: 'Request Callback',
+    photo: {
+      stem: 'meditation',
+      width: 1672,
+      height: 941,
+      widths: standard,
+      alt: 'A man meditating cross-legged in a calm, plant-filled room',
+      focus: '50% 40%',
+    },
+    tags: ['Mantra meditation', 'Free of cost', 'Spiritual guidance'],
+    action: 'Request a callback',
     href: `${siteUrl}/contact-us`,
   },
   {
+    slug: 'hair-removal',
     title: 'Body Hair Removal',
-    image: '/images/body-hair-removal.webp',
-    alt: 'A men’s personal grooming service',
-    width: 1672,
-    height: 941,
-    imagePosition: '52% 43%',
-    tags: ['Trained Experts', 'Painless Hair Removal', 'Full Body Coverage'],
-    action: 'Request Callback',
+    photo: {
+      stem: 'body-hair-removal',
+      width: 1672,
+      height: 941,
+      widths: standard,
+      alt: 'A Yes Sir technician giving a client a body hair removal treatment',
+      focus: '55% 40%',
+    },
+    tags: ['Trained experts', 'Painless hair removal', 'Full body coverage'],
+    action: 'Request a callback',
     href: `${siteUrl}/contact-us`,
   },
 ]

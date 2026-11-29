@@ -1,34 +1,54 @@
 export const siteUrl = 'https://yes-sir.in'
 export const bookingUrl = `${siteUrl}/home`
-export const whatsappUrl = 'https://wa.me/919147212865?text=Hi'
-export const phone = '+91 924 024 1690'
-export const phoneLink = '+919240241690'
+
+// Phone, WhatsApp and email as published on https://yes-sir.in (home and /contact-us), checked 29 Nov 2026.
+// The previous build used +91 924 024 1690 and wa.me/919147212865; see docs/OPEN_QUESTIONS.md.
+export const phone = '+91 760 307 0744'
+export const phoneLink = 'tel:+917603070744'
+export const whatsappUrl = 'https://wa.me/917603070744'
 export const email = 'accounts@yes-sir.in'
+export const emailLink = `mailto:${email}`
+
 export const appStoreUrl = 'https://apps.apple.com/in/app/yes-sir-services/id6747015283'
 export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.kvar.yes_sir&hl=en-US'
+// TODO(verify): the Instagram handle matches the live site footer; confirm it belongs to Yes Sir.
 export const instagramUrl = 'https://www.instagram.com/yessirservices'
 export const linkedinUrl = 'https://www.linkedin.com/company/yes-sir-exclusively-for-men/'
 
 export const cityPageUrl = (slug: string) => `${siteUrl}/male-to-male-massage-${slug}`
 
-export const headerLinks = [
-  { label: 'About Us', href: `${siteUrl}/about-us` },
-  { label: 'Book Massage', href: bookingUrl },
+export interface NavLink {
+  label: string
+  href: string
+}
+
+/** In-page navigation: the questions a visitor has before booking. */
+export const headerLinks: readonly NavLink[] = [
+  { label: 'Services', href: '#services' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
+]
+
+/** Pages on the main site, shown in the mobile menu and the footer. */
+export const secondaryLinks: readonly NavLink[] = [
   { label: 'Book YesRoom', href: `${siteUrl}/yesroom` },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'About us', href: `${siteUrl}/about-us` },
   { label: 'Blog', href: `${siteUrl}/blog` },
+  { label: 'Apply for jobs', href: `${siteUrl}/apply-for-jobs` },
 ]
 
-export const footerQuickLinks = [
-  { label: 'How It Works', href: `${siteUrl}/how-it-works` },
-  { label: 'Cancellation & Refund Policy', href: `${siteUrl}/cancellation-refund-policy` },
-  { label: 'Terms of Services', href: `${siteUrl}/terms-of-service` },
-  { label: 'Privacy Policy', href: `${siteUrl}/privacy-policy` },
+export const legalLinks: readonly NavLink[] = [
+  { label: 'How it works', href: `${siteUrl}/how-it-works` },
+  { label: 'Cancellation & refund policy', href: `${siteUrl}/cancellation-refund-policy` },
+  { label: 'Terms of service', href: `${siteUrl}/terms-of-service` },
+  { label: 'Privacy policy', href: `${siteUrl}/privacy-policy` },
 ]
 
-export const companyLinks = [
-  { label: 'About Us', href: `${siteUrl}/about-us` },
-  { label: 'Contact Us', href: `${siteUrl}/contact-us` },
-  { label: 'Apply for Jobs', href: `${siteUrl}/apply-for-jobs` },
+export const companyLinks: readonly NavLink[] = [
+  { label: 'About us', href: `${siteUrl}/about-us` },
+  { label: 'Contact us', href: `${siteUrl}/contact-us` },
+  { label: 'Blog', href: `${siteUrl}/blog` },
+  { label: 'Apply for jobs', href: `${siteUrl}/apply-for-jobs` },
 ]

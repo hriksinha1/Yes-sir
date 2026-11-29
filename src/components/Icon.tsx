@@ -4,6 +4,9 @@ export type IconName =
   | 'arrow'
   | 'arrow-left'
   | 'arrow-up'
+  | 'arrow-up-right'
+  | 'chat'
+  | 'plus'
   | 'chevron'
   | 'check'
   | 'clock'
@@ -24,6 +27,9 @@ const iconShapes: Record<IconName, ReactNode> = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   'arrow-left': <path d="M19 12H5m6 6-6-6 6-6" />,
   'arrow-up': <path d="M12 19V5m-6 6 6-6 6 6" />,
+  'arrow-up-right': <path d="M7 17 17 7M8 7h9v9" />,
+  chat: <path d="M4 18.5 5.4 15A8 8 0 1 1 9 18.6L4 18.5Z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   chevron: <path d="m7 10 5 5 5-5" />,
   check: <path d="m5 12 4 4L19 6" />,
   clock: (

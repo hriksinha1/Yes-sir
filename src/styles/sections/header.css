@@ -1,0 +1,241 @@
+.site-header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
+}
+
+.site-header--solid {
+  border-bottom-color: var(--border-default);
+  background: var(--bg-header);
+  backdrop-filter: blur(14px);
+}
+
+.site-header__inner {
+  display: flex;
+  min-height: var(--header-height);
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.brand img {
+  width: 132px;
+  height: auto;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-flex;
+  min-height: var(--control-sm);
+  align-items: center;
+  padding-inline: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.main-nav a::after {
+  position: absolute;
+  right: var(--space-3);
+  bottom: 10px;
+  left: var(--space-3);
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.main-nav a:hover {
+  color: var(--text-primary);
+}
+
+.main-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-cta {
+  flex: 0 0 auto;
+}
+
+.menu-toggle {
+  display: none;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-circle);
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible {
+  border-radius: var(--radius-circle);
+}
+
+.menu-toggle__lines {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 10px;
+}
+
+.menu-toggle__lines span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  transition: transform var(--dur-base) var(--ease-out), top var(--dur-base) var(--ease-out);
+}
+
+.menu-toggle__lines span:first-child {
+  top: 0;
+}
+
+.menu-toggle__lines span:last-child {
+  top: 8px;
+}
+
+.site-header--open .menu-toggle__lines span:first-child {
+  top: 4px;
+  transform: rotate(45deg);
+}
+
+.site-header--open .menu-toggle__lines span:last-child {
+  top: 4px;
+  transform: rotate(-45deg);
+}
+
+.mobile-menu {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow-y: auto;
+  padding-top: var(--header-height);
+  background: var(--bg-overlay);
+  backdrop-filter: blur(20px);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu__inner {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.mobile-menu__primary a {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--fs-title-3);
+  font-weight: var(--fw-title-sm);
+  letter-spacing: -0.01em;
+}
+
+.mobile-menu__primary li,
+.mobile-menu__secondary li {
+  animation: enter-rise var(--dur-slow) var(--ease-out) both;
+}
+
+.mobile-menu__primary li:nth-child(2) { animation-delay: 40ms; }
+.mobile-menu__primary li:nth-child(3) { animation-delay: 80ms; }
+.mobile-menu__primary li:nth-child(4) { animation-delay: 120ms; }
+.mobile-menu__primary li:nth-child(5) { animation-delay: 160ms; }
+
+.mobile-menu__label {
+  margin-top: var(--space-7);
+}
+
+.mobile-menu__secondary {
+  margin-top: var(--space-2);
+}
+
+.mobile-menu__secondary a {
+  display: flex;
+  min-height: var(--control-sm);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: var(--fs-body);
+}
+
+.mobile-menu__secondary svg {
+  color: var(--text-muted);
+}
+
+.mobile-menu__cta {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.mobile-menu .mobile-menu__cta {
+  width: 100%;
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 821px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-header__inner {
+    gap: var(--space-4);
+  }
+
+  .main-nav a {
+    padding-inline: var(--space-2);
+  }
+
+  .main-nav a::after {
+    right: var(--space-2);
+    left: var(--space-2);
+  }
+
+  .brand img {
+    width: 116px;
+  }
+}
+
+@media (max-width: 820px) {
+  .main-nav,
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+}

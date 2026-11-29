@@ -37,6 +37,6 @@ export const faqs = [
   {
     question: 'How can I contact Yes Sir support?',
     answer:
-      'Call +91 924 024 1690, email accounts@yes-sir.in, or use WhatsApp chat from the website. Support hours follow the booking window of 8 AM to 11 PM.',
+      'Call +91 760 307 0744, email accounts@yes-sir.in, or chat with us on WhatsApp. Support hours follow the booking window of 8 AM to 11 PM.',
   },
 ]

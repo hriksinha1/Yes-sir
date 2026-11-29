@@ -1,53 +1,55 @@
+import { usePager } from '../../components/Carousel'
 import { Icon } from '../../components/Icon'
-import { useCarousel } from '../../components/Carousel'
 import { SectionHeading } from '../../components/SectionHeading'
+import { useMediaQuery } from '../../components/useMediaQuery'
 import { pageCopy } from '../../data/content'
 import { reviews } from '../../data/reviews'
 
 export default function ReviewsSection() {
-  const carousel = useCarousel(reviews)
-  const review = carousel.current
+  const copy = pageCopy.reviews
+  const compact = useMediaQuery('(max-width: 980px)')
+  const pager = usePager(reviews, compact ? 1 : 3)
+  const pageLabel = pager.page + 1
 
   return (
-    <section className="reviews-section section" aria-labelledby="reviews-title">
+    <section className="reviews-section section section--band" id="reviews" aria-labelledby="reviews-title">
       <div className="container">
-        <SectionHeading className="section-heading--split">
-          <h2 id="reviews-title" className="t-title-1">
-            {pageCopy.reviews.title}{' '}{pageCopy.reviews.titleAccent}
-          </h2>
-          <div className="carousel-controls">
-            <button type="button" onClick={carousel.previous} aria-label={pageCopy.reviews.previous}>
+        <div className="reviews-head">
+          <SectionHeading id="reviews-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} />
+          <div className="pager" role="group" aria-label={copy.title + ' ' + copy.titleAccent}>
+            <button type="button" className="icon-button" onClick={pager.previous} aria-label={copy.previous}>
               <Icon name="arrow-left" />
             </button>
-            <button type="button" onClick={carousel.next} aria-label={pageCopy.reviews.next}>
+            <p className="pager__count" aria-live="polite">
+              <span className="sr-only">{copy.page(pageLabel, pager.pageCount)}</span>
+              <span aria-hidden="true">
+                {String(pageLabel).padStart(2, '0')}
+                <span className="pager__total"> / {String(pager.pageCount).padStart(2, '0')}</span>
+              </span>
+            </p>
+            <button type="button" className="icon-button" onClick={pager.next} aria-label={copy.next}>
               <Icon name="arrow" />
             </button>
           </div>
-        </SectionHeading>
-        <article className="review" aria-live="polite">
-          <div className="review__mark" aria-hidden="true">{pageCopy.reviews.quoteMark}</div>
-          <blockquote>{review.quote}</blockquote>
-          <div className="review__footer">
-            <div className="review__person">
-              <span className="review__avatar" aria-hidden="true">{review.name.charAt(0)}</span>
-              <span>
-                <strong>{review.name}</strong>
-                <small>{review.date} · {review.source}</small>
-              </span>
-            </div>
-          </div>
-        </article>
-        <div className="review-dots" aria-label={pageCopy.reviews.choose}>
-          {reviews.map((item, index) => (
-            <button
-              key={item.name}
-              type="button"
-              aria-label={pageCopy.reviews.showBy(item.name)}
-              aria-current={carousel.index === index ? 'true' : undefined}
-              onClick={() => carousel.select(index)}
-            />
-          ))}
         </div>
+        <ul className="review-grid" key={pager.page}>
+          {pager.items.map((review) => (
+            <li className="review" key={review.name}>
+              <figure>
+                <blockquote>
+                  <p>“{review.quote}”</p>
+                </blockquote>
+                <figcaption>
+                  <span className="review__avatar" aria-hidden="true">{review.name.charAt(0)}</span>
+                  <span>
+                    <strong>{review.name}</strong>
+                    <span className="review__source">{review.source} {copy.sourceSuffix}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -1,85 +1,59 @@
+import { ExternalLink } from '../../components/ExternalLink'
+import { Photo } from '../../components/Photo'
+import { SectionHeading } from '../../components/SectionHeading'
 import { claims } from '../../data/claims'
 import { pageCopy } from '../../data/content'
+import { marks, photos } from '../../data/images'
+import { recognition } from '../../data/recognition'
+
+const badges = [marks.privacy, marks.lgbtq, marks.certified]
 
 export default function TrustSection() {
+  const copy = pageCopy.trust
   const trustedMen = new Intl.NumberFormat('en-IN').format(claims.trustedMen)
 
   return (
     <section className="trust-section section" id="trust" aria-labelledby="trust-title">
-      <div className="container trust-layout">
-        <div className="trust-copy">
-          <h2 id="trust-title" className="t-title-1">
-            {pageCopy.trust.title}{' '}{pageCopy.trust.titleAccent}
-          </h2>
-          <p>{pageCopy.trust.description}</p>
-          <div className="trust-number">
-            <strong className="trust-number__value">
-              <span className="trust-number__ghost" aria-hidden="true">
-                {trustedMen}<span className="trust-number__plus">{claims.trustedMenPlus}</span>
-              </span>
-              <span className="trust-number__live" aria-live="off">
-                {trustedMen}<span className="trust-number__plus">{claims.trustedMenPlus}</span>
-              </span>
-            </strong>
-            <span>{pageCopy.trust.trustedLabel}</span>
-          </div>
-          <div className="trust-badges">
-            <img
-              src="/images/trust-badge-1.png"
-              alt={pageCopy.trust.privacyAlt}
-              width={500}
-              height={500}
-              loading="lazy"
-            />
-            <img
-              src="/images/trust-badge-2.png"
-              alt={pageCopy.trust.lgbtqAlt}
-              width={500}
-              height={500}
-              loading="lazy"
-            />
-            <img
-              src="/images/trust-badge-3.png"
-              alt={pageCopy.trust.certifiedAlt}
-              width={500}
-              height={500}
-              loading="lazy"
-            />
-          </div>
+      <div className="container">
+        <div className="press-row">
+          <p className="eyebrow eyebrow--muted">{pageCopy.press.label}</p>
+          <ul className="press-row__list">
+            {recognition.map((item) => (
+              <li key={item.name}>
+                <ExternalLink href={item.href} className="press-row__link" aria-label={item.label}>
+                  <img src={item.image} alt="" width={item.width} height={item.height} loading="lazy" />
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="trust-gallery" aria-label={pageCopy.trust.galleryLabel}>
-          <img
-            className="trust-gallery__main"
-            src="/images/trust-session.webp"
-            alt={pageCopy.trust.mainImageAlt}
-            width={1411}
-            height={752}
-            loading="lazy"
-          />
-          <img
-            className="trust-gallery__top"
-            src="/images/trust-session-2.webp"
-            alt={pageCopy.trust.topImageAlt}
-            width={669}
-            height={365}
-            loading="lazy"
-          />
-          <img
-            className="trust-gallery__bottom"
-            src="/images/trust-session-3.webp"
-            alt={pageCopy.trust.bottomImageAlt}
-            width={1672}
-            height={941}
-            loading="lazy"
-          />
-          <img
-            className="trust-gallery__seal"
-            src="/images/trust-badge-1.png"
-            alt={pageCopy.trust.privacyAlt}
-            width={500}
-            height={500}
-            loading="lazy"
-          />
+        <div className="trust-layout">
+          <figure className="trust-photo frame">
+            <Photo photo={photos.trust} sizes="(max-width: 820px) 100vw, 50vw" />
+          </figure>
+          <div className="trust-copy">
+            <SectionHeading id="trust-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} lead={copy.description} />
+            <dl className="trust-stats">
+              <div>
+                <dt>{copy.trustedLabel}</dt>
+                <dd className="stat">
+                  {trustedMen}
+                  <span className="t-accent">{claims.trustedMenPlus}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{copy.therapistsLabel}</dt>
+                <dd className="stat">{claims.therapistProfiles}</dd>
+              </div>
+            </dl>
+            <ul className="trust-badges" aria-label={copy.badgesLabel}>
+              {badges.map((badge) => (
+                <li key={badge.src}>
+                  <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

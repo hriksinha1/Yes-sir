@@ -1,51 +1,61 @@
 import { useState } from 'react'
+import { Icon } from '../components/Icon'
+import { SectionHeading } from '../components/SectionHeading'
 import { pageCopy } from '../data/content'
 import { faqs } from '../data/faqs'
+import ContactOptions from './ContactOptions'
 
 export default function FaqSection() {
+  const copy = pageCopy.faq
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
     <section className="faq-section section" id="faq" aria-labelledby="faq-title">
       <div className="container faq-layout">
-        <div className="faq-heading">
-          <h2 id="faq-title" className="t-title-1">
-            {pageCopy.faq.title}{' '}<em className="t-accent">{pageCopy.faq.titleAccent}</em>
-          </h2>
-          <p>{pageCopy.faq.description}</p>
+        <div className="faq-aside">
+          <SectionHeading id="faq-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} lead={copy.description} />
+          <ContactOptions />
         </div>
         <div className="faq-content">
           <div className="faq-list">
             {faqs.map((item, index) => {
               const isOpen = openIndex === index
               const answerId = `faq-answer-${index}`
+              const questionId = `faq-question-${index}`
               return (
-                <article className={`faq-item${isOpen ? ' faq-item--open' : ''}`} key={item.question}>
+                <div className={`faq-item${isOpen ? ' faq-item--open' : ''}`} key={item.question}>
                   <h3>
                     <button
+                      id={questionId}
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={answerId}
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                     >
-                      {item.question}
-                      <span aria-hidden="true">{isOpen ? pageCopy.faq.open : pageCopy.faq.closed}</span>
+                      <span>{item.question}</span>
+                      <span className="faq-item__icon" aria-hidden="true">
+                        <Icon name="plus" size={18} />
+                      </span>
                     </button>
                   </h3>
-                  <div className="faq-answer" id={answerId} hidden={!isOpen}>
+                  <div className="faq-answer" id={answerId} role="region" aria-labelledby={questionId} hidden={!isOpen}>
                     <p>{item.answer}</p>
                   </div>
-                </article>
+                </div>
               )
             })}
           </div>
           <details className="about-details">
             <summary>
-              {pageCopy.seo.aboutSummary}
-              <span aria-hidden="true">{pageCopy.faq.closed}</span>
+              <span>{pageCopy.seo.aboutSummary}</span>
+              <span className="faq-item__icon" aria-hidden="true">
+                <Icon name="plus" size={18} />
+              </span>
             </summary>
-            <div className="about-details__content prose">
-              {pageCopy.seo.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <div className="about-details__content">
+              {pageCopy.seo.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </details>
         </div>

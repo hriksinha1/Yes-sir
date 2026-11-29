@@ -1,0 +1,236 @@
+/* Two price tiers and the city check share one ruled row, like a printed rate card. */
+.price-tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  margin-top: var(--space-9);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.price-tier,
+.city-check {
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.price-tier:first-child {
+  padding-left: 0;
+}
+
+.price-tier + .price-tier,
+.city-check {
+  border-left: 1px solid var(--border-default);
+}
+
+.price-tier--selected {
+  background: linear-gradient(var(--bg-brand-tint), var(--bg-brand-tint)) padding-box;
+}
+
+.price-tier--selected:first-child {
+  padding-left: var(--space-5);
+}
+
+.price-tier__cities {
+  min-height: 3em;
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+}
+
+.price-tier__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.price-tier__prefix {
+  width: 100%;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.price-tier__value {
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: var(--fw-display);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.price-tier__unit {
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.price-tier__note {
+  margin-top: var(--space-3);
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+}
+
+.city-check__status {
+  min-height: 3em;
+  margin-top: var(--space-3);
+  color: var(--text-primary);
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+}
+
+.city-check__note {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.city-directory {
+  margin-top: var(--space-9);
+}
+
+.city-directory__title {
+  color: var(--text-primary);
+  font-size: var(--fs-title-4);
+  font-weight: var(--fw-title-sm);
+  line-height: 1.2;
+}
+
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  margin-top: var(--space-5);
+}
+
+.city-link {
+  display: grid;
+  min-height: 72px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: var(--space-2);
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.city-link__name {
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.city-link__rate {
+  grid-row: 2;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.city-link > svg {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.city-link:hover {
+  border-color: var(--border-brand-strong);
+}
+
+.city-link:hover .city-link__name,
+.city-link:hover > svg,
+.city-link--selected .city-link__name,
+.city-link--selected > svg {
+  color: var(--text-brand);
+}
+
+.city-link:hover > svg {
+  transform: translate(2px, -2px);
+}
+
+.city-link--selected {
+  border-color: var(--border-brand-full);
+}
+
+.city-directory__note {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+@media (max-width: 980px) {
+  .price-tiers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .city-check {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    padding-left: 0;
+    border-top: 1px solid var(--border-default);
+    border-left: 0;
+  }
+
+  .city-check .field-label,
+  .city-check .select {
+    grid-column: 1;
+  }
+
+  .city-check__status {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    margin: 0;
+  }
+
+  .city-check__note {
+    grid-column: 1 / -1;
+  }
+
+  .city-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .price-tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .price-tier,
+  .price-tier + .price-tier {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .price-tier--selected,
+  .price-tier--selected:first-child {
+    padding-inline: var(--space-4);
+  }
+
+  .price-tier + .price-tier {
+    border-top: 1px solid var(--border-default);
+  }
+
+  .price-tier__cities {
+    min-height: 0;
+  }
+
+  .city-check {
+    grid-template-columns: 1fr;
+  }
+
+  .city-check__status {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--space-3);
+  }
+
+  .city-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-4);
+  }
+}

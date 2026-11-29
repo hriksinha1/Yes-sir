@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint src tests playwright.config.ts scripts/shots.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
+    "lint": "oxlint src tests playwright.config.ts vite.config.ts scripts/shots.mjs scripts/prerender.mjs",
     "typecheck": "tsc -b --pretty false",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
     "shots": "node scripts/shots.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "images": "python3 scripts/build-images.py"
   },
   "dependencies": {
     "react": "^19.3.1",

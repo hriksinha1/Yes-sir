@@ -1,38 +1,30 @@
 import { useEffect, useState } from 'react'
-import { Button } from '../components/Button'
 import { Icon } from '../components/Icon'
+import { Photo } from '../components/Photo'
 import { StoreLinks } from '../components/StoreLinks'
+import { claims } from '../data/claims'
 import { pageCopy } from '../data/content'
+import { photos } from '../data/images'
 import { bookingUrl } from '../data/site'
-import ContactStrip from './ContactStrip'
-import WhatsAppSection from './WhatsAppSection'
 
+/** One-tap booking on phones, hidden whenever another primary CTA or the footer is on screen. */
 function StickyBookingBar() {
-  const [heroVisible, setHeroVisible] = useState(true)
-  const [bookingVisible, setBookingVisible] = useState(false)
+  const [hidden, setHidden] = useState(true)
 
   useEffect(() => {
-    const hero = document.getElementById('top')
-    const booking = document.getElementById('book')
-    if (!hero || !booking) return
-
+    const targets = [...document.querySelectorAll('[data-primary-cta], .site-footer')]
+    const visible = new Set<Element>()
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.target.id === 'top') setHeroVisible(entry.isIntersecting)
-        if (entry.target.id === 'book') setBookingVisible(entry.isIntersecting)
-      })
+      entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)))
+      setHidden(visible.size > 0)
     })
-
-    observer.observe(hero)
-    observer.observe(booking)
+    targets.forEach((target) => observer.observe(target))
     return () => observer.disconnect()
   }, [])
 
-  if (heroVisible || bookingVisible) return null
-
   return (
-    <div className="sticky-booking-bar">
-      <a className="button button--gold sticky-booking" href={bookingUrl}>
+    <div className={`sticky-booking-bar${hidden ? '' : ' sticky-booking-bar--visible'}`} aria-hidden={hidden}>
+      <a className="button button--gold" href={bookingUrl} tabIndex={hidden ? -1 : undefined}>
         {pageCopy.finalCta.bookingAction}
         <Icon name="arrow" />
       </a>
@@ -41,31 +33,33 @@ function StickyBookingBar() {
 }
 
 export default function FinalCta() {
+  const copy = pageCopy.finalCta
+
   return (
     <>
-      <section className="final-cta section" id="book" aria-labelledby="final-cta-title">
-        <div className="container final-cta__inner">
-          <h2 id="final-cta-title" className="t-title-1">{pageCopy.finalCta.title}</h2>
-          <p>{pageCopy.finalCta.description}</p>
-          <Button
-            variant="gold"
-            href={bookingUrl}
-            className="final-cta__button"
-          >
-            {pageCopy.finalCta.bookingAction}
-            <Icon name="arrow" />
-          </Button>
-          <StoreLinks />
-          <p className="final-cta__support">{pageCopy.finalCta.humanSupport}</p>
+      <section className="final-cta" id="book" aria-labelledby="final-cta-title">
+        <div className="final-cta__media">
+          <Photo photo={photos.closing} className="final-cta__image" sizes="(max-width: 820px) 100vw, 55vw" />
         </div>
-      </section>
-      <section className="final-support section" aria-labelledby="final-support-title">
-        <div className="container">
-          <h2 id="final-support-title" className="t-title-2">
-            {pageCopy.finalCta.alternateTitle}
-          </h2>
-          <WhatsAppSection />
-          <ContactStrip />
+        <div className="container final-cta__layout">
+          <div className="final-cta__content">
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h2 id="final-cta-title" className="section-title final-cta__title">
+              {copy.title}
+            </h2>
+            <p className="section-lead">{copy.description}</p>
+            <a className="button button--gold button--lg" href={bookingUrl} data-primary-cta>
+              {copy.bookingAction}
+              <Icon name="arrow" />
+            </a>
+            <p className="final-cta__offer">
+              {copy.offerPrefix} <strong>{claims.firstBookingOffer}</strong> {copy.offerSuffix}
+            </p>
+            <div className="final-cta__apps">
+              <p className="eyebrow eyebrow--muted">{copy.appsLabel}</p>
+              <StoreLinks />
+            </div>
+          </div>
         </div>
       </section>
       <StickyBookingBar />
