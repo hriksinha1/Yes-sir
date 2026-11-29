@@ -41,7 +41,6 @@ export default function PricingCoverage() {
             {selectedCity && pageCopy.pricing.selectedRate(selectedCity.name, selectedCity.price)}
           </p>
         </div>
-        <p className="price-note">{pageCopy.pricing.priceNote}</p>
         <div className="city-ledger">
           <ul className="city-list" id="cities">
             {cities.map((city) => (
@@ -60,6 +59,7 @@ export default function PricingCoverage() {
             ))}
           </ul>
         </div>
+        <p className="price-note">{pageCopy.pricing.priceNote}</p>
         <p className="city-disclaimer">{pageCopy.cities.disclaimer}</p>
       </div>
     </section>

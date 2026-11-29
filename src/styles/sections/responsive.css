@@ -375,25 +375,31 @@
     font-size: var(--fs-body-sm);
   }
 
-  .service-stage,
-  .service-stage__content {
-    min-height: 500px;
-  }
-
-  .service-stage__shade {
-    background: var(--g-scrim-photo);
+  .service-stage__visual {
+    height: min(78vw, 300px);
   }
 
   .service-stage__content {
+    grid-template-columns: 1fr;
+    gap: 8px;
     padding: 24px 20px;
   }
 
-  .service-stage__content--bottom-left {
-    justify-content: flex-end;
+  .service-stage__count,
+  .service-stage h3,
+  .service-tags,
+  .service-stage .button {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .service-stage__content--top-left {
-    justify-content: flex-start;
+  .service-stage h3 {
+    font-size: var(--fs-title-2);
+  }
+
+  .service-stage .button {
+    justify-self: start;
+    margin-top: 8px;
   }
 
   .service-tags {

@@ -29,16 +29,18 @@ export default function ServicesSection() {
           </div>
         </SectionHeading>
         <article className="service-stage" aria-live="polite">
-          <img
-            className="service-stage__image"
-            src={service.image}
-            alt={service.alt}
-            width={service.width}
-            height={service.height}
-            style={{ objectPosition: service.imagePosition }}
-          />
-          <div className="service-stage__shade" />
-          <div className={`service-stage__content service-stage__content--${service.contentPosition}`}>
+          <div className="service-stage__visual">
+            <img
+              className="service-stage__image"
+              src={service.image}
+              alt={service.alt}
+              width={service.width}
+              height={service.height}
+              loading="lazy"
+              style={{ objectPosition: service.imagePosition }}
+            />
+          </div>
+          <div className="service-stage__content">
             <p className="service-stage__count">
               {String(carousel.index + 1).padStart(2, '0')} / {String(carousel.count).padStart(2, '0')}
             </p>
