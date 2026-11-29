@@ -12,10 +12,12 @@
 .final-cta__media {
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: 0;
+  top: 50%;
   left: 0;
   width: 55%;
+  /* As in the hero: the height is capped by the width, so both people stay in the frame. */
+  height: min(100%, 60vw);
+  transform: translateY(-50%);
 }
 
 .final-cta__media::after {
@@ -23,7 +25,8 @@
   inset: 0;
   background:
     linear-gradient(270deg, var(--bg-canvas) 0%, var(--scrim-55) 20%, var(--scrim-0) 46%),
-    linear-gradient(90deg, var(--bg-canvas) 0%, var(--scrim-0) 7%);
+    linear-gradient(90deg, var(--bg-canvas) 0%, var(--scrim-0) 7%),
+    linear-gradient(180deg, var(--bg-canvas) 0%, var(--scrim-0) 9%, var(--scrim-0) 91%, var(--bg-canvas) 100%);
   content: "";
 }
 
@@ -98,8 +101,10 @@
   .final-cta__media {
     position: relative;
     z-index: 0;
+    top: 0;
     width: 100%;
     height: clamp(240px, 56vw, 420px);
+    transform: none;
   }
 
   .final-cta__media::after {
