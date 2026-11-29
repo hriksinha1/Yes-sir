@@ -15,7 +15,7 @@ export default function ServicesSection() {
         <SectionHeading className="section-heading--split">
           <div>
             <h2 id="services-title" className="t-title-1">
-              {pageCopy.services.title}{' '}<em className="t-accent">{pageCopy.services.titleAccent}</em>
+              {pageCopy.services.title}{' '}{pageCopy.services.titleAccent}
             </h2>
             <p>{pageCopy.services.description}</p>
           </div>
@@ -29,9 +29,16 @@ export default function ServicesSection() {
           </div>
         </SectionHeading>
         <article className="service-stage" aria-live="polite">
-          <img className="service-stage__image" src={service.image} alt={service.alt} />
+          <img
+            className="service-stage__image"
+            src={service.image}
+            alt={service.alt}
+            width={service.width}
+            height={service.height}
+            style={{ objectPosition: service.imagePosition }}
+          />
           <div className="service-stage__shade" />
-          <div className="service-stage__content">
+          <div className={`service-stage__content service-stage__content--${service.contentPosition}`}>
             <p className="service-stage__count">
               {String(carousel.index + 1).padStart(2, '0')} / {String(carousel.count).padStart(2, '0')}
             </p>

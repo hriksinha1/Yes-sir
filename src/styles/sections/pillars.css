@@ -4,8 +4,6 @@
 
 .pillars-section h2 {
   max-width: none;
-  margin-bottom: 40px;
-  text-align: center;
 }
 
 .pillars-list {
@@ -13,11 +11,12 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
+  border-block: 1px solid var(--border-default);
   list-style: none;
 }
 
 .pillar {
-  padding-inline: 22px;
+  padding: 28px 22px;
 }
 
 .pillar:first-child {
@@ -26,6 +25,17 @@
 
 .pillar + .pillar {
   border-left: 1px solid var(--border-default);
+}
+
+.pillar__icon {
+  display: inline-flex;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.pillar__icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .pillar h3 {

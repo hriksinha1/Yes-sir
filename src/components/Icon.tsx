@@ -16,6 +16,9 @@ export type IconName =
   | 'play'
   | 'pin'
   | 'phone'
+  | 'shield-check'
+  | 'lock'
+  | 'receipt'
 
 const iconShapes: Record<IconName, ReactNode> = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
@@ -59,6 +62,24 @@ const iconShapes: Record<IconName, ReactNode> = {
   ),
   phone: (
     <path d="M6.6 3.8 9 3.2l2 4.7-2 1.4a14.6 14.6 0 0 0 5.7 5.7l1.4-2 4.7 2-.6 2.4a3 3 0 0 1-3.1 2.3A16.9 16.9 0 0 1 4.3 7a3 3 0 0 1 2.3-3.2Z" />
+  ),
+  'shield-check': (
+    <>
+      <path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+    </>
+  ),
+  receipt: (
+    <>
+      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+      <path d="M9 8h6m-6 4h6m-6 4h3" />
+    </>
   ),
 }
 

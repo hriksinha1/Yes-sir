@@ -32,11 +32,16 @@
 
 .service-stage__content {
   display: flex;
+  width: min(100%, 560px);
   min-height: 540px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
   padding: clamp(26px, 5vw, 58px);
+}
+
+.service-stage__content--top-left {
+  justify-content: flex-start;
 }
 
 .service-stage__count {

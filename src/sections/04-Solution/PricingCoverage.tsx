@@ -8,32 +8,16 @@ import { cityPageUrl } from '../../data/site'
 export default function PricingCoverage() {
   const [selectedCitySlug, setSelectedCitySlug] = useState('')
   const selectedCity = cities.find((city) => city.slug === selectedCitySlug)
-  const isKolkataSelected = selectedCity?.slug === 'kolkata'
-  const isOtherCitySelected = Boolean(selectedCity && !isKolkataSelected)
 
   return (
     <section className="pricing-section section" id="pricing" aria-labelledby="pricing-title">
       <div className="container">
         <SectionHeading className="section-heading--center">
           <h2 id="pricing-title" className="t-title-1">
-            {pageCopy.pricing.title}{' '}<em className="t-accent">{pageCopy.pricing.titleAccent}</em>
+            {pageCopy.pricing.title}{' '}{pageCopy.pricing.titleAccent}
           </h2>
           <p>{pageCopy.pricing.description}</p>
         </SectionHeading>
-        <div className="pricing-cards">
-          <article className={`price-card price-card--wide${isOtherCitySelected ? ' price-card--selected' : ''}`}>
-            <p className="price-card__cities">{pageCopy.pricing.otherCities}</p>
-            <p className="price-card__label">{pageCopy.pricing.startingFrom}</p>
-            <p className="price-card__amount">{pageCopy.pricing.otherCityPrice}<span>{pageCopy.pricing.rateSuffix}</span></p>
-            <p className="price-card__fine">{pageCopy.pricing.rateDetails}</p>
-          </article>
-          <article className={`price-card${isKolkataSelected ? ' price-card--selected' : ''}`}>
-            <p className="price-card__cities">{pageCopy.pricing.kolkata}</p>
-            <p className="price-card__label">{pageCopy.pricing.startingFrom}</p>
-            <p className="price-card__amount">{pageCopy.pricing.kolkataPrice}<span>{pageCopy.pricing.rateSuffix}</span></p>
-            <p className="price-card__fine">{pageCopy.pricing.rateDetails}</p>
-          </article>
-        </div>
         <div className="city-price-selector">
           <div>
             <strong>{pageCopy.pricing.locationTitle}</strong>
@@ -58,20 +42,23 @@ export default function PricingCoverage() {
           </p>
         </div>
         <p className="price-note">{pageCopy.pricing.priceNote}</p>
-        <div className="city-list">
-          {cities.map((city) => (
-            <a
-              className={`city-link${selectedCitySlug === city.slug ? ' city-link--selected' : ''}`}
-              href={cityPageUrl(city.slug)}
-              key={city.slug}
-            >
-              <span className="city-link__name"><Icon name="pin" size={18} />{city.name}</span>
-              <span className="city-link__rate">
-                {pageCopy.cities.ratePrefix} {city.price} {pageCopy.cities.rateSuffix}
-              </span>
-              <Icon name="arrow" size={18} />
-            </a>
-          ))}
+        <div className="city-ledger">
+          <ul className="city-list" id="cities">
+            {cities.map((city) => (
+              <li key={city.slug}>
+                <a
+                  className={`city-link${selectedCitySlug === city.slug ? ' city-link--selected' : ''}`}
+                  href={cityPageUrl(city.slug)}
+                >
+                  <span className="city-link__name"><Icon name="pin" size={18} />{city.name}</span>
+                  <span className="city-link__rate">
+                    {pageCopy.cities.ratePrefix} {city.price} {pageCopy.cities.rateSuffix}
+                  </span>
+                  <Icon name="arrow" size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <p className="city-disclaimer">{pageCopy.cities.disclaimer}</p>
       </div>
