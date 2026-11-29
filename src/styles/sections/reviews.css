@@ -30,6 +30,8 @@
  * Touch swiping is the browser's own.
  */
 .review-rail {
+  /* Contains the links' absolutely positioned screen-reader text; without it the page scrolls sideways. */
+  position: relative;
   display: grid;
   grid-auto-columns: calc((100% - var(--space-8)) / 2.28);
   grid-auto-flow: column;
