@@ -143,6 +143,19 @@
 .city-check__link {
   align-self: flex-start;
   font-size: var(--fs-body-sm);
+  animation: enter-fade var(--dur-base) var(--ease-out) both;
+}
+
+.city-check__message--changed {
+  display: block;
+  animation: enter-rise-sm var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes enter-rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .rate-card__footer {

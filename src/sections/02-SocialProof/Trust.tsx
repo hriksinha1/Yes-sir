@@ -12,11 +12,13 @@ const badges = [marks.privacy, marks.lgbtq, marks.certified]
 export default function TrustSection() {
   const copy = pageCopy.trust
   const trustedMen = new Intl.NumberFormat('en-IN').format(claims.trustedMen)
+  const therapists = Number.parseInt(claims.therapistProfiles, 10)
+  const therapistsSuffix = claims.therapistProfiles.replace(/^\d+/, '')
 
   return (
     <section className="trust-section section" id="trust" aria-labelledby="trust-title">
       <div className="container">
-        <div className="press">
+        <div className="press" data-reveal>
           <p className="eyebrow eyebrow--muted">{pageCopy.press.label}</p>
           <ul className="press__list">
             {recognition.map((item) => (
@@ -33,7 +35,7 @@ export default function TrustSection() {
           </ul>
         </div>
         <div className="trust-layout">
-          <figure className="trust-photo frame">
+          <figure className="trust-photo frame" data-reveal="develop" data-parallax>
             <Photo photo={photos.trust} sizes="(max-width: 820px) 100vw, 98vw" />
           </figure>
           <div className="trust-copy">
@@ -43,20 +45,27 @@ export default function TrustSection() {
               title={copy.title}
               lead={copy.description}
             />
-            <dl className="trust-stats">
+            <dl className="trust-stats" data-reveal="group">
               <div>
                 <dt>{copy.trustedLabel}</dt>
                 <dd className="stat stat--lead">
-                  {trustedMen}
+                  <span className="stat__count" data-count={claims.trustedMen}>
+                    {trustedMen}
+                  </span>
                   <span className="t-accent">{claims.trustedMenPlus}</span>
                 </dd>
               </div>
               <div>
                 <dt>{copy.therapistsLabel}</dt>
-                <dd className="stat">{claims.therapistProfiles}</dd>
+                <dd className="stat">
+                  <span className="stat__count" data-count={therapists}>
+                    {therapists}
+                  </span>
+                  {therapistsSuffix}
+                </dd>
               </div>
             </dl>
-            <ul className="trust-badges" aria-label={copy.badgesLabel}>
+            <ul className="trust-badges" aria-label={copy.badgesLabel} data-reveal="group">
               {badges.map((badge) => (
                 <li key={badge.src}>
                   <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" />

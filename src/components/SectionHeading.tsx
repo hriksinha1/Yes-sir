@@ -25,7 +25,7 @@ export function SectionHeading({
   children,
 }: SectionHeadingProps) {
   return (
-    <header className={['section-heading', className].filter(Boolean).join(' ')}>
+    <header className={['section-heading', className].filter(Boolean).join(' ')} data-reveal="group">
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id} className="section-title">
         {title}

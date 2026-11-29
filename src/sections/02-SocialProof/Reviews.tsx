@@ -18,7 +18,7 @@ export default function ReviewsSection() {
       <div className="container">
         <div className="reviews-head">
           <SectionHeading id="reviews-title" eyebrow={copy.eyebrow} title={copy.title} />
-          <div className="pager">
+          <div className="pager" data-reveal>
             <button type="button" className="icon-button" onClick={rail.previous} aria-label={copy.previous}>
               <ArrowLeft aria-hidden="true" size={18} />
             </button>
@@ -35,7 +35,7 @@ export default function ReviewsSection() {
           </div>
         </div>
         {/* A scrollable region has to be reachable by keyboard, hence the tab stop on the list. */}
-        <ul className="review-rail" ref={rail.ref} tabIndex={0} aria-label={copy.listLabel}>
+        <ul className="review-rail" ref={rail.ref} tabIndex={0} aria-label={copy.listLabel} data-reveal="slide">
           {reviews.map((review) => (
             <li className="review" key={review.name}>
               <figure>

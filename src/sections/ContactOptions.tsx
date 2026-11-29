@@ -22,7 +22,7 @@ export default function ContactOptions() {
   ]
 
   return (
-    <div className="contact-options" id="contact">
+    <div className="contact-options" id="contact" data-reveal="group">
       <p className="contact-options__title">{copy.title}</p>
       <p className="contact-options__description">{copy.description}</p>
       <ul>

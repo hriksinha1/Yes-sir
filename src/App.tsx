@@ -8,8 +8,11 @@ import FinalCta from './sections/07-FinalCta'
 import SiteFooter from './sections/08-SiteFooter'
 import SiteHeader from './sections/SiteHeader'
 import { pageCopy } from './data/content'
+import { usePageMotion } from './motion/usePageMotion'
 
 function App() {
+  usePageMotion()
+
   return (
     <>
       <a className="skip-link" href="#main">

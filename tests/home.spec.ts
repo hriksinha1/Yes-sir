@@ -3,6 +3,18 @@ import { photos } from '../src/data/images'
 
 const isCompact = (page: Page) => (page.viewportSize()?.width ?? 1440) <= 820
 
+/**
+ * Waits until no time-based animation is running (scroll reveals, the hero entrance). Animations
+ * driven by the scroll position itself (Motion's scroll(), on a ScrollTimeline) never finish, so
+ * they are left out: they rest wherever the page is scrolled to.
+ */
+async function settle(page: Page) {
+  await page.waitForTimeout(120) // lets IntersectionObserver report what just scrolled in
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.timeline !== document.timeline || animation.playState !== 'running'),
+  )
+}
+
 async function scrollThrough(page: Page) {
   await page.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += 500) {
@@ -10,6 +22,7 @@ async function scrollThrough(page: Page) {
       await new Promise((resolve) => setTimeout(resolve, 40))
     }
   })
+  await settle(page)
 }
 
 /** Waits for hydration: until React attaches, the prerendered controls look ready but do nothing. */
@@ -235,7 +248,7 @@ test.describe('photography', () => {
       await open(page)
       for (const spread of spreads) {
         await page.locator(spread.section).evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
-        await page.waitForTimeout(150)
+        await settle(page)
         const result = await page.locator(spread.section).evaluate((section, subjects) => {
           const image = section.querySelector('img.photo') as HTMLImageElement
           const frame = image.getBoundingClientRect()

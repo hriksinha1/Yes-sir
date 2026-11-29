@@ -139,6 +139,7 @@ export default function SiteHeader() {
         <BookingLink className="header-cta" variant={ctaVisible ? 'outline' : 'gold'} size="sm" arrow={false} />
         <MobileMenu />
       </div>
+      <span className="scroll-progress" aria-hidden="true" data-scroll-progress />
     </header>
   )
 }

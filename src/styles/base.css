@@ -405,12 +405,13 @@ p {
   object-fit: cover;
   object-position: var(--focus, 50% 50%);
   filter: var(--photo-filter);
-  transition: transform var(--dur-slow) var(--ease-out);
+  transition: scale var(--dur-slow) var(--ease-out);
 }
 
+/* `scale`, not `transform`: it composes with the scroll drift that Motion runs on `transform`. */
 .frame--link:hover .photo,
 .frame:hover > .photo {
-  transform: scale(1.03);
+  scale: 1.03;
 }
 
 /* ------------------------------------------------------------------ */
@@ -495,7 +496,8 @@ p {
 }
 
 /* ------------------------------------------------------------------ */
-/* Motion: the hero enters once; nothing else waits for the scroll    */
+/* Motion: the hero enters on load (CSS); the rest arrives as it      */
+/* scrolls in (src/motion/page-motion.ts, Motion's inView and scroll)  */
 /* ------------------------------------------------------------------ */
 
 @keyframes enter-rise {
@@ -533,7 +535,7 @@ p {
 .stat,
 .rate-card__value,
 .step__number,
-.hero__fact dt,
+.hero__fact-value,
 .pager__count,
 .worry-card__index,
 .service-tab__index {
@@ -543,4 +545,19 @@ p {
 /* One icon set at one stroke (lucide's default is 2). */
 svg.lucide {
   stroke-width: 1.5;
+}
+
+/* A counting figure holds its final width (set while it counts), so nothing beside it moves. */
+.stat__count {
+  display: inline-block;
+}
+
+/* Printing, or saving a page that never scrolled: every revealed part is shown. */
+@media print {
+  [data-reveal],
+  [data-reveal] > * {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
 }

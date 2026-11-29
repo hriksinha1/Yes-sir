@@ -22,7 +22,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="site-footer">
-      <div className="container footer-main">
+      <div className="container footer-main" data-reveal="group">
         <div className="footer-brand">
           <a className="brand" href="#top" aria-label={pageCopy.header.brandLabel}>
             <img src={marks.logo.src} width={marks.logo.width} height={marks.logo.height} alt="" loading="lazy" />

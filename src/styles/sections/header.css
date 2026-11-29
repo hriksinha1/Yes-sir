@@ -24,6 +24,19 @@
   opacity: 1;
 }
 
+/* Page progress: a hairline along the header's lower edge, filled by Motion's scroll(). */
+.scroll-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--text-subtle);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 .site-header__inner {
   display: flex;
   min-height: var(--header-height);

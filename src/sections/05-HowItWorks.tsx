@@ -16,16 +16,17 @@ export default function HowItWorks() {
           title={`${copy.title} ${copy.titleConnector}`}
           accent={copy.titleAccent}
         />
-        <ol className="steps-list">
+        <ol className="steps-list" data-reveal="group">
           {copy.items.map((step) => (
             <li className="step panel" key={step.number}>
               <span className="step__number" aria-hidden="true">{step.number}</span>
+              <span className="step__rule" aria-hidden="true" data-reveal="rule" />
               <h3 className="step__title">{step.title}</h3>
               <p>{step.text}</p>
             </li>
           ))}
         </ol>
-        <div className="steps-footer">
+        <div className="steps-footer" data-reveal>
           <p className="steps-footer__outcome">{copy.outcome}</p>
           <div className="steps-footer__actions">
             <BookingLink watched />

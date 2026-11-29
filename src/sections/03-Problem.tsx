@@ -31,11 +31,11 @@ export default function Problem() {
           lead={problemCopy.description}
         />
         <div className="problem-body">
-          <figure className="problem-photo frame">
+          <figure className="problem-photo frame" data-reveal="develop">
             <Photo photo={photos.problem} sizes="(max-width: 820px) 100vw, 40vw" />
           </figure>
           <div className="problem-cards">
-            <ol className="worry-list" id="solution">
+            <ol className="worry-list" id="solution" data-reveal="group">
               {problems.map((problem, index) => {
                 const pillar = pillars[index]
                 const Icon = pillar ? pillarIcons[pillar.icon] : null
@@ -66,7 +66,7 @@ export default function Problem() {
                 )
               })}
             </ol>
-            <p className="problem-bridge">{problemCopy.bridge}</p>
+            <p className="problem-bridge" data-reveal>{problemCopy.bridge}</p>
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@
   margin-top: var(--space-8);
 }
 
-/* Each step a card: the gold numeral, then a hairline, then the step. */
+/* Each step a card: the gold numeral, then a hairline that draws in, then the step. */
 .step {
   display: flex;
   flex-direction: column;
@@ -21,10 +21,16 @@
   letter-spacing: -0.02em;
 }
 
-.step__title {
+.step__rule {
+  display: block;
+  height: 1px;
   margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-default);
+  background: var(--border-strong);
+  transform-origin: left center;
+}
+
+.step__title {
+  margin-top: var(--space-5);
   color: var(--text-primary);
   font-size: var(--fs-title-4);
   font-weight: var(--fw-title-sm);
@@ -78,10 +84,12 @@
     grid-row: 1 / span 2;
   }
 
+  .step__rule {
+    display: none;
+  }
+
   .step__title {
     margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
 
   .steps-footer {

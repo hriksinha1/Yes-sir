@@ -23,7 +23,14 @@ export default function FaqSection() {
           <ContactOptions />
         </div>
         <div className="faq-content">
-          <Accordion className="faq-list" type="single" collapsible value={open} onValueChange={setOpen}>
+          <Accordion
+            className="faq-list"
+            type="single"
+            collapsible
+            value={open}
+            onValueChange={setOpen}
+            data-reveal="group"
+          >
             {faqs.map((item, index) => (
               <AccordionItem key={item.question} value={`faq-${index}`}>
                 <AccordionTrigger>{item.question}</AccordionTrigger>
@@ -33,7 +40,7 @@ export default function FaqSection() {
               </AccordionItem>
             ))}
           </Accordion>
-          <details className="about-details">
+          <details className="about-details" data-reveal>
             <summary>
               <span>{pageCopy.seo.aboutSummary}</span>
               <span className="faq-item__icon" aria-hidden="true">

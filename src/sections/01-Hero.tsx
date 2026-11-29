@@ -8,7 +8,7 @@ export default function Hero() {
   const copy = pageCopy.hero
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title" data-parallax="exit">
       <div className="container hero__layout">
         <div className="hero__content">
           <h1 id="hero-title" className="hero__title">

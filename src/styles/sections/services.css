@@ -87,6 +87,7 @@
 }
 
 .service-list {
+  position: relative;
   display: flex;
   grid-column: 9 / span 4;
   grid-row: 1;
@@ -163,6 +164,27 @@
 
 .service-tab[data-state="active"]::after {
   transform: none;
+}
+
+/* Once placed, one bar glides between tabs (src/motion/useTabIndicator.ts) instead. */
+.service-list__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--bg-brand);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.service-list--glide .service-list__indicator {
+  opacity: 1;
+}
+
+.service-list--glide .service-tab::after {
+  display: none;
 }
 
 .service-tab[data-state="active"] .service-tab__arrow {
