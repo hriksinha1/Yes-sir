@@ -4,8 +4,20 @@
   font-family: "League Spartan";
   src: url("/fonts/league-spartan-latin.woff2") format("woff2");
   font-style: normal;
-  font-weight: 600 800;
+  font-weight: 700 900;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "League Spartan Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  size-adjust: 92%;
+  ascent-override: 70%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -46,57 +58,280 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-400-devanagari.woff2") format("woff2");
+  src: url("/fonts/poppins-400-rupee.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  unicode-range: U+0900-097F, U+20B9;
+  unicode-range: U+20B9;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-500-devanagari.woff2") format("woff2");
+  src: url("/fonts/poppins-500-rupee.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  unicode-range: U+0900-097F, U+20B9;
+  unicode-range: U+20B9;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-600-devanagari.woff2") format("woff2");
+  src: url("/fonts/poppins-600-rupee.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  unicode-range: U+0900-097F, U+20B9;
+  unicode-range: U+20B9;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-700-devanagari.woff2") format("woff2");
+  src: url("/fonts/poppins-700-rupee.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  unicode-range: U+0900-097F, U+20B9;
+  unicode-range: U+20B9;
+}
+
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 97.5%;
+  ascent-override: 105%;
+  descent-override: 35%;
+  line-gap-override: 10%;
 }
 
 :root {
   color-scheme: dark;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --black: #050505;
-  --black-soft: #0c0c0c;
-  --gold: #ffb916;
-  --gold-deep: #efaa0c;
-  --white: #f8f7f4;
-  --muted: #bbb9b5;
-  --line: rgba(255, 255, 255, 0.14);
+  --font-display: "League Spartan", "League Spartan Fallback", "Poppins", "Poppins Fallback", system-ui, sans-serif;
+  --font-body: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fw-display: 800;
+  --fw-display-heavy: 900;
+  --fw-title-sm: 700;
+  --fw-body: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-display-1: clamp(2.75rem, 1.4296rem + 5.634vw, 6.5rem);
+  --fs-display-2: clamp(3.25rem, 2.6338rem + 2.629vw, 5rem);
+  --fs-title-1: clamp(2.5rem, 1.9718rem + 2.254vw, 4rem);
+  --fs-title-2: clamp(2rem, 1.5599rem + 1.878vw, 3.25rem);
+  --fs-title-3: clamp(1.625rem, 1.493rem + 0.563vw, 2rem);
+  --fs-title-4: clamp(1.375rem, 1.287rem + 0.376vw, 1.625rem);
+  --fs-title-5: clamp(1.25rem, 1.206rem + 0.188vw, 1.375rem);
+
+  --fs-button-lg: 1.25rem;
+  --fs-button-md: 1rem;
+  --fs-button-sm: 0.875rem;
+  --fs-overline-lg: 0.875rem;
+  --fs-overline: 0.75rem;
+  --fs-overline-sm: 0.6875rem;
+  --fs-footer-title: 0.875rem;
+  --fs-label-lg: 1.5rem;
+  --fs-label-md: 1.25rem;
+
+  --fs-lead: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-body-ui: 1rem;
+  --fs-body-strong: 1rem;
+  --fs-body-sm: 0.875rem;
+  --fs-body-sm-relaxed: 0.875rem;
+  --fs-nav: 0.875rem;
+  --fs-review: clamp(1.2rem, 0.72rem + 1.2vw, 1.8rem);
+  --fs-review-name: 1rem;
+  --fs-link-sm: 0.875rem;
+  --fs-caption: 0.75rem;
+  --fs-caption-strong: 0.75rem;
+  --fs-micro: 0.6875rem;
+  --fs-faq-q: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+  --fs-footer-link: 0.8125rem;
+
+  --color-primary: #F9BA17;
+  --color-primary-50: #FFF9EE;
+  --color-primary-100: #FFF2D9;
+  --color-primary-200: #FFE6B8;
+  --color-primary-300: #FFD688;
+  --color-primary-400: #FFC856;
+  --color-primary-500: #F9BA17;
+  --color-primary-600: #D29C13;
+  --color-primary-700: #A37808;
+  --color-primary-800: #7C5A02;
+  --color-primary-900: #5C4308;
+  --color-primary-950: #322405;
+  --color-amber-end: #E17100;
+
+  --ink-0: #000000;
+  --ink-950: #09090B;
+  --ink-925: #0D0D14;
+  --ink-900: #18181B;
+  --ink-850: #29292B;
+  --ink-800: #27272A;
+  --ink-700: #3F3F46;
+  --ink-600: #52525C;
+  --ink-500: #71717B;
+  --ink-400: #9F9FA9;
+  --ink-300: #D4D4D8;
+  --ink-100: #F4F4F5;
+
+  --color-black-primary: #000000;
+  --color-white-primary: #FFFFFF;
+  --color-green-dark: #115113;
+
+  --bg-canvas: var(--ink-0);
+  --bg-band: var(--ink-950);
+  --bg-card: var(--ink-950);
+  --bg-card-raised: var(--ink-900);
+  --bg-glass: rgb(13 13 20 / 0.60);
+  --bg-control: rgb(41 41 43 / 0.95);
+  --bg-brand: var(--color-primary);
+  --bg-brand-tint: rgb(249 186 23 / 0.10);
+  --bg-brand-tint-strong: rgb(249 186 23 / 0.25);
+  --bg-inverse: #FFFFFF;
+  --fill-subtle: rgb(255 255 255 / 0.05);
+  --fill-hover: rgb(255 255 255 / 0.10);
+  --fill-active: rgb(255 255 255 / 0.20);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: rgb(255 255 255 / 0.80);
+  --text-tertiary: rgb(255 255 255 / 0.70);
+  --text-muted: rgb(255 255 255 / 0.60);
+  --text-subtle: rgb(255 255 255 / 0.50);
+  --text-brand: var(--color-primary);
+  --text-on-brand: #000000;
+  --text-on-inverse: #000000;
+
+  --border-faint: rgb(255 255 255 / 0.05);
+  --border-default: rgb(255 255 255 / 0.10);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --border-emphasis: rgb(255 255 255 / 0.20);
+  --border-control: rgb(255 255 255 / 0.40);
+  --border-brand-soft: rgb(249 186 23 / 0.25);
+  --border-brand: rgb(249 186 23 / 0.30);
+  --border-brand-strong: rgb(249 186 23 / 0.50);
+  --border-brand-full: var(--color-primary);
+
+  --status-success: #4ADE80;
+  --status-success-bg: #112319;
+  --status-success-solid: #115113;
+  --status-danger: #F87171;
+  --status-danger-bg: #261517;
+  --status-info: #60A5FA;
+  --status-info-bg: #131C28;
+  --status-warning: #F99C00;
+  --status-warning-bg: #261B0A;
+
+  --g-divider: linear-gradient(to right, rgb(249 186 23 / 0.30) 0%, #27272A 50%, rgb(249 186 23 / 0.30) 100%);
+  --g-card: linear-gradient(to bottom right, rgb(249 186 23 / 0.03) 0%, rgb(9 9 11 / 0.90) 50%, rgb(0 0 0 / 0.95) 100%);
+  --g-brand: linear-gradient(to bottom right, #F9BA17 0%, #E17100 100%);
+  --g-accent: linear-gradient(to right, #F9BA17 0%, rgb(249 186 23 / 0.70) 50%, rgb(249 186 23 / 0.30) 100%);
+  --g-scrim-hero: linear-gradient(to bottom, rgb(0 0 0 / 0.70) 0%, rgb(0 0 0 / 0.55) 50%, rgb(0 0 0 / 0.80) 100%);
+  --g-scrim-photo: linear-gradient(to top, rgb(0 0 0 / 0.40) 0%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.10) 100%);
+  --g-awards: linear-gradient(to bottom, #202022 0%, #171719 15%, #000000 45%);
+  --glow-brand-sm: 0 0 16px 0 rgb(249 186 23 / 0.30);
+  --glow-brand-md: 0 0 32px 0 rgb(249 186 23 / 0.35);
+  --glow-brand-lg: 0 8px 48px 0 rgb(249 186 23 / 0.40);
+  --ring-on-brand: 0 0 0 2px #000000, 0 0 0 4px #FFFFFF;
+  --ring-on-dark: 0 0 0 2px #000000, 0 0 0 4px #F9BA17;
+
+  --radius-pill: 9999px;
+  --radius-feature: 24px;
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  --radius-control: 8px;
+  --radius-scrollbar: 10px;
+  --radius-circle: 50%;
   --content: 1240px;
 }
 
-* {
-  box-sizing: border-box;
+/* League Spartan: display and titles */
+.t-display-1,
+.t-display-2,
+.t-title-1,
+.t-title-2,
+.t-title-3,
+.t-title-4,
+.t-title-5 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.t-display-1 { font-size: var(--fs-display-1); font-weight: var(--fw-display); line-height: 1; letter-spacing: -0.02em; }
+.t-display-2 { font-size: var(--fs-display-2); font-weight: var(--fw-display); line-height: 1; letter-spacing: -0.02em; }
+.t-title-1 { font-size: var(--fs-title-1); font-weight: var(--fw-display); line-height: 1.05; letter-spacing: -0.02em; }
+.t-title-2 { font-size: var(--fs-title-2); font-weight: var(--fw-display); line-height: 1.1; letter-spacing: -0.015em; }
+.t-title-3 { font-size: var(--fs-title-3); font-weight: var(--fw-title-sm); line-height: 1.15; letter-spacing: -0.01em; }
+.t-title-4 { font-size: var(--fs-title-4); font-weight: var(--fw-title-sm); line-height: 1.2; letter-spacing: -0.005em; }
+.t-title-5 { font-size: var(--fs-title-5); font-weight: var(--fw-title-sm); line-height: 1.25; }
+.t-stat { font-weight: var(--fw-display-heavy); }
+
+/* League Spartan: uppercase labels */
+.t-button-lg,
+.t-button-md,
+.t-button-sm,
+.t-overline-lg,
+.t-overline,
+.t-overline-sm,
+.t-footer-title,
+.t-label-lg,
+.t-label-md {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-feature-settings: "case" 1;
+}
+
+.t-button-lg { font-size: var(--fs-button-lg); font-weight: var(--fw-display); line-height: 1.4; letter-spacing: 0.02em; }
+.t-button-md { font-size: var(--fs-button-md); font-weight: var(--fw-display); line-height: 1.5; letter-spacing: 0.03em; }
+.t-button-sm { font-size: var(--fs-button-sm); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.06em; }
+.t-overline-lg { font-size: var(--fs-overline-lg); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.32em; }
+.t-overline { font-size: var(--fs-overline); font-weight: var(--fw-display); line-height: 1.33; letter-spacing: 0.2em; }
+.t-overline-sm { font-size: var(--fs-overline-sm); font-weight: var(--fw-title-sm); line-height: 1.45; letter-spacing: 0.24em; }
+.t-footer-title { font-size: var(--fs-footer-title); font-weight: var(--fw-display); line-height: 1.43; letter-spacing: 0.08em; }
+.t-label-lg { font-size: var(--fs-label-lg); font-weight: var(--fw-display); line-height: 1.33; letter-spacing: 0.02em; }
+.t-label-md { font-size: var(--fs-label-md); font-weight: var(--fw-display); line-height: 1.4; letter-spacing: 0.02em; }
+.t-footer-link { font-size: var(--fs-footer-link); }
+
+/* Poppins: body and UI */
+.t-lead { font: var(--fw-body) var(--fs-lead)/1.625 var(--font-body); }
+.t-body-lg { font: var(--fw-body) var(--fs-body-lg)/1.75rem var(--font-body); }
+.t-body { font: var(--fw-body) var(--fs-body)/1.75rem var(--font-body); }
+.t-body-ui { font: var(--fw-body) var(--fs-body-ui)/1.5rem var(--font-body); }
+.t-body-strong { font: var(--fw-semibold) var(--fs-body-strong)/1.5rem var(--font-body); }
+.t-body-sm { font: var(--fw-body) var(--fs-body-sm)/1.25rem var(--font-body); }
+.t-body-sm-relaxed { font: var(--fw-body) var(--fs-body-sm-relaxed)/1.5rem var(--font-body); }
+.t-nav { font: var(--fw-medium) var(--fs-nav)/1.25rem var(--font-body); }
+.t-review { font: var(--fw-medium) var(--fs-review)/1.625 var(--font-body); }
+.t-review-name { font: var(--fw-medium) var(--fs-review-name)/1.5rem var(--font-body); }
+.t-link-sm { font: var(--fw-semibold) var(--fs-link-sm)/1.25rem var(--font-body); }
+.t-caption { font: var(--fw-body) var(--fs-caption)/1rem var(--font-body); }
+.t-caption-strong { font: var(--fw-semibold) var(--fs-caption-strong)/1rem var(--font-body); }
+.t-micro { font: var(--fw-medium) var(--fs-micro)/1rem var(--font-body); letter-spacing: 0.025em; }
+.t-faq-q { font: var(--fw-semibold) var(--fs-faq-q)/1.5 var(--font-body); }
+
+.t-hero-line2 { font-size: 0.9em; line-height: 1; }
+.t-accent { color: var(--text-brand); font-style: normal; }
+.t-dim { color: var(--text-secondary); }
+
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+  hyphens: manual;
+}
+
+h1,
+h2,
+h3 {
+  hyphens: manual;
+  margin: 0;
 }

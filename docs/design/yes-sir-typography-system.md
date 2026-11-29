@@ -85,9 +85,9 @@ Breakpoints are Tailwind defaults: sm 640, md 768, lg 1024, xl 1280. Content con
 
 ### 3.2 The decision rule (use this when unsure)
 
-> **League Spartan is for text that is UPPERCASE or at least 20px. Poppins is for mixed-case text below 20px.**
+> **League Spartan is for uppercase labels and buttons, or display text at least 20px that is not running prose. Poppins is for mixed-case text below 20px and every running sentence, including large review quotes.**
 
-**Why this rule exists [MEAS].** League Spartan's x-height is **0.41 em** versus Poppins's **0.55 em**. At 14px, League Spartan lowercase would have a 5.7px x-height; Poppins at the same size gives 7.7px. Mixed-case League Spartan below ~20px becomes hard to read on a small dark screen. In uppercase, x-height doesn't matter, and League Spartan's 0.66 em cap-height is excellent, which is why labels and buttons belong to it.
+**Why this rule exists [MEAS].** League Spartan's x-height is **0.41 em** versus Poppins's **0.55 em**. At 14px, League Spartan lowercase would have a 5.7px x-height; Poppins at the same size gives 7.7px. Mixed-case League Spartan below ~20px becomes hard to read on a small dark screen. In uppercase, x-height doesn't matter, and League Spartan's 0.66 em cap-height is excellent, which is why labels and buttons belong to it. Running sentences remain in Poppins at any size (D8).
 
 ### 3.3 What changes from the live site
 
@@ -367,7 +367,7 @@ The 69 unique styles found in the live DOM, grouped. `[sample]` is the text that
 | League Spartan | **800** | Default for display, titles, buttons, overlines |
 | League Spartan | **700** | `title-3` to `title-5` and `overline-sm` |
 | Poppins | 400 | All body text. (Never 300: it was never loaded on the live site and is too thin on black.) |
-| Poppins | 500 | Nav, reviews, review names, lead emphasis |
+| Poppins | 500 | Nav, reviews, review names, lead emphasis, and running sentences at any size (D8) |
 | Poppins | 600 | Card titles, FAQ questions, inline emphasis, links |
 | Poppins | 700 | Rare; strong inline emphasis only |
 

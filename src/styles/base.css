@@ -1,15 +1,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 24px;
-  background: var(--black);
+  background: var(--bg-canvas);
 }
 
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--black);
-  color: var(--white);
-  font-size: 15px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: var(--fs-body-ui);
   line-height: 1.65;
   overflow-x: clip;
 }
@@ -41,8 +41,8 @@ img {
 }
 
 ::selection {
-  color: var(--black);
-  background: var(--gold);
+  color: var(--text-on-brand);
+  background: var(--bg-brand);
 }
 
 ::-webkit-scrollbar {
@@ -50,18 +50,23 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: var(--bg-band);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid #101010;
-  border-radius: 10px;
-  background: #5a4a24;
+  border: 2px solid var(--bg-band);
+  border-radius: var(--radius-scrollbar);
+  background: var(--ink-700);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text-brand);
   outline-offset: 4px;
+}
+
+.button--gold:focus-visible,
+.nav-apply:focus-visible {
+  outline-color: var(--text-primary);
 }
 
 #root {
@@ -88,19 +93,26 @@ blockquote {
 h1,
 h2,
 h3 {
-  font-family: "League Spartan", sans-serif;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: var(--fw-display);
 }
 
 h2 {
   max-width: 18ch;
-  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+  font-size: var(--fs-title-1);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--fs-title-3);
+  font-weight: var(--fw-title-sm);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 p {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .sr-only {
