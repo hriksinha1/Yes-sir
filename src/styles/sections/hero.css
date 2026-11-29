@@ -1,11 +1,13 @@
 /*
- * Hero: copy on the black canvas at left, the treatment photograph filling the right
- * 58% edge to edge. No text crosses a face or hands. Facts ledger sits on the base line.
+ * Hero: copy on the black canvas at left, the treatment photograph filling the right 58% edge to
+ * edge. The lead and the facts ledger are held narrower than the headline so that, at every width,
+ * no text reaches the client's face or either person's hands (tests/home.spec.ts checks this).
  */
 .hero {
   position: relative;
   display: flex;
-  min-height: max(680px, 100svh);
+  /* Capped in width terms too, so a tall window never crops one of the two people out. */
+  min-height: max(680px, min(100svh, 920px, 80vw));
   overflow: hidden;
   isolation: isolate;
   background: var(--bg-canvas);
@@ -21,10 +23,11 @@
   animation: enter-fade var(--dur-enter) var(--ease-out) both;
 }
 
+/* A soft seam, extra shade only behind the headline, and a floor under the ledger. */
 .hero__media::after {
   position: absolute;
   inset: 0;
-  background: var(--g-photo-edge), var(--g-photo-floor);
+  background: var(--g-photo-edge), var(--g-photo-headline), var(--g-photo-floor);
   content: "";
 }
 
@@ -36,14 +39,13 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-9);
-  padding-top: calc(var(--header-height) + clamp(48px, 9vh, 112px));
-  padding-bottom: var(--space-8);
+  gap: var(--space-7);
+  padding-top: calc(var(--header-height) + clamp(40px, 8vh, 96px));
+  padding-bottom: var(--space-7);
 }
 
 .hero__content {
   display: flex;
-  max-width: 780px;
   flex-direction: column;
   align-items: flex-start;
 }
@@ -76,8 +78,8 @@
 }
 
 .hero__lead {
-  max-width: 34rem;
-  margin-top: var(--space-6);
+  max-width: min(32rem, 39vw);
+  margin-top: var(--space-5);
   color: var(--text-secondary);
   font-size: var(--fs-lead);
   line-height: 1.625;
@@ -93,8 +95,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
-  margin-top: var(--space-7);
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .hero__cta {
@@ -102,15 +104,39 @@
 }
 
 .hero__proof {
-  color: var(--text-tertiary);
+  max-width: min(32rem, 39vw);
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-body-sm);
   text-wrap: balance;
+}
+
+.hero__apps {
+  max-width: min(32rem, 39vw);
+  color: var(--text-muted);
   font-size: var(--fs-body-sm);
 }
 
+.hero__apps a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-control);
+  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.hero__apps a:hover {
+  color: var(--text-brand);
+  text-decoration-color: currentColor;
+}
+
+/* The facts ledger: three ruled figures on the base line. */
 .hero__facts {
   display: grid;
-  max-width: 640px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: min(520px, 41vw);
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   border-top: 1px solid var(--border-strong);
   animation: enter-fade var(--dur-enter) var(--ease-out) 360ms both;
 }
@@ -120,7 +146,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: var(--space-1);
-  padding: var(--space-4) var(--space-4) 0 0;
+  padding-top: var(--space-4);
 }
 
 .hero__fact + .hero__fact {
@@ -134,10 +160,23 @@
   line-height: 1.33;
 }
 
+.hero__fact dt a {
+  display: inline-block;
+  padding-bottom: var(--space-1);
+  text-decoration: underline;
+  text-decoration-color: var(--border-control);
+  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.hero__fact dt a:hover {
+  color: var(--text-brand);
+  text-decoration-color: currentColor;
+}
+
 .hero__fact dd {
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: var(--fs-title-4);
+  font-size: var(--fs-title-5);
   font-weight: var(--fw-display);
   line-height: 1.1;
   white-space: nowrap;
@@ -146,7 +185,7 @@
 .hero__fact-unit {
   color: var(--text-tertiary);
   font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
 }
 
@@ -154,13 +193,9 @@
   .hero__media {
     width: 62%;
   }
-
-  .hero__content {
-    max-width: 560px;
-  }
 }
 
-/* Tablet and phone: the photograph sits on top, full width; copy stacks below it. */
+/* Tablet and phone: the photograph first, whole, and every word beneath it. */
 @media (max-width: 820px) {
   .hero {
     display: flex;
@@ -168,61 +203,64 @@
     flex-direction: column;
   }
 
-  .hero__layout {
-    flex: 1;
-  }
-
   .hero__media {
     position: relative;
     z-index: 0;
     width: 100%;
-    height: clamp(260px, 56vw, 460px);
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
     margin-top: var(--header-height);
   }
 
-  /* Crop toward the therapist so the sign in the photo never sits beside the header logo. */
-  .hero__image {
-    object-position: 92% 45%;
+  .hero__media::after {
+    background: linear-gradient(0deg, var(--bg-canvas) 0%, var(--scrim-0) 12%);
   }
 
-  .hero__media::after {
-    background: linear-gradient(0deg, var(--bg-canvas) 0%, var(--scrim-0) 45%), var(--g-photo-top);
+  .hero__image {
+    object-position: 50% 50%;
   }
 
   .hero__layout {
-    gap: var(--space-7);
-    margin-top: calc(-1 * var(--space-6));
-    padding-top: 0;
-    padding-bottom: var(--space-9);
+    flex: 1;
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
   }
 
-  .hero__content {
-    max-width: 560px;
+  .hero__lead,
+  .hero__proof,
+  .hero__apps {
+    max-width: 34rem;
+  }
+
+  .hero__facts {
+    max-width: 34rem;
   }
 }
 
 @media (max-width: 640px) {
+  /* A 4:3 window from the right edge keeps both people and leaves the wall sign out. */
   .hero__media {
-    height: clamp(240px, 72vw, 300px);
+    aspect-ratio: 4 / 3;
+    max-height: 42svh;
   }
 
-  .hero__layout {
-    padding-bottom: var(--space-7);
+  .hero__image {
+    object-position: 100% 40%;
   }
 
   .hero__eyebrow {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
     letter-spacing: 0.16em;
   }
 
   .hero__lead {
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
   }
 
   .hero__actions {
     width: 100%;
-    margin-top: var(--space-5);
-    gap: var(--space-3);
+    margin-top: var(--space-4);
   }
 
   .hero__cta {
@@ -230,14 +268,10 @@
   }
 
   .hero__facts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hero__fact:last-child {
     display: none;
-  }
-
-  .hero__fact dd {
-    font-size: var(--fs-title-5);
   }
 }

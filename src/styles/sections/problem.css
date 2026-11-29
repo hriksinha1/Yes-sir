@@ -1,7 +1,7 @@
 .problem-intro {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
+  align-items: start;
   gap: var(--grid-gap);
 }
 
@@ -75,18 +75,13 @@
 
 .answer-row__answer {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 24px minmax(0, 1fr);
   align-items: start;
   gap: var(--space-4);
 }
 
 .answer-row__icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--border-brand);
-  border-radius: var(--radius-circle);
+  margin-top: 1px;
   color: var(--text-brand);
 }
 
@@ -158,10 +153,7 @@
 
   .answer-row__answer {
     grid-column: 2;
-    padding: var(--space-4);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-tile);
-    background: var(--bg-band);
+    gap: var(--space-3);
   }
 }
 
