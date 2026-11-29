@@ -5,10 +5,11 @@
 - `npm run dev` starts Vite.
 - `npm run typecheck` runs `tsc -b --pretty false`.
 - `npm run lint` runs Oxlint on project source and test configuration.
-- `npm run build` runs TypeScript and the Vite production build.
+- `npm run build` runs TypeScript, the Vite client and SSR builds, then `scripts/prerender.mjs`, which writes the rendered page into `dist/index.html`.
 - `npm run test` runs Playwright projects.
 - `npm run test:update` updates Playwright snapshots.
-- `npm run shots` captures full-page screenshots from 1920px to 360px.
+- `npm run shots` captures fold and full-page screenshots at the eight target viewports into `docs/screenshots/redesign/` (run against `npm run preview`).
+- `npm run images` rebuilds the responsive WebP files in `public/images/` from `assets/images-source/` (needs Python and Pillow).
 - `npm run preview` serves the production build.
 
 ## Folder map
@@ -19,9 +20,12 @@
 - `src/styles/tokens.css`: shared design tokens and font declarations.
 - `src/styles/base.css`: global base styles.
 - `src/styles/sections/`: section and responsive CSS.
-- `public/images/`: public image assets.
-- `docs/design/`: authoritative UI, typography and colour specifications.
-- `docs/screenshots/current/`: current Playwright screenshots.
+- `assets/images-source/`: original photographs and marks. Never served; edit these, then run `npm run images`.
+- `public/images/`: generated responsive images, icons and the share image. Do not edit by hand.
+- `src/data/images.ts`: the photograph registry (widths, alt text, focal point).
+- `docs/design/`: authoritative UI, typography and colour specifications, plus `art-direction.md` (visual decisions and the asset inventory).
+- `docs/reviews/redesign-audit.md`: the latest audit, waivers and verification results.
+- `docs/screenshots/redesign/`: current screenshots at the eight target viewports.
 - `playwright.config.ts`: browser projects and preview server.
 - `tests/`: Playwright tests.
 
@@ -46,6 +50,8 @@ Never invent copy, numbers, ratings, testimonials, awards, links or contact deta
 - Keep external links with `target="_blank"` labelled as safe.
 - Respect the 980/820/640 breakpoint system.
 - Preserve reduced-motion behavior.
+- Gold fill is for "Book a Massage" only, one per viewport; mark any new booking CTA with `data-primary-cta` so the header and sticky bar step aside.
+- One button height (`--control-md`); spacing from `--space-*`; photographs through the `Photo` component with an honest `sizes` (frames that crop with `object-fit: cover` need the cropped width).
 - Keep images dimensioned or aspect-ratio constrained.
 - Make no design changes until the page structure and copy are read and approved.
 
@@ -60,4 +66,4 @@ Never invent copy, numbers, ratings, testimonials, awards, links or contact deta
 
 ## Before finishing
 
-Run `npm run typecheck`, `npm run lint`, `npm run build`, and focused Playwright checks. Report command output, unverified items and business decisions requiring confirmation.
+Run `npm run typecheck`, `npm run lint`, `npm run build`, and `npx playwright test --project chromium --project chromium-mobile` (WebKit needs system libraries that may be missing locally). Report command output, unverified items and business decisions requiring confirmation.

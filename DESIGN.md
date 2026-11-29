@@ -10,7 +10,7 @@ The page follows a persuasion sequence, not a collection of decorative cards:
 
 Photography is real and service-specific. Text must never sit across a face or therapist's hands. Gold is an action and emphasis colour, not wallpaper.
 
-Detailed authority: [UI architecture](/home/hrik-sinha/Desktop/Yes-SIr/Yes-sir/docs/design/yes-sir-ui-architecture.md).
+Visual decisions: [art direction](docs/design/art-direction.md). Detailed authority: [UI architecture](/home/hrik-sinha/Desktop/Yes-SIr/Yes-sir/docs/design/yes-sir-ui-architecture.md).
 
 ## 2. Colour palette and roles
 
@@ -59,12 +59,13 @@ Fonts and detailed metrics come from the [typography system](/home/hrik-sinha/De
 
 ## 4. Component styling
 
-- Primary action: gold fill, dark text, `--radius-pill`, fixed or `min-height` control sizing, clear hover and focus states.
-- Secondary action: transparent or `--bg-card` fill with `--border-strong`.
-- Cards: `--radius-card` or `--radius-tile`, `--bg-card`, `--border-default`, and optional gold tint.
+- Primary action: gold fill, dark text, `--radius-pill`, `--control-md` (52px) height everywhere; reserved for "Book a Massage" and never two in one viewport.
+- Secondary action: transparent outline pill with `--border-control`; turns gold-outlined on hover.
+- The header's "Book a Massage" is an outline pill while another `[data-primary-cta]` is on screen and gold otherwise.
+- Prefer ruled ledgers (hairline rows, numbered indexes) to cards. Photographs use `.frame` + `Photo`, `--radius-photo`, one grade (`--photo-filter`).
 - FAQ rows: border-separated, no nested card treatment.
-- City and service selectors: native, keyboard-operable controls with explicit selected state.
-- Mobile navigation: Poppins navigation and a real menu button with `aria-expanded` and `aria-controls`.
+- City selector: native `<select>` with a visible label. Services: an ARIA tablist (arrow keys, Home, End).
+- Mobile navigation: a full-height panel; the toggle exposes `aria-expanded` and `aria-controls`, focus moves into the menu and Escape returns it.
 - Sticky mobile booking: one fixed primary action; hide it while the hero or final booking section is visible.
 - Buttons use the existing component classes in `src/components/Button.tsx`.
 
@@ -127,8 +128,8 @@ Voice: Indian English, plain, discreet and confident. Write like a real service,
 - 640px: switch sections to one-column layouts, reduce display sizes and remove decorative furniture.
 - Hero: desktop left column, mobile stacked with visible subject.
 - Store badges remain secondary and never compete with the primary booking action.
-- QR is hidden on touch/coarse-pointer devices.
-- Sticky bar appears only after the hero and hides at the final booking section.
+- The WhatsApp QR is not shown until its target number is confirmed (docs/OPEN_QUESTIONS.md).
+- Sticky bar (phones) appears only when no other booking CTA or the footer is on screen.
 - Respect `prefers-reduced-motion`; do not add autoplay or mandatory motion.
 
 ## 9. Agent prompt guide

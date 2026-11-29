@@ -1,0 +1,75 @@
+# Yes Sir: art direction, "modern masculine editorial luxury"
+
+Document date: 29 Nov 2026. Applies to the homepage built from `src/App.tsx`.
+Precedence: this file records design decisions made inside the limits of `yes-sir-ui-architecture.md`,
+`yes-sir-typography-system.md` and `yes-sir-color-system.md`. Where it seems to disagree with them, they win.
+
+## 1. The idea in one paragraph
+
+A men's grooming magazine, not a spa template. Black paper, a single gold ink, League Spartan set
+large like a masthead, Poppins for everything you read. Photographs are treated as full-bleed
+editorial spreads that meet the black canvas with a soft edge, never as rounded cards. Structure comes
+from ruled lines (hairlines), numbered indexes and ledgers, the way a printed rate card or a
+contents page is organised. Gold marks only three things: the booking action, prices and numerals,
+and one phrase per heading.
+
+## 2. Reference principles
+
+No reference site was browsed during this build; the board below is written from known patterns in
+hospitality, grooming and wellness brands (Aesop, Six Senses, Soho House, Le Labo, Mr Porter's
+journal pages). Only principles were taken, never layouts, copy or effects.
+
+| Principle | Where it shows on the page |
+|---|---|
+| Photographs as spreads, edge to edge, text kept on the canvas beside them | Hero (photo right), closing CTA (photo left, the mirror of the hero) |
+| Ruled ledgers instead of cards | Worry → answer table, price rate card, city index, steps track, FAQ, contact rows |
+| Numbered indexes as navigation | Service index (01–06), steps (01–03), worry rows (01–04) |
+| One display face set big, one reading face | League Spartan display and labels; Poppins for every sentence |
+| A single accent used as ink, not paint | Gold ≤ 3% of a viewport; never a gold section ground |
+| Quiet motion that answers the hand | 2px lifts, 1.03 photo zoom, underlines that draw, a one-time hero entrance |
+
+## 3. Decisions
+
+| # | Decision | Choice and reason |
+|---|---|---|
+| 1 | Hero composition | Asymmetric split: copy on black at left (max 780px so "Elite Pampering" holds one line), the treatment photograph filling the right 58% edge to edge. Text never crosses a face or hands. A three-fact ledger (price, cities, hours) sits on the base line. Phones: photo first (below the header, cropped toward the therapist so the in-photo sign never sits beside the logo), copy under it, hero fills the first screen. |
+| 2 | Image treatment | One grade for every frame: `saturate(0.92) contrast(1.04)` (`--photo-filter`). Scrims only where a photo meets text (`--g-photo-edge`, `--g-photo-floor`). Photos are never tinted gold. |
+| 3 | Content width | 1240px container, 12-column grid, `--grid-gap` 24–40px. Running text capped at 44–60ch. |
+| 4 | Type hierarchy | H1 `display-1` with the 0.9em second line from the spec. Every H2 `title-1`. Display H3s `title-4`. FAQ questions stay Poppins 600 (`faq-q`) as the spec requires for accordion rows. Figures (1,50,000+, ₹999, step numerals) at `title-1`, never larger than an H2. |
+| 5 | Section grounds | Alternation of `--bg-canvas` (#000) and `--bg-band` (#09090B); photo spreads open and close the page. Hairlines (`--border-default`, `--border-strong`) separate parts inside a section. |
+| 6 | Photo ratios | Hero and closing: full-height cover. Trust: 4:5. Problem: 16:10. Services stage: 16:10 (4:3 on phones). Corners `--radius-photo` 2px. |
+| 7 | Card construction | Almost none. Ledgers and ruled rows carry the content; the only boxed elements are the answer panels on tablets and phones, store badges and the select. |
+| 8 | CTA placement | "Book a Massage" in the hero, after How it works, in the closing spread, in the header (outline while another booking CTA is on screen, gold otherwise) and in a phone sticky bar (shown only when no other booking CTA or the footer is visible). One gold button per viewport, always. Every other action is an outline pill or a text link. |
+| 9 | Navigation | Fixed header: transparent over the hero, solid with blur after 8px of scroll. In-page links only (Services, Pricing, How it works, FAQ, Contact); About, Blog, YesRoom and Apply for jobs live in the mobile menu and footer. Phones: a full-height menu with a morphing two-line toggle, focus moved into the menu, Escape returns focus to the toggle. |
+| 10 | Motion language | `--ease-out` cubic-bezier(0.22, 1, 0.36, 1). Hero enters once on load (rise and fade, staggered 90ms). Hover: buttons step their arrow, photos zoom 1.03 inside the frame, links draw an underline, tabs indent. No scroll-triggered reveals, no parallax, no smooth scrolling (it delayed keyboard focus). `prefers-reduced-motion` collapses everything. |
+
+## 4. Photography inventory
+
+Sources live in `assets/images-source/` (not served). `npm run images` (`scripts/build-images.py`)
+writes responsive WebP files to `public/images/`. Sizes are the source files.
+
+| Source file | Dimensions | Ratio | Size | Used for | Suitability and quality |
+|---|---|---|---|---|---|
+| `trust-session-5.webp` | 1672×941 | 16:9 | 138 KB | Hero; share image | Strongest frame: therapist and relaxed client, warm, clear service. In-photo "YES Sir" sign cropped out at the hero's left edge. |
+| `trust-session-3.webp` | 1672×941 | 16:9 | 132 KB | Closing CTA | Same set as the hero; used at the other end of the page with a mirrored crop. |
+| `trust-session.webp` | 1411×752 | 16:9 | 66 KB | Trust (4:5 crop) | Older client, shoulders; widens the audience age shown. |
+| `trust-session-2.webp` | 669×365 | 16:9 | 17 KB | Problem section | Calm head massage. Low resolution: shown at most ~520px wide. Needs a larger original. |
+| `massage-therapy.webp` | 1672×941 | 16:9 | 208 KB | Services: Massage Therapy | Official service image. |
+| `yesroom.webp` | 1672×941 | 16:9 | 130 KB | Services: YesRoom | Empty private suite. |
+| `looks-makeover.webp` | 1672×941 | 16:9 | 82 KB | Services: Looks Makeover | Grooming. |
+| `fitness-training.webp` | 1448×1086 | 4:3 | 91 KB | Services: Fitness Training | Trainer portrait. |
+| `meditation.webp` | 1672×941 | 16:9 | 82 KB | Services: Meditation Lesson | Calm room. |
+| `body-hair-removal.webp` | 1672×941 | 16:9 | 106 KB | Services: Body Hair Removal | Treatment in progress. |
+| `hero.webp` | 6750×6750 | 1:1 | 923 KB | Not used | Cut-out with a gold glow halo and heavy smoothing; read as cheap beside the treatment photographs, and 923 KB. Kept as a source only. |
+| `whatsapp-qr.jpg` | 300×300 | 1:1 | 28 KB | Not used | Its target could not be decoded here and the WhatsApp number changed; see OPEN_QUESTIONS. |
+| `yes-sir-logo.png` | 3275×1424 | — | 545 KB | Header, footer (320w WebP, 19 KB); icons | Wordmark. Favicon and touch icon are cut from its "YES". |
+| `trust-badge-1..3.png` | 500×500 | 1:1 | 115–154 KB | Trust section (160w WebP, 12–14 KB) | Business artwork, shown once (previously three times). |
+| `award-business-standard.png`, `award-ani.png` | 1200×1200 | 1:1 | 92–108 KB | Press row (240w WebP, 4–9 KB) | Linked to the published articles. |
+| `award-bbc.png`, `award-startup.png`, `award-eiilm.png`, `award-kvarys.png` | 1200×1200 | 1:1 | 137–235 KB | Not used | File names do not match contents: "award-bbc" shows "Google Reviews 4.9/5 · DPIIT certified", "award-startup" shows EIILM, "award-eiilm" shows "Kolkata Ventures", "award-kvarys" shows Bengal Business Council. See OPEN_QUESTIONS. |
+
+`trust-session-4.webp` was a byte-identical copy of `massage-therapy.webp` and was removed.
+
+**An honest note on the photographs.** The treatment photographs look generated (glossy skin, staged
+branded signage in every room). They are the business's own supplied assets, so they are used, but a
+real shoot (two therapists, two clients of different ages, a home setting and a YesRoom, daylight and
+evening) would do more for trust than any layout change.

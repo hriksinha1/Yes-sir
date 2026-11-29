@@ -9,6 +9,9 @@ A React and TypeScript landing page for Yes Sir, built with Vite.
 - `npm run lint` runs Oxlint.
 - `npm run build` runs type checking and creates the production build.
 - `npm run preview` serves the production build locally.
+- `npm run test` runs the Playwright suite (behaviour, links, overflow, axe accessibility).
+- `npm run shots` captures screenshots at eight viewports (needs `npm run preview` running).
+- `npm run images` rebuilds `public/images/` from `assets/images-source/`.
 
 ## Structure
 
