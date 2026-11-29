@@ -128,7 +128,7 @@
         "selector": "undefined.hero__more-cities"
       },
       {
-        "text": "2 months ago · Google",
+        "text": "2 months ago \u00b7 Google",
         "size": 12,
         "selector": "undefined"
       },
@@ -148,57 +148,57 @@
         "selector": "undefined"
       },
       {
-        "text": "60–90 Mins Delivery",
+        "text": "60\u201390 Mins Delivery",
         "size": 12,
         "selector": "undefined"
       },
       {
-        "text": "From ₹999 + GST / hour",
+        "text": "From \u20b9999 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
@@ -253,7 +253,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Available 8 AM – 11 PM",
+        "text": "Available 8 AM \u2013 11 PM",
         "size": 12,
         "selector": "undefined"
       },
@@ -288,7 +288,7 @@
         "selector": "undefined"
       },
       {
-        "text": "₹100 OFF",
+        "text": "\u20b9100 OFF",
         "size": 12,
         "selector": "undefined"
       },
@@ -378,19 +378,19 @@
         "selector": "undefined"
       },
       {
-        "text": "© 2026 KVARYS International. All Rights Reserved.",
+        "text": "\u00a9 2026 KVARYS International. All Rights Reserved.",
         "size": 12,
         "selector": "undefined"
       }
     ],
     "longParagraphs": [
       {
-        "text": "Book verified male therapists for private massage at home. Starting from ₹999+GST.",
+        "text": "Book verified male therapists for private massage at home. Starting from \u20b9999+GST.",
         "size": 16.0292,
         "selector": "undefined"
       },
       {
-        "text": "A private, professional way to make time for your wellbeing — delivered by verified male therapists, at home or in a YesRoom.",
+        "text": "A private, professional way to make time for your wellbeing \u2014 delivered by verified male therapists, at home or in a YesRoom.",
         "size": 16,
         "selector": "undefined"
       },
@@ -410,7 +410,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata and from ₹1,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
+        "text": "Doorstep sessions start from \u20b9999+GST per hour in Kolkata and from \u20b91,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
         "size": 14,
         "selector": "undefined"
       },
@@ -430,7 +430,7 @@
         "selector": "undefined"
       },
       {
-        "text": "YesRoom is Yes Sir’s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
+        "text": "YesRoom is Yes Sir\u2019s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
         "size": 14,
         "selector": "undefined"
       },
@@ -450,7 +450,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
+        "text": "Doorstep sessions start from \u20b9999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
         "size": 16,
         "selector": "undefined"
       },
@@ -527,7 +527,7 @@
         "selector": "undefined"
       },
       {
-        "text": "60–90 Mins Delivery",
+        "text": "60\u201390 Mins Delivery",
         "section": "services",
         "selector": "undefined"
       }
@@ -546,7 +546,57 @@
       "faq": "offset-editorial",
       "finalCta": "centred-head-grid",
       "footer": "ledger"
-    }
+    },
+    "longestUniformRowRunBySection": [
+      {
+        "id": "top",
+        "longestUniformRowRunPx": 82
+      },
+      {
+        "id": "recognition",
+        "longestUniformRowRunPx": 60
+      },
+      {
+        "id": "trust",
+        "longestUniformRowRunPx": 72
+      },
+      {
+        "id": "reviews-section section",
+        "longestUniformRowRunPx": 70
+      },
+      {
+        "id": "problem",
+        "longestUniformRowRunPx": 75
+      },
+      {
+        "id": "solution",
+        "longestUniformRowRunPx": 69
+      },
+      {
+        "id": "services",
+        "longestUniformRowRunPx": 71
+      },
+      {
+        "id": "pricing",
+        "longestUniformRowRunPx": 71
+      },
+      {
+        "id": "how-it-works",
+        "longestUniformRowRunPx": 70
+      },
+      {
+        "id": "faq",
+        "longestUniformRowRunPx": 70
+      },
+      {
+        "id": "book",
+        "longestUniformRowRunPx": 72
+      },
+      {
+        "id": "final-support section",
+        "longestUniformRowRunPx": 69
+      }
+    ]
   },
   "1440": {
     "documentWidth": 1440,
@@ -662,7 +712,7 @@
         "selector": "undefined"
       },
       {
-        "text": "2 months ago · Google",
+        "text": "2 months ago \u00b7 Google",
         "size": 12,
         "selector": "undefined"
       },
@@ -682,57 +732,57 @@
         "selector": "undefined"
       },
       {
-        "text": "60–90 Mins Delivery",
+        "text": "60\u201390 Mins Delivery",
         "size": 12,
         "selector": "undefined"
       },
       {
-        "text": "From ₹999 + GST / hour",
+        "text": "From \u20b9999 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
       {
-        "text": "From ₹1,599 + GST / hour",
+        "text": "From \u20b91,599 + GST / hour",
         "size": 12,
         "selector": "undefined.city-link__rate"
       },
@@ -777,7 +827,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Available 8 AM – 11 PM",
+        "text": "Available 8 AM \u2013 11 PM",
         "size": 12,
         "selector": "undefined"
       },
@@ -802,7 +852,7 @@
         "selector": "undefined"
       },
       {
-        "text": "₹100 OFF",
+        "text": "\u20b9100 OFF",
         "size": 12,
         "selector": "undefined"
       },
@@ -892,19 +942,19 @@
         "selector": "undefined"
       },
       {
-        "text": "© 2026 KVARYS International. All Rights Reserved.",
+        "text": "\u00a9 2026 KVARYS International. All Rights Reserved.",
         "size": 12,
         "selector": "undefined"
       }
     ],
     "longParagraphs": [
       {
-        "text": "Book verified male therapists for private massage at home. Starting from ₹999+GST.",
+        "text": "Book verified male therapists for private massage at home. Starting from \u20b9999+GST.",
         "size": 18,
         "selector": "undefined"
       },
       {
-        "text": "A private, professional way to make time for your wellbeing — delivered by verified male therapists, at home or in a YesRoom.",
+        "text": "A private, professional way to make time for your wellbeing \u2014 delivered by verified male therapists, at home or in a YesRoom.",
         "size": 16,
         "selector": "undefined"
       },
@@ -924,7 +974,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata and from ₹1,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
+        "text": "Doorstep sessions start from \u20b9999+GST per hour in Kolkata and from \u20b91,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
         "size": 14,
         "selector": "undefined"
       },
@@ -944,7 +994,7 @@
         "selector": "undefined"
       },
       {
-        "text": "YesRoom is Yes Sir’s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
+        "text": "YesRoom is Yes Sir\u2019s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
         "size": 14,
         "selector": "undefined"
       },
@@ -964,7 +1014,7 @@
         "selector": "undefined"
       },
       {
-        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
+        "text": "Doorstep sessions start from \u20b9999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
         "size": 16,
         "selector": "undefined"
       },
@@ -1071,7 +1121,7 @@
         "selector": "undefined"
       },
       {
-        "text": "60–90 Mins Delivery",
+        "text": "60\u201390 Mins Delivery",
         "section": "services",
         "selector": "undefined"
       }
@@ -1090,6 +1140,56 @@
       "faq": "offset-editorial",
       "finalCta": "centred-head-grid",
       "footer": "ledger"
-    }
+    },
+    "longestUniformRowRunBySection": [
+      {
+        "id": "top",
+        "longestUniformRowRunPx": 99
+      },
+      {
+        "id": "recognition",
+        "longestUniformRowRunPx": 63
+      },
+      {
+        "id": "trust",
+        "longestUniformRowRunPx": 128
+      },
+      {
+        "id": "reviews-section section",
+        "longestUniformRowRunPx": 127
+      },
+      {
+        "id": "problem",
+        "longestUniformRowRunPx": 125
+      },
+      {
+        "id": "solution",
+        "longestUniformRowRunPx": 127
+      },
+      {
+        "id": "services",
+        "longestUniformRowRunPx": 128
+      },
+      {
+        "id": "pricing",
+        "longestUniformRowRunPx": 128
+      },
+      {
+        "id": "how-it-works",
+        "longestUniformRowRunPx": 128
+      },
+      {
+        "id": "faq",
+        "longestUniformRowRunPx": 123
+      },
+      {
+        "id": "book",
+        "longestUniformRowRunPx": 126
+      },
+      {
+        "id": "final-support section",
+        "longestUniformRowRunPx": 123
+      }
+    ]
   }
 }

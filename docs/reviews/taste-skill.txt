@@ -1,0 +1,926 @@
+design-taste-frontend consistency audit
+Target: http://127.0.0.1:4173
+Widths: 1440x900, 390x844; also the script performed its narrow and sweep checks.
+Result: FAIL findings remain. No source files were changed.
+
+## 1440x900
+FAIL flush: h2#final-support-title - Prefer to talk first?
+  its first line sits 5px under the top edge of section.final-support.section, where the ground changes
+  Fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  Crop: 1440-39-flush.jpg
+
+FAIL no-visual: section#problem - You want to unwind. You don't want the awkward p
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 1440-24-no-visual.jpg
+
+FAIL no-visual: section#solution - Service benefits
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 1440-25-no-visual.jpg
+
+FAIL no-visual: section#how-it-works - Book a massage in 3 clicks.
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 1440-33-no-visual.jpg
+
+FAIL text-only: div#root > main > section.reviews-section.section - Real reviews from our clients
+  the quote section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)
+  Fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  Crop: 1440-21-text-only.jpg
+
+FAIL text-only: section#faq - Frequently asked questions
+  the section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)
+  Fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  Crop: 1440-35-text-only.jpg
+
+FAIL button-styles: section#top > div.container.hero__content > a.button.button--gold - BOOK A MASSAGE
+  one button style (pill, fill #f9ba17) in 2 heights: 50, 58px ("BOOK A MASSAGE" 58px, "SEE PROFILES" 50px)
+  Fix: one primary and one secondary button: one shape, one height per size, one label size
+  Crop: 1440-01-button-styles.jpg
+
+FAIL cta: div#root > main > section.final-support.section - Prefer to talk first?
+  the last section before the footer ends with no button
+  Fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  Crop: 1440-40-cta.jpg
+
+FAIL copy-headline: h1#hero-title - Elite Pampering for Men, by Men.
+  "Elite Pampering for Men, by Men." does not name what is sold (male massage at home, male, massage, home, from flags); only the line under it does
+  Fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  Crop: 1440-02-copy-headline.jpg
+
+FAIL copy-headings: h2#recognition-title - Media coverage
+  "Media coverage" names no product, part, place or section (13 headings like it; at most one brand line per page) (and 12 more like it: "A growing community of m", "You want to unwind. You ", "Who is actually coming?", "Who will know?", ...)
+  Fix: name the thing in every heading: the product, a part, the place or a section noun
+  Crop: 1440-15-copy-headings.jpg
+
+FAIL copy-actions: section#top > div.container.hero__content > div.store-links > a.store-link:nth-of-type(2) - Get it on Google Play
+  3 actions in the hero ("BOOK A MASSAGE", "Download on the App Store", "Get it on Google Play"); at most 2
+  Fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  Crop: 1440-03-copy-actions.jpg
+
+FAIL heading-scale: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  an h3 at 80px, as large as the smallest h2 (52px) or larger (and 1 more like it: "Scan. Chat. Relax.")
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 1440-28-heading-scale.jpg
+
+FAIL heading-scale: h2#final-cta-title - Your next hour is yours.
+  h2 headings in 3 sizes, 52px ("Prefer to talk first?") to 80px (x1.54)
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 1440-37-heading-scale.jpg
+
+FAIL heading-scale: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  h3 headings in 5 sizes, 16px ("Verified male therapists") to 80px (x5.00)
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 1440-29-heading-scale.jpg
+
+FAIL heading-scale: div.trust-copy > div.trust-number > strong.trust-number__value > span.trust-number__live - 1,50,000+
+  the figure "1,50,000+" is set at 80px, larger than the section headings (h2 64px); 2 more like it
+  Fix: set figures at the h2 size or under: a stat reads as data, not as the heading
+  Crop: 1440-16-heading-scale.jpg
+
+FAIL contrast: div.container > article.service-stage > div.service-stage__content > p.service-stage__count - 01 / 06
+  body text over a effect reads at 4.1:1 at its worst tenth (needs 4.5:1)
+  Fix: put the text on a calm part of the picture, or on a solid panel
+  Crop: 1440-30-contrast.jpg
+
+FAIL section-gaps: section#top / section#recognition -
+  42px between these sections, -83% against the median 249px
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 1440-17-section-gaps.jpg
+
+FAIL links: div.container.hero__content > div.hero__coverage > div.hero__cities > a.hero__more-cities - +5 more
+  "+5 more" goes to #cities, which is not on this page
+  Fix: point every link at a real section, page or file
+  Crop: 1440-04-links.jpg
+
+FAIL hover-move: section#services > div.container > article.service-stage - 01 / 06 Massage Therapy Male-to-Male Verified Th
+  a linked card or photo shows no change on hover (1240x540): it does not lift, its photograph does not zoom, nothing darkens or draws (the page carries no data-motion: link assets/motion/motion.css after cards.css and put data-motion on <html>); 2 of the page's linked cards and photos do the same: "01 / 06 Massage Therapy Male-t", "Scan to chat"
+  Fix: every linked card and linked photo answers the pointer: give the card class="card" (or the tile its media class) so motion.css lifts it 2px and zooms its photo; hover a linked card up 2px (translateY(-2px)) and zoom its photo to 1.02-1.03 inside its frame; no rotate, no 3D tilt, no growing card
+  Crop: 1440-59-hover-move.jpg
+
+FAIL phone-number: div.contact-strip__inner > a:nth-of-type(1) > span > strong - +91 924 024 1690
+  a phone number in international format: "+91 924 024 1690"; a visitor can dial it and reach a stranger (and 2 more like it: div#contact > div.contact-strip__inner > a:nth-of-type(1), div#faq-answer-7 > p)
+  Fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  Crop: 1440-41-phone-number.jpg
+
+FAIL phone-number: div.container > div.whatsapp-panel > div.whatsapp-copy > a.button.button--outline - https://wa.me/919147212865?text=Hi
+  a WhatsApp link calls a number in a real dialable format: "https://wa.me/919147212865?text=Hi"; a visitor can dial it and reach a stranger (and 2 more like it: section.final-support.section > div.container > div.whatsapp-panel > a.qr-card, footer.site-footer > div.container.footer-main > div.footer-brand > a.footer-chat)
+  Fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  Crop: 1440-42-phone-number.jpg
+
+FAIL empty-area: section#book - Your next hour is yours.
+  68% of the section is empty: 69% beside content that covers under half the container, in its 440px of rows (WARN over 35%, FAIL over 50%)
+  Fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  Crop: 1440-38-empty-area.jpg
+
+FAIL field-label: select#pricing-city -
+  a select[type=select-one] without a label you can see: its <label> is hidden
+  Fix: put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label
+  Crop: 1440-32-field-label.jpg
+
+FAIL focus-visible: div.container > div.section-heading.section-heading--split:nth-of-type(1) > div.carousel-controls > button:nth-of-type(1) - Previous review
+  Tab stop 22, button "Previous review": the focus lands on something you cannot see
+  Fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  Crop: none
+
+FAIL focus-visible: div.container > div.section-heading.section-heading--split:nth-of-type(1) > div.carousel-controls > button:nth-of-type(2) - Next review
+  Tab stop 23, button "Next review": the focus lands on something you cannot see
+  Fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  Crop: none
+
+FAIL focus-visible: section.reviews-section.section:nth-of-type(4) > div.container > div.review-dots:nth-of-type(2) > button:nth-of-type(1) - Show review by Nicholas Kumar
+  Tab stop 24, button "Show review by Nicholas Kumar": the focus lands on something you cannot see
+  Fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  Crop: none
+
+FAIL focus-visible: div.container > div.section-heading.section-heading--split:nth-of-type(1) > div.carousel-controls:nth-of-type(2) > button:nth-of-type(1) - Previous service
+  Tab stop 30, button "Previous service": the focus lands on something you cannot see
+  Fix: keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus
+  Crop: none
+
+FAIL run-on: h2#steps-title - Book a massagein 3 clicks.
+  "in | 3 clicks.": the heading runs its first sentence into the grey second one with no stop
+  Fix: end the heading's first sentence with a full stop before its grey second one ("Rooms and prices. Breakfast included.")
+  Crop: 1440-34-run-on.jpg
+
+WARN nav: div#root > header.site-header > div.container.site-header__inner > a.header-account -
+  the nav is lopsided: its last item ends 12px inside the content's edge (1340px), while its first starts on the other edge
+  Fix: start the nav's first item and end its last on the content's two edges
+  Crop: 1440-05-nav.jpg
+
+WARN copy-actions: section#top > div.container.hero__content > a.button.button--gold - BOOK A MASSAGE
+  2 labels for one target /home: "BOOK A MASSAGE", "SEE PROFILES"
+  Fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  Crop: 1440-06-copy-actions.jpg
+
+WARN copy-actions: (the page) -
+  the main action "Book a Massage" does not read word for word the same in the closing section
+  Fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  Crop: none
+
+WARN heading-scale: div.trust-copy > div.trust-number > strong.trust-number__value > span.trust-number__live - 1,50,000+
+  figures in 2 sizes, 26, 80px ("10 cities" at 26px, "1,50,000+" at 80px)
+  Fix: set the page's figures (stats, measures, prices) in one or two sizes
+  Crop: 1440-18-heading-scale.jpg
+
+WARN off-grid: nav#mobile-navigation > a:nth-of-type(1) - About Us
+  left edge at 433.5px, 8.5px off a common edge of its section at 442px (5 elements, none of them near it)
+  Fix: move it onto the page margin, or the column edge its section uses
+  Crop: 1440-07-off-grid.jpg
+
+WARN col-edge: section#faq > div.container.faq-layout > div.faq-content - Is the service private and safe? − Yes. Bookings
+  the second column starts at 3 places: 637px (section#faq), 720px (section#trust, section.final-support.section), 942px (section#pricing)
+  Fix: start the second column of every split on the same one or two grid columns
+  Crop: 1440-36-col-edge.jpg
+
+WARN contrast: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  large text over a effect reads at 2.8:1 at its worst tenth (needs 3:1), on a busy ground
+  Fix: put the text on a calm part of the picture, or on a solid panel
+  Crop: 1440-31-contrast.jpg
+
+WARN body-size: div.container.problem-layout > ul.problem-list > li:nth-of-type(1) > p - Not knowing who turns up at your door is reason
+  6 of 8 paragraphs of running text are set under 16px (14px)
+  Fix: set running text at 16px or more
+  Crop: 1440-22-body-size.jpg
+
+WARN section-gaps: section#recognition / section#trust -
+  168px between these sections, -33% against the median 249px
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 1440-19-section-gaps.jpg
+
+WARN section-gaps: section#how-it-works / section#faq -
+  318px between these sections, +28% against the median 249px
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 1440-46-section-gaps.jpg
+
+WARN section-gaps: section#book / div#root > main > section.final-support.section -
+  129px between these sections, -48% against the median 249px of gaps at a change of ground
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 1440-43-section-gaps.jpg
+
+WARN section-gaps: section#book / div#root > main > section.final-support.section -
+  uneven space at the edge of a band: 5px outside its edge, 124px inside it (the space on either side of a change of ground reads as one gap only when the two match)
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 1440-44-section-gaps.jpg
+
+WARN photo-set: div.container > div.whatsapp-panel > a.qr-card > img - whatsapp-qr.jpg
+  5 photographs in more than one look: lightness from 0.13 to 0.58; saturation from 0.00 to 0.67; the odd one out is whatsapp-qr.jpg
+  Fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  Crop: 1440-45-photo-set.jpg
+
+WARN nav-family: div#root > header.site-header -
+  the nav's links and actions use 2 type families (Poppins, League Spartan)
+  Fix: keep one nav on every screen: the same bar, fill, links and type
+  Crop: 1440-08-nav-family.jpg
+
+WARN nav-family: div#root > header.site-header -
+  the nav's links come in 2 sizes (14, 16px)
+  Fix: keep one nav on every screen: the same bar, fill, links and type
+  Crop: 1440-09-nav-family.jpg
+
+WARN nav-labels: nav#mobile-navigation > a:nth-of-type(4) - How It Works
+  "How It Works" opens a section headed "Book a massage in 3 clicks."
+  Fix: name each nav link after the heading of the section it opens
+  Crop: 1440-10-nav-labels.jpg
+
+WARN link-styles: div.container.hero__content > div.hero__coverage > div.hero__cities > a:nth-of-type(1) - Kolkata
+  text links in 3 looks: no line, bold (8, like "Kolkata"); border 1px, regular (10, like "Kolkata From ₹999 + "); no line, regular (20, like "Call us +91 924 024 ")
+  Fix: give text links one look wherever they sit: one underline, one weight
+  Crop: 1440-11-link-styles.jpg
+
+WARN heading-align: h2#pillars-title - Service benefits
+  8 section headings sit on the left, 3 centred: "Service benefits", "What it costs, and where", "Your next hour is yours."
+  Fix: set every section heading in one place: all on the left grid, or all centred
+  Crop: 1440-26-heading-align.jpg
+
+WARN label-centre: section#top > div.container.hero__content > div.store-links > a.store-link:nth-of-type(2) - Get it on Google Play
+  its label sits 26px off-centre (16px of room at the left, 42px at the right) (and 2 more like it: "Get it on Google Play", "Get it on Google Play")
+  Fix: centre the label in its button, or fill the empty side with an icon
+  Crop: 1440-12-label-centre.jpg
+
+WARN copy-length: h2#trust-title - A growing community of men choosing better care.
+  a section heading of 8 words on 4 lines at 64px: a paragraph set in display type
+  Fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  Crop: 1440-20-copy-length.jpg
+
+WARN copy-length: h2#problem-title - You want to unwind. You don't want the awkward p
+  a section heading of 10 words on 4 lines at 64px: a paragraph set in display type
+  Fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  Crop: 1440-23-copy-length.jpg
+
+WARN one-screen: section#solution - Service benefits
+  3 sections are shorter than the screen, so the next one's heading or picture shows with them: "Service benefits" is 447px of the 900px under the nav, and "Our services" shows below it ("Book a massage in 3 ", "Your next hour is yo")
+  Fix: give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one
+  Crop: 1440-27-one-screen.jpg
+
+WARN hover: nav#mobile-navigation > a.nav-apply - APPLY FOR JOBS
+  the filled button ("APPLY FOR JOBS"), text link ("Kolkata") look the same hovered as at rest, while the nav link, outlined button answer
+  Fix: give buttons and links a small answer to the pointer (the motion layer: a fill change, a drawn underline, an arrow that moves)
+  Crop: 1440-13-hover.jpg
+
+WARN hero-enter: section#top -
+  the hero does not enter on load: no data-enter on the hero and no head line setting html.m-enter (motion.md, The hero's entrance)
+  Fix: put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter
+  Crop: 1440-14-hero-enter.jpg
+
+WARN moment-none: (the page) -
+  a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+  Fix: deal one (moments.mjs pick --page service --photo) and mount it in its own section
+  Crop: none
+
+WARN section-tile: section#trust - A growing community of men choosing bett
+  the section is 833px tall (0.93 screens at 1440x900), shorter than the screen: its tile (the screen from its top) shows 833px of it and only 67px of the next section's ground ("Real reviews from our clients"), none of its content
+  Fix: set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb
+  Crop: 1440-48-section-tile.jpg
+
+WARN skip-link: div#root > header.site-header > div.container.site-header__inner > a.brand:nth-of-type(1) - Yes Sir home
+  the first Tab stop is "Yes Sir home", not a skip link: a keyboard user tabs through the whole nav on every visit
+  Fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  Crop: none
+
+WARN share-meta: head -
+  the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own
+  Fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  Crop: none
+
+FAIL section-height: section#recognition - Media coverage
+  the section is 184px tall (0.2 screens), 716px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 1440-rhythm-01-section-height.jpg
+
+FAIL section-height: section#solution - Service benefitsVerified male therapists
+  the section is 447px tall (0.5 screens), 453px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 1440-rhythm-02-section-height.jpg
+
+FAIL section-height: section#pricing - What it costs, and whereWe believe in cl
+  the section is 1323px tall (1.5 screens), 423px over one screen (900px): every section after the hero is one screen or two, 2px either way (and 9 more like it: "Verified male therapists", "Book a massagein 3 click", "Your next hour is yours.") (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 1440-rhythm-03-section-height.jpg
+
+FAIL section-height: div#root > main > section.final-support.section - Prefer to talk first?Scan. Chat.Relax.Sc
+  the section starts at 8555px, 445px above the screen grid (10 x 900px): sections start on whole screens (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 1440-rhythm-04-section-height.jpg
+
+FAIL section-height: section#pricing - What it costs, and whereWe believe in cl
+  the section starts at 4966px, 434px above the screen grid (6 x 900px): sections start on whole screens (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 1440-rhythm-05-section-height.jpg
+
+FAIL section-height: section#services - Our servicesPremium, on-demand experienc
+  the section starts at 4010px, 410px below the screen grid (4 x 900px): sections start on whole screens (and 8 more like it: "Verified male therapists", "Frequently asked questio", "Your next hour is yours.") (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 1440-rhythm-06-section-height.jpg
+
+FAIL section-height: div#root > footer.site-footer - Verified male therapists for private mas
+  the section's content does not fit it: its lowest content ends 483px below its top, past 431px (the section less 72px of bottom padding) (SR-2)
+  Fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  Crop: 1440-rhythm-07-section-height.jpg
+
+FAIL section-height: section#recognition - Media coverage
+  the section's content does not fit it: its lowest content ends 142px below its top, past 112px (the section less 72px of bottom padding) (SR-2)
+  Fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  Crop: 1440-rhythm-08-section-height.jpg
+
+FAIL section-air: section#pricing > div.container > div.city-price-selector - Personalise pricingChoose your city to h
+  a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+  Fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  Crop: 1440-rhythm-09-section-air.jpg
+
+WARN section-air: section#solution - Service benefitsVerified male therapists
+  the content fills 44% of the section's height (197 of 447px): 55% or more (40% WARN) (SR-3)
+  Fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  Crop: 1440-rhythm-26-section-air.jpg
+
+WARN section-air: section#how-it-works - Book a massagein 3 clicks.See how it wor
+  the content fills 48.5% of the section's height (299 of 617px): 55% or more (40% WARN) (SR-3)
+  Fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  Crop: none
+
+WARN section-air: section#recognition - Media coverage
+  the content fills 54.3% of the section's height (100 of 184px): 55% or more (40% WARN) (SR-3)
+  Fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+  Crop: 1440-rhythm-27-section-air.jpg
+
+FAIL one-section: h2#pillars-title - Service benefits
+  the screen at scroll 3563px (the top of section 6) shows 447px of section 6 and the heading of section 6 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 1440-rhythm-10-one-section.jpg
+
+FAIL one-section: h2#final-support-title - Prefer to talk first?
+  the screen at scroll 8100px (stride 9) shows 445px of section 12 and the heading of section 12 whole and the content of 2 sections, over 24px each beside section 11: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 1440-rhythm-11-one-section.jpg
+
+FAIL one-section: h2#pricing-title - What it costs, and where
+  the screen at scroll 4500px (stride 5) shows 434px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 14 more like it: scroll 3600px, scroll 8912px, scroll 6300px) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 1440-rhythm-12-one-section.jpg
+
+FAIL one-section: main > section.final-support.section > div.container > div.whatsapp-panel - Scan. Chat.Relax.Scan this code with you
+  a band: a box 86% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)
+  Fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  Crop: 1440-rhythm-13-one-section.jpg
+
+FAIL one-heading: footer.site-footer > div.container.footer-main > div.footer-links:nth-of-type(3) > h2.t-footer-title - We serve
+  the section holds 4 h2 headings: one per section, first in its .wrap (SR-5)
+  Fix: give each section one h2, first in its .wrap, and the hero only its h1
+  Crop: 1440-rhythm-14-one-heading.jpg
+
+FAIL one-heading: h2#trust-title - A growing community of men choosing bett
+  headings of two sections show whole on one screen at 32 of 179 scroll positions (17.9%; at scroll 600, 650, 700, 750px), here with "Media coverage": at most 3% on a desktop (SR-5)
+  Fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  Crop: 1440-rhythm-15-one-heading.jpg
+
+FAIL container-edges: section#book - Your next hour is yours.A verified male
+  the content of section 11 runs 340px from the left and 340px from the right (read from its outermost blocks: no .wrap): the page's container starts at 100px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)
+  Fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  Crop: 1440-rhythm-16-container-edges.jpg
+
+FAIL container-edges: div#root - About UsBook MassageBook YesRoomHow It W
+  a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+  Fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  Crop: 1440-rhythm-17-container-edges.jpg
+
+FAIL container-edges: section#top - Elite Pamperingfor Men, by Men.Book veri
+  the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 16 more like it: "A private massage sessio", section#top > div.hero__shade, "Scroll to discover more") (SR-6)
+  Fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  Crop: 1440-rhythm-18-container-edges.jpg
+
+FAIL container-edges: section#top > div.hero__shade -
+  a box runs 0-1440px, outside the container lines of section 1 at 100-1340px: full width is for background layers and grounds only (SR-6)
+  Fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  Crop: 1440-rhythm-19-container-edges.jpg
+
+FAIL container-edges: div.faq-content > details.about-details > summary > span - +
+  1 text block starts on a left line at x 1326, 1226px from the container's left: text starts on the container's left, or on one split line (x 627, 732, 837) (SR-6)
+  Fix: start the text on the container's left, or on the one split line every split shares
+  Crop: 1440-rhythm-20-container-edges.jpg
+
+FAIL container-edges: footer.site-footer > div.container.footer-main > div.footer-links.footer-links--compact > h2.t-footer-title:nth-of-type(1) - Quick links
+  the h2 starts 997px right of the container's left: every h1 and h2 starts on it, 2px either way (and 18 more like it: "Company", "We serve", x 654) (SR-6)
+  Fix: start the text on the container's left, or on the one split line every split shares
+  Crop: 1440-rhythm-21-container-edges.jpg
+
+FAIL container-edges: h2#pillars-title - Service benefits
+  "Service benefits" is set centred across 1240px, over half the 1240px container: text that wide is set left (and 3 more like it: "Your next hour is yours.", "A verified male therapis", "What it costs, and where") (SR-6)
+  Fix: set the text left (text-align: start)
+  Crop: 1440-rhythm-22-container-edges.jpg
+
+FAIL container-edges: section#problem > div.container.problem-layout > ul.problem-list - Who is actually coming?Not knowing who t
+  a box over half the container wide runs 654-1340px, not on the container's lines at 100-1340px (and 2 more like it: "“Amazing service. Well t", section#top > div.hero__shade) (SR-6)
+  Fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  Crop: 1440-rhythm-23-container-edges.jpg
+
+FAIL split-pair: section#trust > div.container.trust-layout - A growing community of men choosing bett
+  the two columns of the split start 57px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)
+  Fix: top-align both columns of the split (align-items: start)
+  Crop: 1440-rhythm-24-split-pair.jpg
+
+FAIL split-pair: section#trust > div.container.trust-layout - A growing community of men choosing bett
+  the split's columns are off the page's one pair of lines: its right column starts at x 720, on none of the split lines 627 (k=5), 732 (k=6), 837 (k=7) (SR-8)
+  Fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  Crop: 1440-rhythm-25-split-pair.jpg
+
+FAIL split-pair: section#faq > div.container.faq-layout - Frequently asked questionsEverything you
+  the split's columns are off the page's one pair of lines: its right column starts at x 637, the first split's at 720; its right column starts at x 637, on none of the split lines 627 (k=5), 732 (k=6), 837 (k=7) (SR-8)
+  Fix: start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it
+  Crop: none
+
+FAIL section-height: div#root > footer.site-footer - Verified male therapists for private mas
+  with every answer and tab open, the section's content does not fit it: its lowest content ends 483px below its top, past 431px (the section less 72px of bottom padding) (SR-2)
+  Fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  Crop: 1440-rhythm-28-section-height.jpg
+
+FAIL section-height: section#recognition - Media coverage
+  with every answer and tab open, the section's content does not fit it: its lowest content ends 142px below its top, past 112px (the section less 72px of bottom padding) (SR-2)
+  Fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  Crop: 1440-rhythm-29-section-height.jpg
+
+FAIL section-height: section#pricing - What it costs, and whereWe believe in cl
+  with every answer and tab open, the section starts at 4966px, 434px above the screen grid (6 x 900px): sections start on whole screens (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 1440-rhythm-30-section-height.jpg
+
+FAIL section-height: section#services - Our servicesPremium, on-demand experienc
+  with every answer and tab open, the section starts at 4010px, 410px below the screen grid (4 x 900px): sections start on whole screens (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 1440-rhythm-31-section-height.jpg
+
+FAIL section-height: section#book - Your next hour is yours.A verified male
+  with every answer and tab open, the section starts at 8452px, 352px below the screen grid (9 x 900px): sections start on whole screens (and 8 more like it: "Frequently asked questio", "A growing community of m", "Real reviews from our cl") (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 1440-rhythm-32-section-height.jpg
+
+FAIL section-height: section#faq - Frequently asked questionsEverything you
+  with every answer and tab open the section is 1546px tall, not 993px: nothing in a section may change its height after load (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 1440-rhythm-33-section-height.jpg
+
+FAIL section-height: section#book - Your next hour is yours.A verified male
+  with every answer and tab open the section is 656px tall, not 656px, and starts at 8452px, not 7900px: nothing in a section may change its height after load (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 1440-rhythm-34-section-height.jpg
+
+FAIL section-height: div#root > main > section.final-support.section - Prefer to talk first?Scan. Chat.Relax.Sc
+  with every answer and tab open the section is 754px tall, not 754px, and starts at 9108px, not 8555px: nothing in a section may change its height after load (and 5 more like it: "Verified male therapists", "About Yes Sir — male mas", "What does a session cost") (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 1440-rhythm-35-section-height.jpg
+
+## 390x844
+FAIL hero-fill: section#recognition - Media coverage
+  the next section shows on the first screen: it starts at 780px on a 844px screen (the hero ends at 780px)
+  Fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  Crop: 390-01-hero-fill.jpg
+
+FAIL flush: h2#final-support-title - Prefer to talk first?
+  its first line sits 2px under the top edge of section.final-support.section, where the ground changes
+  Fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  Crop: 390-35-flush.jpg
+
+FAIL spill: section#trust > div.container.trust-layout > div.trust-gallery > img.trust-gallery__seal - img: 100% privacy
+  runs 50px past the bottom edge of the panel it sits on (section#trust > div.container.trust-layout > div.trust-gallery > img.trust-gallery__main)
+  Fix: keep the box inside the panel it starts on: shrink it, or grow the panel to hold it
+  Crop: 390-17-spill.jpg
+
+FAIL fold-cut: h2#recognition-title - Media coverage
+  a 40px line is sliced by the bottom of the first screen (17px of it below the fold)
+  Fix: size the hero so the heading ends above the fold, or starts below it
+  Crop: 390-02-fold-cut.jpg
+
+FAIL no-visual: section#problem - You want to unwind. You don't want the awkward p
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 390-20-no-visual.jpg
+
+FAIL no-visual: section#solution - Service benefits
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 390-22-no-visual.jpg
+
+FAIL no-visual: section#how-it-works - Book a massage in 3 clicks.
+  no picture, effect or mock in this section; a feature section needs a visual
+  Fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  Crop: 390-29-no-visual.jpg
+
+FAIL text-only: div#root > main > section.reviews-section.section - Real reviews from our clients
+  the quote section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)
+  Fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  Crop: 390-18-text-only.jpg
+
+FAIL text-only: section#faq - Frequently asked questions
+  the section is only text: no picture, icon, mock or effect in it (2 sections like it at this width)
+  Fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  Crop: 390-32-text-only.jpg
+
+FAIL button-styles: section#top > div.container.hero__content > a.button.button--gold - BOOK A MASSAGE
+  one button style (pill, fill #f9ba17) with labels in 2 sizes: 16, 20px ("BOOK A MASSAGE", "SEE PROFILES")
+  Fix: one primary and one secondary button: one shape, one height per size, one label size
+  Crop: 390-03-button-styles.jpg
+
+FAIL cta: div#root > main > section.final-support.section - Prefer to talk first?
+  the last section before the footer ends with no button
+  Fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  Crop: 390-36-cta.jpg
+
+FAIL copy-actions: section#top > div.container.hero__content > div.store-links > a.store-link:nth-of-type(2) - Get it on Google Play
+  3 actions in the hero ("BOOK A MASSAGE", "Download on the App Store", "Get it on Google Play"); at most 2
+  Fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  Crop: 390-04-copy-actions.jpg
+
+FAIL heading-scale: h2#final-cta-title - Your next hour is yours.
+  an h2 at 52.4px, as large as the h1 (44.8px) or larger
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 390-33-heading-scale.jpg
+
+FAIL heading-scale: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  an h3 at 52.4px, as large as the smallest h2 (32.3px) or larger (and 1 more like it: "Scan. Chat. Relax.")
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 390-23-heading-scale.jpg
+
+FAIL heading-scale: h2#final-cta-title - Your next hour is yours.
+  h2 headings in 3 sizes, 32.3px ("Prefer to talk first?") to 52.4px (x1.62)
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 390-34-heading-scale.jpg
+
+FAIL heading-scale: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  h3 headings in 5 sizes, 16px ("Verified male therapists") to 52.4px (x3.27)
+  Fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  Crop: 390-24-heading-scale.jpg
+
+FAIL heading-scale: div.container > ol.steps-list > li.step:nth-of-type(1) > h3 - Select Therapist
+  the text under this h3 reads larger: its letters are 9.0px tall (x-height, 16px) against the heading's 9.0px (x-height, 22.0584px) (and 2 more like it: "Schedule Timeslot", "Confirm Booking")
+  Fix: set the heading larger than the text under it, or that text smaller: the heading reads first
+  Crop: 390-30-heading-scale.jpg
+
+FAIL heading-scale: div.trust-copy > div.trust-number > strong.trust-number__value > span.trust-number__live - 1,50,000+
+  the figure "1,50,000+" is set at 52.4px, larger than the h1 (44.8px) (and 1 more like it: "₹1,599/hr")
+  Fix: set figures below the h1: a stat reads as data, not as the headline
+  Crop: 390-14-heading-scale.jpg
+
+FAIL off-grid: div.recognition-grid > figure.recognition-item:nth-of-type(1) > a > img - img: award-business-standard.png
+  left edge at 26.5px, 10.5px off the page margin at 16px (101 elements, like h2#recognition-title)
+  Fix: move it onto the page margin, or the column edge its section uses
+  Crop: 390-15-off-grid.jpg
+
+FAIL contrast: div.container > div.pricing-cards > article.price-card.price-card--wide > p.price-card__label - Starting from
+  body text over a effect reads at 1.6:1 at its worst tenth (needs 4.5:1), on a busy ground (and 1 more like it: "/hr")
+  Fix: put the text on a calm part of the picture, or on a solid panel
+  Crop: 390-26-contrast.jpg
+
+FAIL section-gaps: section#top / section#recognition -
+  44px between these sections, -68% against the median 138px
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 390-05-section-gaps.jpg
+
+WARN nav: div#root > header.site-header > div.container.site-header__inner > button.menu-toggle -
+  the nav is lopsided: its last item ends 11px inside the content's edge (374px), while its first starts on the other edge
+  Fix: start the nav's first item and end its last on the content's two edges
+  Crop: 390-06-nav.jpg
+
+WARN tap-size: div#root > header.site-header > div.container.site-header__inner > button.menu-toggle -
+  a 42x42px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-07-tap-size.jpg
+
+WARN tap-size: div.container.hero__content > div.hero__coverage > div.hero__cities > a:nth-of-type(1) - Kolkata
+  a 70x20px tap target (and 4 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-08-tap-size.jpg
+
+WARN tap-size: div.container.hero__content > div.hero__coverage > div.hero__cities > a.hero__more-cities - +5 more
+  a 51x20px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-09-tap-size.jpg
+
+WARN tap-size: section#top > a.hero__scroll -
+  a 22x38px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-10-tap-size.jpg
+
+WARN tap-size: section.reviews-section.section > div.container > div.review-dots > button:nth-of-type(1) -
+  a 26x8px tap target (and 5 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-19-tap-size.jpg
+
+WARN tap-size: section#services > div.container > div.service-dots > button:nth-of-type(1) -
+  a 26x8px tap target (and 5 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-27-tap-size.jpg
+
+WARN tap-size: section#how-it-works > div.container > div.steps-intro > a.text-link - See how it works
+  a 145x23px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-31-tap-size.jpg
+
+WARN tap-size: div.container.footer-main > div.footer-brand > div.social-links > a:nth-of-type(1) -
+  a 36x36px tap target (and 1 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-38-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-brand > a.footer-chat - Chat on WhatsApp
+  a 150x21px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-39-tap-size.jpg
+
+WARN tap-size: div.container.footer-main > div.footer-apps > div.store-links.store-links--compact > a.store-link:nth-of-type(1) - Download on the App Store
+  a 166x43px tap target (and 1 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-40-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-apps > a.footer-offer - Get ₹100 OFF on your first booking!
+  a 206x20px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-41-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-links:nth-of-type(3) > a:nth-of-type(1) - Massage at home in Kolkata
+  a 171x39px tap target (and 1 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-42-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-links:nth-of-type(3) > a:nth-of-type(3) - Massage at home in Delhi
+  a 171x20px tap target (and 1 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-43-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-links.footer-links--compact > a:nth-of-type(1) - How It Works
+  a 171x20px tap target (and 5 more like it on this screen): under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-44-tap-size.jpg
+
+WARN tap-size: footer.site-footer > div.container.footer-main > div.footer-links.footer-links--compact > a:nth-of-type(2) - Cancellation & Refund Policy
+  a 171x39px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-45-tap-size.jpg
+
+WARN tap-size: div#root > footer.site-footer > div.container.footer-bottom > a - Back to top
+  a 90x20px tap target: under the 44px a phone needs
+  Fix: make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box
+  Crop: 390-46-tap-size.jpg
+
+WARN centre-axis: section#top > div.container.hero__content > ul.hero__proof > li:nth-of-type(3) - No hidden charges
+  centred text 12px right of the middle of its page (207px against 195px)
+  Fix: centre the block on its container (margin-inline: auto), or set it on the left grid
+  Crop: 390-11-centre-axis.jpg
+
+WARN contrast: div.container > article.service-stage > div.service-stage__content > h3 - Massage Therapy
+  large text over a effect reads at 1.7:1 at its worst tenth (needs 3:1), on a busy ground
+  Fix: put the text on a calm part of the picture, or on a solid panel
+  Crop: 390-25-contrast.jpg
+
+WARN body-size: div.container.problem-layout > ul.problem-list > li:nth-of-type(1) > p - Not knowing who turns up at your door is reason
+  6 of 9 paragraphs of running text are set under 16px (14px)
+  Fix: set running text at 16px or more
+  Crop: 390-21-body-size.jpg
+
+WARN section-gaps: section#book / div#root > main > section.final-support.section -
+  72px between these sections, -48% against the median 138px of gaps at a change of ground
+  Fix: use one gap between sections (all within 25% of each other)
+  Crop: 390-37-section-gaps.jpg
+
+WARN photo-set: div.recognition-grid > figure.recognition-item:nth-of-type(2) > a > img - award-ani.png
+  6 photographs in more than one look: saturation from 0.10 to 0.68; the odd one out is award-ani.png
+  Fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  Crop: 390-16-photo-set.jpg
+
+WARN link-styles: div.container.hero__content > div.hero__coverage > div.hero__cities > a:nth-of-type(1) - Kolkata
+  text links in 3 looks: no line, bold (8, like "Kolkata"); border 1px, regular (10, like "Kolkata From ₹999 + "); no line, regular (20, like "Call us +91 924 024 ")
+  Fix: give text links one look wherever they sit: one underline, one weight
+  Crop: 390-12-link-styles.jpg
+
+WARN heading-align: h2#pricing-title - What it costs, and where
+  9 section headings sit on the left, 2 centred: "What it costs, and where", "Your next hour is yours."
+  Fix: set every section heading in one place: all on the left grid, or all centred
+  Crop: 390-28-heading-align.jpg
+
+WARN photo-weight: section#top > img.hero__image - hero.webp
+  2 photographs are 3x or more wider than drawn on the phone, with no srcset: hero.webp is 6750px (923 KB) for a 390px frame; on a phone it arrives late and its frame shows only its ground until then
+  Fix: give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty
+  Crop: 390-13-photo-weight.jpg
+
+FAIL hero-screen: section#top - Elite Pamperingfor Men, by Men.Book veri
+  the hero ends at 780px on a 844px screen, 64px above the fold: it ends at the fold, 1px either way (SR-1)
+  Fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  Crop: 390-rhythm-01-hero-screen.jpg
+
+FAIL hero-screen: section#recognition - Media coverage
+  64px of the next section shows on the first screen (from 780px on a 844px screen): nothing below the hero shows at load (SR-1)
+  Fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  Crop: 390-rhythm-02-hero-screen.jpg
+
+FAIL section-height: section#recognition - Media coverage
+  the section is 224px tall (0.3 screens), 620px short of one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 390-rhythm-03-section-height.jpg
+
+FAIL section-height: div#root > footer.site-footer - Verified male therapists for private mas
+  the section is 1244px tall (1.5 screens), 400px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 390-rhythm-04-section-height.jpg
+
+FAIL section-height: section#book - Your next hour is yours.A verified male
+  the section is 511px tall (0.6 screens), 333px short of one screen (844px): every section after the hero is one screen or two, 2px either way (and 9 more like it: "Frequently asked questio", "You want to unwind. You ", "Prefer to talk first?Sca") (SR-2)
+  Fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  Crop: 390-rhythm-05-section-height.jpg
+
+FAIL section-height: section#solution - Service benefitsVerified male therapists
+  the section starts at 3775px, 399px below the screen grid (4 x 844px): sections start on whole screens (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 390-rhythm-06-section-height.jpg
+
+FAIL section-height: section#how-it-works - Book a massagein 3 clicks.See how it wor
+  the section starts at 7212px, 384px above the screen grid (9 x 844px): sections start on whole screens (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 390-rhythm-07-section-height.jpg
+
+FAIL section-height: section#pricing - What it costs, and whereWe believe in cl
+  the section starts at 5388px, 324px below the screen grid (6 x 844px): sections start on whole screens (and 9 more like it: "Frequently asked questio", "Real reviews from our cl", "Our servicesPremium, on-") (SR-2)
+  Fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  Crop: 390-rhythm-08-section-height.jpg
+
+FAIL section-height: div#root > footer.site-footer - Verified male therapists for private mas
+  the section's content does not fit it: its lowest content ends 1224px below its top, past 1196px (the section less 48px of bottom padding) (SR-2)
+  Fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  Crop: 390-rhythm-09-section-height.jpg
+
+FAIL section-height: section#recognition - Media coverage
+  the section's content does not fit it: its lowest content ends 182px below its top, past 176px (the section less 48px of bottom padding) (SR-2)
+  Fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  Crop: 390-rhythm-10-section-height.jpg
+
+FAIL section-air: main > section.reviews-section.section > div.container > article.review - “Amazing service. Well trained professio
+  a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+  Fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  Crop: 390-rhythm-11-section-air.jpg
+
+FAIL section-air: section#problem > div.container.problem-layout > ul.problem-list - Who is actually coming?Not knowing who t
+  a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+  Fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  Crop: 390-rhythm-12-section-air.jpg
+
+FAIL section-air: section#pricing > div.container > div.city-price-selector - Personalise pricingChoose your city to h
+  a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 3 more like it: "Is the service private a", "Is the service private a", "About Yes Sir — male mas") (SR-3)
+  Fix: take the rule out: sections and their parts are parted by their ground and the air between them
+  Crop: 390-rhythm-13-section-air.jpg
+
+WARN section-air: section#book / div#root > main > section.final-support.section -
+  72px of air between the content of these two sections: 112-420px (56-560px WARN) (SR-3)
+  Fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+  Crop: 390-rhythm-31-section-air.jpg
+
+FAIL one-section: section#problem - You want to unwind. You don't want the a
+  the screen at scroll 3376px (stride 4) shows 399px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 390-rhythm-14-one-section.jpg
+
+FAIL one-section: h2#steps-title - Book a massagein 3 clicks.
+  the screen at scroll 6752px (stride 8) shows 384px of section 9 and the heading of section 9 whole and the content of 2 sections, over 24px each beside section 8: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 390-rhythm-15-one-section.jpg
+
+FAIL one-section: h2#final-support-title - Prefer to talk first?
+  the screen at scroll 8993px (the top of section 11) shows 333px of section 12 and the heading of section 12 whole and the content of 2 sections, over 24px each beside section 11: a screen shows one section (another may peek 8px, 24px WARN) (and 15 more like it: scroll 5064px, scroll 7596px, scroll 1688px) (SR-4)
+  Fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  Crop: 390-rhythm-16-one-section.jpg
+
+FAIL one-section: main > section.final-support.section > div.container > div.whatsapp-panel - Scan. Chat.Relax.Scan this code with you
+  a band: a box 92% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)
+  Fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  Crop: 390-rhythm-17-one-section.jpg
+
+FAIL one-heading: footer.site-footer > div.container.footer-main > div.footer-links:nth-of-type(3) > h2.t-footer-title - We serve
+  the section holds 4 h2 headings: one per section, first in its .wrap (SR-5)
+  Fix: give each section one h2, first in its .wrap, and the hero only its h1
+  Crop: 390-rhythm-18-one-heading.jpg
+
+FAIL one-heading: h2#trust-title - A growing community of men choosing bett
+  headings of two sections show whole on one screen at 23 of 212 scroll positions (10.8%; at scroll 400, 450, 500, 550px), here with "Media coverage": at most 5% on a phone (SR-5)
+  Fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  Crop: 390-rhythm-19-one-heading.jpg
+
+FAIL container-edges: div#root - About UsBook MassageBook YesRoomHow It W
+  a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+  Fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  Crop: 390-rhythm-20-container-edges.jpg
+
+FAIL container-edges: section#top - Elite Pamperingfor Men, by Men.Book veri
+  the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (and 16 more like it: "A private massage sessio", section#top > div.hero__shade, "Scroll to discover more") (SR-6)
+  Fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  Crop: 390-rhythm-21-container-edges.jpg
+
+FAIL container-edges: section#top > div.hero__shade -
+  a box runs 0-390px, outside the container lines of section 1 at 16-374px: full width is for background layers and grounds only (SR-6)
+  Fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  Crop: 390-rhythm-22-container-edges.jpg
+
+FAIL container-edges: div.faq-content > details.about-details > summary > span - +
+  1 text block starts on a left line at x 362, 346px from the container's left: text starts on the container's left, or on one split line (x 175, 207, 239) (SR-6)
+  Fix: start the text on the container's left, or on the one split line every split shares
+  Crop: 390-rhythm-23-container-edges.jpg
+
+FAIL container-edges: h2#final-cta-title - Your next hour is yours.
+  1 text block starts on a left line at x 87, 71px from the container's left: text starts on the container's left, or on one split line (x 175, 207, 239) (and 5 more like it: "Your next hour is yours.", x 76, "What it costs, and where") (SR-6)
+  Fix: start the text on the container's left, or on the one split line every split shares
+  Crop: 390-rhythm-24-container-edges.jpg
+
+FAIL container-edges: h2#pricing-title - What it costs, and where
+  "What it costs, and where" is set centred across 358px, over half the 358px container: text that wide is set left (SR-6)
+  Fix: set the text left (text-align: start)
+  Crop: 390-rhythm-25-container-edges.jpg
+
+FAIL container-edges: section#pricing > div.container > div.section-heading.section-heading--center > p - We believe in clear, upfront pricing wit
+  "We believe in clear, upfront pri" is set centred across 358px, over half the 358px container: text that wide is set left (and 3 more like it: "Your next hour is yours.", "A verified male therapis", "Human support — real peo") (SR-6)
+  Fix: set the text left (text-align: start)
+  Crop: 390-rhythm-26-container-edges.jpg
+
+FAIL container-edges: section#top > div.container.hero__content > a.button.button--gold - Book a Massage
+  a box over half the container wide runs 35-355px, not on the container's lines at 16-374px (and 2 more like it: "Book a Massage", section#top > div.hero__shade) (SR-6)
+  Fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  Crop: 390-rhythm-27-container-edges.jpg
+
+FAIL row-lines: section#trust > div.container.trust-layout > div.trust-copy > div.trust-badges -
+  a row of 3 items: its last item ends at 210px, the container's right line at 374px (2px either way) (SR-7)
+  Fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  Crop: 390-rhythm-28-row-lines.jpg
+
+FAIL row-lines: div.container > article.service-stage > div.service-stage__content > div.service-tags - Male-to-MaleVerified Therapists60–90 Min
+  a row of 2 items: its first item starts at 36px, the container's left line at 16px; its last item ends at 281px, the container's right line at 374px (2px either way) (SR-7)
+  Fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  Crop: 390-rhythm-29-row-lines.jpg
+
+FAIL row-lines: section#top > div.container.hero__content > ul.hero__proof - 100% privateVerified therapistsNo hidden
+  a row of 2 items: its first item starts at 49px, the container's left line at 16px; its last item ends at 341px, the container's right line at 374px (2px either way) (SR-7)
+  Fix: start the row's first item on the container's left line and end its last on the right line, every item one height
+  Crop: 390-rhythm-30-row-lines.jpg
+
+FAIL section-height: div#root > footer.site-footer - Verified male therapists for private mas
+  with every answer and tab open, the section's content does not fit it: its lowest content ends 1224px below its top, past 1196px (the section less 48px of bottom padding) (SR-2)
+  Fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  Crop: 390-rhythm-32-section-height.jpg
+
+FAIL section-height: section#recognition - Media coverage
+  with every answer and tab open, the section's content does not fit it: its lowest content ends 182px below its top, past 176px (the section less 48px of bottom padding) (SR-2)
+  Fix: show answers and panels open and size the section for its open content, or make it two screens (.g2)
+  Crop: 390-rhythm-33-section-height.jpg
+
+FAIL section-height: section#solution - Service benefitsVerified male therapists
+  with every answer and tab open, the section starts at 3775px, 399px below the screen grid (4 x 844px): sections start on whole screens (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 390-rhythm-34-section-height.jpg
+
+FAIL section-height: section#how-it-works - Book a massagein 3 clicks.See how it wor
+  with every answer and tab open, the section starts at 7212px, 384px above the screen grid (9 x 844px): sections start on whole screens (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 390-rhythm-35-section-height.jpg
+
+FAIL section-height: section#pricing - What it costs, and whereWe believe in cl
+  with every answer and tab open, the section starts at 5388px, 324px below the screen grid (6 x 844px): sections start on whole screens (and 9 more like it: "Frequently asked questio", "Prefer to talk first?Sca", "Real reviews from our cl") (SR-2)
+  Fix: size each section for its content with every answer and tab open, so the tops below stay on whole screens
+  Crop: 390-rhythm-36-section-height.jpg
+
+FAIL section-height: section#faq - Frequently asked questionsEverything you
+  with every answer and tab open the section is 2009px tall, not 1078px: nothing in a section may change its height after load (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 390-rhythm-37-section-height.jpg
+
+FAIL section-height: section#book - Your next hour is yours.A verified male
+  with every answer and tab open the section is 511px tall, not 511px, and starts at 9924px, not 8993px: nothing in a section may change its height after load (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 390-rhythm-38-section-height.jpg
+
+FAIL section-height: div#root > main > section.final-support.section - Prefer to talk first?Scan. Chat.Relax.Sc
+  with every answer and tab open the section is 683px tall, not 683px, and starts at 10434px, not 9504px: nothing in a section may change its height after load (and 5 more like it: "Verified male therapists", "About Yes Sir — male mas", "What does a session cost") (SR-2)
+  Fix: show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load
+  Crop: 390-rhythm-39-section-height.jpg
+
+FAIL empty-visual: img (hero.webp) - hero.webp
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of hero.webp is still empty 1 s after it comes on screen (scrolled to at a reading pace): the file is 923 KB, 6750px wide for a 390px frame
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-01-empty-visual.jpg
+
+FAIL empty-visual: img (award-business-standard.png) - award-business-standard.png
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of award-business-standard.png is still empty 1 s after it comes on screen (scrolled to at a reading pace): the file is 108 KB, 1200px wide for a 150px frame
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-02-empty-visual.jpg
+
+FAIL empty-visual: img (award-ani.png) - award-ani.png
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of award-ani.png is still empty 1 s after it comes on screen (scrolled to at a reading pace): the file is 92 KB, 1200px wide for a 150px frame
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-03-empty-visual.jpg
+
+FAIL empty-visual: img (trust-session.webp) - trust-session.webp
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of trust-session.webp is still empty 1 s after it comes on screen (scrolled to at a reading pace): the file is 66 KB, 1411px wide for a 265px frame
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-04-empty-visual.jpg
+
+FAIL empty-visual: img (trust-session-2.webp) - trust-session-2.webp
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of trust-session-2.webp is still empty 1 s after it comes on screen (scrolled to at a reading pace)
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-05-empty-visual.jpg
+
+FAIL empty-visual: img (trust-session-3.webp) - trust-session-3.webp
+  on a phone over a slow mobile line (1.6 Mbit/s) the frame of trust-session-3.webp is still empty 1 s after it comes on screen (scrolled to at a reading pace)
+  Fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+  Crop: 390-slow-06-empty-visual.jpg

@@ -1,0 +1,29 @@
+# Web Interface Guidelines review
+
+## src/sections/01-Hero.tsx
+src/sections/01-Hero.tsx:10 - hero image should remain critical fetch but add explicit width/height or aspect-ratio to prevent CLS.
+src/sections/01-Hero.tsx:28 - store links are three hero actions in one view; the main action should remain dominant.
+
+## src/sections/04-Solution/Services.tsx
+src/sections/04-Solution/Services.tsx:23 - carousel controls have aria-labels; verify visible focus rings.
+src/sections/04-Solution/Services.tsx:32 - service image has no explicit width/height; give it dimensions/aspect-ratio to prevent CLS.
+
+## src/sections/02-SocialProof/Reviews.tsx
+src/sections/02-SocialProof/Reviews.tsx:19 - carousel controls have aria-labels; verify visible focus rings.
+
+## src/sections/06-Faq.tsx
+src/sections/06-Faq.tsx:29 - FAQ toggle is a real button and state is local; verify aria-controls and aria-expanded are exposed by the button markup.
+
+## src/sections/SiteHeader.tsx
+src/sections/SiteHeader.tsx:40 - mobile menu button should expose a visible focus ring and preserve sticky/focus behavior.
+
+## src/styles/sections/responsive.css
+src/styles/sections/responsive.css:470 - fixed sticky booking rail uses safe-area insets and a bottom clear path.
+
+## src/styles/base.css
+src/styles/base.css - visible focus replacement is not defined by a project-wide :focus-visible rule.
+
+✓ Semantic links and buttons are used for most navigation and actions.
+✓ The page declares color-scheme: dark in :root.
+✓ Reduced-motion CSS disables transitions and animations.
+✓ Mobile QR content is hidden for coarse pointers.
