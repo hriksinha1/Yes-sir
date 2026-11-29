@@ -26,7 +26,7 @@ export const photos = {
     height: 941,
     widths: standard,
     alt: 'A Yes Sir therapist giving a back massage to a relaxed client in a warmly lit room',
-    focus: '56% 40%',
+    focus: '57% 50%',
     subjects: [
       [0.585, 0.02, 0.715, 0.33], // therapist's face
       [0.31, 0.6, 0.495, 0.93], // client's face and hands

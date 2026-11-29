@@ -127,6 +127,8 @@
   --fw-bold: 700;
 
   --fs-display-1: clamp(2.75rem, 1.4296rem + 5.634vw, 6.5rem);
+  /* The hero headline in its 7-of-12 column: display-1, capped at 92px so "Elite Pampering" holds one line. */
+  --fs-hero: clamp(2.75rem, 1.4296rem + 5.634vw, 5.75rem);
   --fs-display-2: clamp(3.25rem, 2.6338rem + 2.629vw, 5rem);
   --fs-title-1: clamp(2.5rem, 1.9718rem + 2.254vw, 4rem);
   --fs-title-2: clamp(2rem, 1.5599rem + 1.878vw, 3.25rem);

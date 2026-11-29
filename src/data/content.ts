@@ -76,6 +76,7 @@ export const pageCopy = {
     titleAccent: 'and where',
     description: 'We believe in clear, upfront pricing with no hidden charges.',
     tierNote: 'doorstep male massage',
+    tierCities: (count: number) => `${count} cities`,
     pricePrefix: 'Starting from',
     rateSuffix: '/hr',
     gst: '+ GST',

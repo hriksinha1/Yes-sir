@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, MapPin } from 'lucide-react'
+import { BookingLink } from '../../components/BookingLink'
 import { SectionHeading } from '../../components/SectionHeading'
 import { pageCopy } from '../../data/content'
 import { cities, formatRupees, rateTiers } from '../../data/cities'
@@ -23,24 +24,43 @@ export default function PricingCoverage() {
           />
           <p className="section-lead section-intro__aside">{copy.description}</p>
         </div>
-        <div className="price-tiers">
+        <div className="rate-cards" id="cities">
           {rateTiers.map((tier) => {
             const highlighted = selectedCity?.rate === tier.rate
+            const label = tier.cities.length === 1 ? (tier.cities[0]?.name ?? '') : copy.tierCities(tier.cities.length)
             return (
-              <article className={`price-tier${highlighted ? ' price-tier--selected' : ''}`} key={tier.rate}>
-                <p className="price-tier__cities">{tier.cities.map((city) => city.name).join(' · ')}</p>
-                <p className="price-tier__amount">
-                  <span className="price-tier__prefix">{copy.pricePrefix}</span>
-                  <span className="price-tier__value">{formatRupees(tier.rate)}</span>
-                  <span className="price-tier__unit">{copy.rateSuffix}</span>
+              <article className={`rate-card panel${highlighted ? ' rate-card--selected' : ''}`} key={tier.rate}>
+                <p className="rate-card__label">
+                  <MapPin aria-hidden="true" size={16} />
+                  {label}
                 </p>
-                <p className="price-tier__note">
+                <p className="rate-card__amount">
+                  <span className="rate-card__prefix">{copy.pricePrefix}</span>
+                  <span className="rate-card__value">{formatRupees(tier.rate)}</span>
+                  <span className="rate-card__unit">{copy.rateSuffix}</span>
+                </p>
+                <p className="rate-card__note">
                   {copy.gst} · {copy.tierNote}
                 </p>
+                <ul className="rate-card__cities" aria-label={copy.citiesTitle}>
+                  {tier.cities.map((city) => (
+                    <li key={city.slug}>
+                      <a
+                        className={`city-link${selectedCitySlug === city.slug ? ' city-link--selected' : ''}`}
+                        href={cityPageUrl(city.slug)}
+                        aria-label={pageCopy.footer.cityLink(city.name)}
+                        aria-current={selectedCitySlug === city.slug ? 'true' : undefined}
+                      >
+                        {city.name}
+                        <ArrowUpRight aria-hidden="true" size={14} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </article>
             )
           })}
-          <div className="city-check">
+          <div className="rate-card rate-card--check panel">
             <label className="field-label" htmlFor="pricing-city">
               {copy.citySelectLabel}
             </label>
@@ -68,33 +88,16 @@ export default function PricingCoverage() {
             {selectedCity && (
               <a className="text-link city-check__link" href={cityPageUrl(selectedCity.slug)}>
                 {copy.cityPageLink(selectedCity.name)}
-                <ArrowUpRight aria-hidden="true" size={18} />
+                <ArrowUpRight aria-hidden="true" size={16} />
               </a>
             )}
-            <p className="city-check__note">{copy.priceNote}</p>
+            <div className="rate-card__footer">
+              <BookingLink className="rate-card__cta" watched />
+              <p className="city-check__note">{copy.priceNote}</p>
+            </div>
           </div>
         </div>
-        <div className="city-directory" id="cities">
-          <h3 className="city-directory__title">{copy.citiesTitle}</h3>
-          <ul className="city-list">
-            {cities.map((city) => (
-              <li key={city.slug}>
-                <a
-                  className={`city-link${selectedCitySlug === city.slug ? ' city-link--selected' : ''}`}
-                  href={cityPageUrl(city.slug)}
-                  aria-current={selectedCitySlug === city.slug ? 'true' : undefined}
-                >
-                  <span className="city-link__name">{city.name}</span>
-                  <span className="city-link__rate">
-                    {pageCopy.cities.ratePrefix} {formatRupees(city.rate)} {pageCopy.cities.rateSuffix}
-                  </span>
-                  <ArrowUpRight aria-hidden="true" size={18} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="city-directory__note">{pageCopy.cities.disclaimer}</p>
-        </div>
+        <p className="pricing-disclaimer">{pageCopy.cities.disclaimer}</p>
       </div>
     </section>
   )

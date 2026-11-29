@@ -9,14 +9,6 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero__media">
-        <Photo
-          photo={photos.hero}
-          className="hero__image"
-          sizes="(max-width: 640px) 140vw, (max-width: 820px) 100vw, 112vw"
-          priority
-        />
-      </div>
       <div className="container hero__layout">
         <div className="hero__content">
           <h1 id="hero-title" className="hero__title">
@@ -32,7 +24,6 @@ export default function Hero() {
           </p>
           <div className="hero__actions">
             <BookingLink className="hero__cta" watched />
-            <p className="hero__proof">{copy.proofLine}</p>
             <p className="hero__apps">
               {copy.appsPrefix}{' '}
               <a href={appStoreUrl}>{pageCopy.storeLinks.appStoreShort}</a>
@@ -40,18 +31,27 @@ export default function Hero() {
               <a href={playStoreUrl}>{pageCopy.storeLinks.playStoreShort}</a>
             </p>
           </div>
+          <p className="hero__proof">{copy.proofLine}</p>
+          <dl className="hero__facts" aria-label={copy.factsLabel}>
+            {copy.facts.map((fact) => (
+              <div className="hero__fact" key={fact.label}>
+                <dt>{fact.href ? <a href={fact.href}>{fact.label}</a> : fact.label}</dt>
+                <dd>
+                  <span className="hero__fact-value">{fact.value}</span>
+                  {fact.unit && <span className="hero__fact-unit"> {fact.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="hero__facts" aria-label={copy.factsLabel}>
-          {copy.facts.map((fact) => (
-            <div className="hero__fact" key={fact.label}>
-              <dt>{fact.href ? <a href={fact.href}>{fact.label}</a> : fact.label}</dt>
-              <dd>
-                <span className="hero__fact-value">{fact.value}</span>
-                {fact.unit && <span className="hero__fact-unit"> {fact.unit}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <figure className="hero__media frame">
+          <Photo
+            photo={photos.hero}
+            className="hero__image"
+            sizes="(max-width: 820px) 100vw, 45vw"
+            priority
+          />
+        </figure>
       </div>
     </section>
   )
