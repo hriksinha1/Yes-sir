@@ -2,21 +2,23 @@ import { pageCopy } from '../data/content'
 import { appStoreUrl, playStoreUrl } from '../data/site'
 import { Icon } from './Icon'
 
-export function StoreLinks({ compact = false }: { compact?: boolean }) {
+/** App store links. The visible words are the accessible name (WCAG 2.5.3 label in name). */
+export function StoreLinks() {
+  const copy = pageCopy.storeLinks
   return (
-    <div className={`store-links${compact ? ' store-links--compact' : ''}`}>
-      <a className="store-link" href={appStoreUrl} aria-label={pageCopy.storeLinks.appStoreLabel}>
-        <span className="store-link__mark"><Icon name="apple" size={22} /></span>
+    <div className="store-links">
+      <a className="store-link" href={appStoreUrl}>
+        <span className="store-link__mark" aria-hidden="true"><Icon name="apple" size={22} /></span>
         <span>
-          <small>{pageCopy.storeLinks.appStorePrompt}</small>
-          <strong>{pageCopy.storeLinks.appStoreName}</strong>
+          <small>{copy.appStorePrompt}</small>
+          <strong>{copy.appStoreName}</strong>
         </span>
       </a>
-      <a className="store-link" href={playStoreUrl} aria-label={pageCopy.storeLinks.playStoreLabel}>
-        <span className="store-link__mark store-link__mark--play"><Icon name="play" size={20} /></span>
+      <a className="store-link" href={playStoreUrl}>
+        <span className="store-link__mark" aria-hidden="true"><Icon name="play" size={20} /></span>
         <span>
-          <small>{pageCopy.storeLinks.playStorePrompt}</small>
-          <strong>{pageCopy.storeLinks.playStoreName}</strong>
+          <small>{copy.playStorePrompt}</small>
+          <strong>{copy.playStoreName}</strong>
         </span>
       </a>
     </div>

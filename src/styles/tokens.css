@@ -276,10 +276,9 @@
   --measure: 60ch;
   --measure-narrow: 44ch;
 
-  /* Controls: one height per size, every target at least 44px. */
+  /* Controls: one button height, every target at least 44px. */
   --control-sm: 44px;
   --control-md: 52px;
-  --control-lg: 60px;
 
   /* Motion: weighted, decelerating; never the browser default curve. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

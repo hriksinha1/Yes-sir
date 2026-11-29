@@ -31,7 +31,7 @@ export default function Hero() {
             {copy.description} <strong>{copy.startingPrice}</strong>
           </p>
           <div className="hero__actions">
-            <a className="button button--gold button--lg hero__cta" href={bookingUrl} data-primary-cta>
+            <a className="button button--gold hero__cta" href={bookingUrl} data-primary-cta>
               {copy.bookingAction}
               <Icon name="arrow" />
             </a>

@@ -291,13 +291,6 @@ p {
   transform: translateY(1px) scale(0.98);
 }
 
-.button--lg {
-  min-height: var(--control-lg);
-  padding-inline: var(--space-6);
-  font-size: var(--fs-button-lg);
-  letter-spacing: 0.02em;
-}
-
 .button--sm {
   min-height: var(--control-sm);
   padding-inline: var(--space-4);

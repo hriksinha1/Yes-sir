@@ -48,7 +48,7 @@ export default function FinalCta() {
               {copy.title}
             </h2>
             <p className="section-lead">{copy.description}</p>
-            <a className="button button--gold button--lg" href={bookingUrl} data-primary-cta>
+            <a className="button button--gold" href={bookingUrl} data-primary-cta>
               {copy.bookingAction}
               <Icon name="arrow" />
             </a>

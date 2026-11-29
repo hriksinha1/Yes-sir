@@ -168,3 +168,22 @@ test.describe('mobile navigation', () => {
     await expect(bar).not.toHaveClass(/--visible/)
   })
 })
+
+test.describe('accessibility', () => {
+  for (const width of [1440, 390]) {
+    test(`axe finds no WCAG 2.2 A/AA violations at ${width}px`, async ({ page }) => {
+      const { default: AxeBuilder } = await import('@axe-core/playwright')
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      await scrollThrough(page)
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+      const summary = results.violations.map((violation) => ({
+        id: violation.id,
+        nodes: violation.nodes.map((node) => node.target.join(' ')).slice(0, 5),
+      }))
+      expect(summary).toEqual([])
+    })
+  }
+})

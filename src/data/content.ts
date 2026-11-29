@@ -159,10 +159,8 @@ export const pageCopy = {
     backToTop: 'Back to top',
   },
   storeLinks: {
-    appStoreLabel: 'Download Yes Sir on the App Store',
     appStorePrompt: 'Download on the',
     appStoreName: 'App Store',
-    playStoreLabel: 'Get Yes Sir on Google Play',
     playStorePrompt: 'Get it on',
     playStoreName: 'Google Play',
   },

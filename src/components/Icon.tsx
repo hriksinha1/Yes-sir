@@ -9,16 +9,12 @@ export type IconName =
   | 'plus'
   | 'minus'
   | 'chevron'
-  | 'check'
   | 'clock'
-  | 'close'
   | 'instagram'
   | 'linkedin'
   | 'mail'
-  | 'menu'
   | 'apple'
   | 'play'
-  | 'pin'
   | 'phone'
   | 'shield-check'
   | 'lock'
@@ -33,14 +29,12 @@ const iconShapes: Record<IconName, ReactNode> = {
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   chevron: <path d="m7 10 5 5 5-5" />,
-  check: <path d="m5 12 4 4L19 6" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
     </>
   ),
-  close: <path d="m6 6 12 12M18 6 6 18" />,
   instagram: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -59,15 +53,8 @@ const iconShapes: Record<IconName, ReactNode> = {
       <path d="m4 7 8 6 8-6" />
     </>
   ),
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   apple: <path d="M16.9 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8a4.3 4.3 0 0 0-3.6 2.2c-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.1 2.5 2.1s1.3-.7 2.7-.7 1.7.7 2.7.7 1.8-1 2.4-2a9.3 9.3 0 0 0 1.1-2.2 3.8 3.8 0 0 1-1.6-3.5ZM14.8 6.2A3.8 3.8 0 0 0 15.7 3a4 4 0 0 0-2.9 1.5 3.6 3.6 0 0 0-.9 3.1 3.5 3.5 0 0 0 2.9-1.4Z" fill="currentColor" stroke="none" />,
   play: <path d="M5 3.5v17L19 12 5 3.5Z" fill="currentColor" stroke="none" />,
-  pin: (
-    <>
-      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </>
-  ),
   phone: (
     <path d="M6.6 3.8 9 3.2l2 4.7-2 1.4a14.6 14.6 0 0 0 5.7 5.7l1.4-2 4.7 2-.6 2.4a3 3 0 0 1-3.1 2.3A16.9 16.9 0 0 1 4.3 7a3 3 0 0 1 2.3-3.2Z" />
   ),
