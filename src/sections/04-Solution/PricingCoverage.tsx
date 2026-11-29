@@ -20,7 +20,6 @@ export default function PricingCoverage() {
             className="section-heading--wide"
             eyebrow={copy.eyebrow}
             title={copy.title}
-            accent={copy.titleAccent}
           />
           <p className="section-lead section-intro__aside">{copy.description}</p>
         </div>
@@ -53,7 +52,7 @@ export default function PricingCoverage() {
                         aria-current={selectedCitySlug === city.slug ? 'true' : undefined}
                       >
                         {city.name}
-                        <ArrowUpRight aria-hidden="true" size={14} />
+                        <ArrowUpRight aria-hidden="true" size={16} />
                       </a>
                     </li>
                   ))}

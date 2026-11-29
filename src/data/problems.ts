@@ -1,8 +1,8 @@
 export const problemCopy = {
-  title: "You want to unwind. You don't want the awkward part.",
+  title: "You want to unwind. You don't want the awkward part",
   description:
     'Most men put off a proper massage for the same few reasons. Here is how we think about each.',
-  bridge: 'None of that has to be part of it.',
+  bridge: 'None of that has to be part of it',
 }
 
 export const problems = [

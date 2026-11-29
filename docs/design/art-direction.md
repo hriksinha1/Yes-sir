@@ -11,7 +11,11 @@ large like a masthead, Poppins for everything you read. Photographs are treated 
 editorial spreads that meet the black canvas with a soft edge, never as rounded cards. Structure comes
 from ruled lines (hairlines), numbered indexes and ledgers, the way a printed rate card or a
 contents page is organised. Gold marks only three things: the booking action, prices and numerals,
-and one phrase per heading.
+and the hero's "for Men,". Section headings are plain white (an unslop pass on 29 Nov 2026 removed
+the gold word from every H2, because a highlight on every heading made nothing stand out); the one
+exception is "3 clicks", which is a figure. Headings and labels carry no trailing period; the
+hero tagline "for Men, by Men." keeps its own as brand wording. Icons are lucide at 16 (inline) or
+18 (leading and controls), one 1.5 stroke.
 
 ## 2. Reference principles
 

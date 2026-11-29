@@ -4,7 +4,7 @@ export const claims = {
   trustedMen: 150000,
   trustedMenPlus: '+',
   therapistProfiles: '300+',
-  firstBookingOffer: '₹100 OFF',
+  firstBookingOffer: '₹100',
   bookingWindow: '8 AM – 11 PM',
   replyTime: 'We reply within 60 minutes',
 }

@@ -17,7 +17,7 @@ export default function ServicesSection() {
     <section className="services-section section section--band" id="services" aria-labelledby="services-title">
       <div className="container">
         <div className="section-intro">
-          <SectionHeading id="services-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} />
+          <SectionHeading id="services-title" eyebrow={copy.eyebrow} title={copy.title} />
           <p className="section-lead section-intro__aside">{copy.description}</p>
         </div>
         <Tabs

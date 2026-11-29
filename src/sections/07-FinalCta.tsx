@@ -47,7 +47,7 @@ export default function FinalCta() {
             <BookingLink watched />
             <p className="final-cta__proof">{pageCopy.hero.proofLine}</p>
             <p className="final-cta__offer">
-              {copy.offerPrefix} <strong>{claims.firstBookingOffer}</strong> {copy.offerSuffix}
+              <strong>{claims.firstBookingOffer}</strong> {copy.offerSuffix}
             </p>
             <div className="final-cta__apps">
               <p className="eyebrow eyebrow--muted">{copy.appsLabel}</p>

@@ -17,10 +17,10 @@ export default function ReviewsSection() {
     <section className="reviews-section section section--band" id="reviews" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-head">
-          <SectionHeading id="reviews-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} />
+          <SectionHeading id="reviews-title" eyebrow={copy.eyebrow} title={copy.title} />
           <div className="pager">
             <button type="button" className="icon-button" onClick={rail.previous} aria-label={copy.previous}>
-              <ArrowLeft aria-hidden="true" size={20} />
+              <ArrowLeft aria-hidden="true" size={18} />
             </button>
             <p className="pager__count" aria-live="polite">
               <span className="sr-only">{copy.position(first, last, reviews.length)}</span>
@@ -30,7 +30,7 @@ export default function ReviewsSection() {
               </span>
             </p>
             <button type="button" className="icon-button" onClick={rail.next} aria-label={copy.next}>
-              <ArrowRight aria-hidden="true" size={20} />
+              <ArrowRight aria-hidden="true" size={18} />
             </button>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function ReviewsSection() {
                     <strong>{review.name}</strong>
                     <ExternalLink href={review.sourceUrl} className="review__source">
                       {copy.readOn(review.source)}
-                      <ArrowUpRight aria-hidden="true" size={14} />
+                      <ArrowUpRight aria-hidden="true" size={16} />
                     </ExternalLink>
                   </span>
                 </figcaption>

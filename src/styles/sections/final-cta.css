@@ -38,12 +38,8 @@
 }
 
 .final-cta__offer {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-brand);
-  border-radius: var(--radius-control);
-  background: var(--bg-brand-tint);
   color: var(--text-secondary);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-body);
 }
 
 .final-cta__offer strong {

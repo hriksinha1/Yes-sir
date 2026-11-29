@@ -18,7 +18,6 @@ export default function FaqSection() {
             id="faq-title"
             eyebrow={copy.eyebrow}
             title={copy.title}
-            accent={copy.titleAccent}
             lead={copy.description}
           />
           <ContactOptions />

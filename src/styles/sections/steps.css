@@ -5,7 +5,7 @@
   margin-top: var(--space-8);
 }
 
-/* Each step a card: the numeral, then a gold rule, then the step. */
+/* Each step a card: the gold numeral, then a hairline, then the step. */
 .step {
   display: flex;
   flex-direction: column;
@@ -24,7 +24,7 @@
 .step__title {
   margin-top: var(--space-7);
   padding-top: var(--space-5);
-  border-top: 2px solid var(--bg-brand);
+  border-top: 1px solid var(--border-default);
   color: var(--text-primary);
   font-size: var(--fs-title-4);
   font-weight: var(--fw-title-sm);

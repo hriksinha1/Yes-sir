@@ -30,7 +30,7 @@ export default function ContactOptions() {
           const Arrow = option.external ? ArrowUpRight : ArrowRight
           const body = (
             <>
-              <Icon className="contact-option__icon" aria-hidden="true" size={22} strokeWidth={1.5} />
+              <Icon className="contact-option__icon" aria-hidden="true" size={18} />
               <span className="contact-option__text">
                 <span className="contact-option__label">{option.label}</span>
                 <span className="contact-option__value">{option.value}</span>

@@ -54,7 +54,7 @@ export default function Problem() {
                       <div className="worry-card__answer">
                         <span className="sr-only">{copy.answerLabel}: </span>
                         <div className="worry-card__answer-body">
-                          <Icon className="worry-card__icon" aria-hidden="true" size={22} strokeWidth={1.6} />
+                          <Icon className="worry-card__icon" aria-hidden="true" size={18} />
                           <div>
                             <p className="worry-card__title">{pillar.title}</p>
                             <p>{pillar.description}</p>

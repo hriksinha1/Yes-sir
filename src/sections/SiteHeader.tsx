@@ -80,14 +80,14 @@ function MobileMenu() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger className="icon-button menu-toggle" aria-label={copy.openMenuLabel}>
-        <Menu aria-hidden="true" size={20} />
+        <Menu aria-hidden="true" size={18} />
       </SheetTrigger>
       <SheetContent>
         <SheetTitle className="sr-only">{copy.menuTitle}</SheetTitle>
         <div className="container sheet__bar">
           <img className="sheet__logo" src={marks.logo.src} width={marks.logo.width} height={marks.logo.height} alt="" />
           <SheetClose className="icon-button" aria-label={copy.closeMenuLabel}>
-            <X aria-hidden="true" size={20} />
+            <X aria-hidden="true" size={18} />
           </SheetClose>
         </div>
         <nav className="container sheet__nav" aria-label={copy.navigationLabel}>

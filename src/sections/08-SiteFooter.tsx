@@ -45,12 +45,12 @@ export default function SiteFooter() {
           <ul>
             <li>
               <ExternalLink href={instagramUrl}>
-                {copy.instagram} <ArrowUpRight aria-hidden="true" size={14} />
+                {copy.instagram} <ArrowUpRight aria-hidden="true" size={16} />
               </ExternalLink>
             </li>
             <li>
               <ExternalLink href={linkedinUrl}>
-                {copy.linkedin} <ArrowUpRight aria-hidden="true" size={14} />
+                {copy.linkedin} <ArrowUpRight aria-hidden="true" size={16} />
               </ExternalLink>
             </li>
           </ul>

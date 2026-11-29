@@ -528,3 +528,19 @@ p {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Figures line up digit for digit wherever they appear. */
+.stat,
+.rate-card__value,
+.step__number,
+.hero__fact dt,
+.pager__count,
+.worry-card__index,
+.service-tab__index {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One icon set at one stroke (lucide's default is 2). */
+svg.lucide {
+  stroke-width: 1.5;
+}

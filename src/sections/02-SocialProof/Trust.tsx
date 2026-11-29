@@ -41,7 +41,6 @@ export default function TrustSection() {
               id="trust-title"
               eyebrow={copy.eyebrow}
               title={copy.title}
-              accent={copy.titleAccent}
               lead={copy.description}
             />
             <dl className="trust-stats">
