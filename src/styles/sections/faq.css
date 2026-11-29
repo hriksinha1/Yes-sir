@@ -163,6 +163,11 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
+.faq-item__trigger:focus-visible,
+.about-details summary:focus-visible {
+  outline-offset: 6px;
+}
+
 .faq-item__trigger:hover,
 .about-details summary:hover {
   color: var(--color-primary-400);
