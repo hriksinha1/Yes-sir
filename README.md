@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Yes Sir
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and TypeScript landing page for Yes Sir, built with Vite.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `npm run dev` starts the local development server.
+- `npm run typecheck` runs the TypeScript project build check.
+- `npm run lint` runs Oxlint.
+- `npm run build` runs type checking and creates the production build.
+- `npm run preview` serves the production build locally.
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/data/` contains page copy, links, cities, services, FAQs, reviews, and recognition data.
+- `src/components/` contains shared React components.
+- `src/sections/` contains the numbered page sections and their supporting components.
+- `src/styles/tokens.css` defines the design tokens.
+- `src/styles/base.css` and `src/styles/sections/` contain base and section styling.
+- `public/images/` contains the page's public image assets.
+- `docs/design/` contains the detailed architecture, typography, and colour specifications.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Keep copy and business facts in data files. UI components should consume existing data and semantic design tokens rather than introducing new literals.
