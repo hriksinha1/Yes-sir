@@ -255,7 +255,9 @@
   --radius-control: 8px;
   --radius-scrollbar: 10px;
   --radius-circle: 50%;
-  --radius-photo: 2px;
+  /* One shape language: buttons, controls, cards and photographs share a 12px radius. */
+  --radius-button: 12px;
+  --radius-photo: 12px;
   --content: 1240px;
 
   /* Spacing: one 4px-based scale for every gap, padding and margin. */
