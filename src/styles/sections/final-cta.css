@@ -48,6 +48,11 @@
   box-shadow: var(--glow-brand-md);
 }
 
+.final-cta__proof {
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+}
+
 .final-cta__offer {
   color: var(--text-tertiary);
   font-size: var(--fs-body-sm);

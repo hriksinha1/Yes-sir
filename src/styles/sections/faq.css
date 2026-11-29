@@ -40,7 +40,7 @@
 .contact-option {
   display: grid;
   min-height: 76px;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
   border-bottom: 1px solid var(--border-default);
@@ -48,12 +48,6 @@
 }
 
 .contact-option__icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--border-brand);
-  border-radius: var(--radius-circle);
   color: var(--text-brand);
 }
 
@@ -80,7 +74,7 @@
   font-size: var(--fs-caption);
 }
 
-.contact-option > svg {
+.contact-option__arrow {
   color: var(--text-muted);
   transition: color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
@@ -89,9 +83,38 @@
   border-color: var(--border-brand-strong);
 }
 
-.contact-option:hover > svg {
+.contact-option:hover .contact-option__arrow {
   color: var(--text-brand);
   transform: translateX(3px);
+}
+
+/* The business's WhatsApp QR, on the white ground a scanner needs. */
+.contact-qr {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.contact-qr img {
+  width: 112px;
+  height: 112px;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--bg-inverse);
+  image-rendering: pixelated;
+}
+
+.contact-qr figcaption {
+  max-width: 18ch;
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .contact-qr {
+    display: none;
+  }
 }
 
 /* Accordion */
@@ -104,15 +127,16 @@
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.faq-item--open {
+.faq-item[data-state="open"] {
   border-color: var(--border-brand);
 }
 
-.faq-item h3 {
+.faq-item__heading {
+  margin: 0;
   font: inherit;
 }
 
-.faq-item button,
+.faq-item__trigger,
 .about-details summary {
   display: flex;
   width: 100%;
@@ -130,9 +154,10 @@
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.faq-item button:hover,
+.faq-item__trigger:hover,
 .about-details summary:hover {
   color: var(--color-primary-400);
 }
@@ -149,27 +174,67 @@
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.faq-item--open .faq-item__icon,
+.faq-item__icon > svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+/* Plus turns into minus. */
+.faq-item__minus {
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+[data-state="open"] > * .faq-item__icon,
 .about-details[open] .faq-item__icon {
   border-color: var(--border-brand-strong);
 }
 
-.about-details__open,
-.about-details[open] .about-details__closed {
-  display: none;
+.faq-item__trigger[data-state="open"] .faq-item__plus,
+.about-details[open] .faq-item__plus {
+  opacity: 0;
+  transform: rotate(90deg);
 }
 
-.about-details[open] .about-details__open,
-.about-details__closed {
-  display: grid;
+.faq-item__trigger[data-state="open"] .faq-item__minus,
+.about-details[open] .faq-item__minus {
+  opacity: 1;
+  transform: none;
 }
 
+/*
+ * Panels stay in the document (for search engines and the prerender). Closed ones collapse to
+ * nothing and are hidden from assistive technology once the closing motion has finished.
+ */
 .faq-answer {
-  padding: 0 var(--space-9) var(--space-5) 0;
+  overflow: hidden;
 }
 
-.faq-answer:not([hidden]) {
-  animation: enter-fade var(--dur-base) var(--ease-out) both;
+.faq-answer[data-state="closed"] {
+  height: 0;
+  visibility: hidden;
+}
+
+.faq-answer[data-state="open"] {
+  animation: accordion-open var(--dur-base) var(--ease-out);
+}
+
+.faq-answer[data-state="closed"]:not(:empty) {
+  animation: accordion-close var(--dur-base) var(--ease-out);
+}
+
+@keyframes accordion-open {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-close {
+  from { height: var(--radix-accordion-content-height); visibility: visible; }
+  to { height: 0; visibility: visible; }
+}
+
+.faq-answer__inner {
+  padding: 0 var(--space-9) var(--space-5) 0;
 }
 
 .faq-answer p {
@@ -248,7 +313,7 @@
 }
 
 @media (max-width: 640px) {
-  .faq-answer {
+  .faq-answer__inner {
     padding-right: 0;
   }
 }

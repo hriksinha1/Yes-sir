@@ -1,33 +1,43 @@
+/* A 16:9 stage (the photographs' own shape, so nothing is cropped) beside a numbered index. */
 .services-layout {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--grid-gap);
-  margin-top: var(--space-9);
+  align-items: start;
+  gap: var(--space-5) var(--grid-gap);
+  margin-top: var(--space-7);
 }
 
 .service-stage {
   grid-column: 1 / span 8;
+  grid-row: 1;
+}
+
+.service-stage[data-state="inactive"] {
+  display: none;
+}
+
+.service-stage:focus-visible {
+  outline-offset: 6px;
 }
 
 .service-stage__media {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 
 .service-stage__image {
-  animation: enter-fade var(--dur-base) var(--ease-out) both;
+  animation: enter-fade var(--dur-slow) var(--ease-out) both;
 }
 
 .service-stage__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-4) var(--space-6);
+  align-items: start;
+  gap: var(--space-5) var(--space-6);
   padding-top: var(--space-5);
 }
 
 .service-stage__title {
-  grid-column: 1;
   color: var(--text-primary);
   font-size: var(--fs-title-4);
   font-weight: var(--fw-title-sm);
@@ -35,11 +45,17 @@
   letter-spacing: -0.005em;
 }
 
+.service-stage__description {
+  max-width: var(--measure);
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+}
+
 .service-tags {
   display: flex;
-  grid-column: 1;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .service-tags li {
@@ -58,22 +74,30 @@
   content: "";
 }
 
-.service-stage__body .button {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.service-stage__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
 }
 
-/* The six services as a numbered index: the selected one is gold and indented. */
+.service-stage__hint {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
 .service-list {
   display: flex;
   grid-column: 9 / span 4;
+  grid-row: 1;
   flex-direction: column;
   border-top: 1px solid var(--border-strong);
 }
 
 .service-tab {
+  position: relative;
   display: grid;
-  min-height: 64px;
+  min-height: 62px;
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
@@ -85,6 +109,20 @@
   text-align: left;
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* The selected row is underscored in gold: a second cue besides colour. */
+.service-tab::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--bg-brand);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .service-tab__index {
@@ -103,7 +141,7 @@
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.service-tab > svg {
+.service-tab__arrow {
   color: var(--text-brand);
   opacity: 0;
   transform: translateX(-6px);
@@ -118,15 +156,16 @@
   transform: translateX(4px);
 }
 
-.service-tab[aria-selected="true"] {
+.service-tab[data-state="active"],
+.service-tab[data-state="active"] .service-tab__index {
   color: var(--text-brand);
 }
 
-.service-tab[aria-selected="true"] .service-tab__index {
-  color: var(--text-brand);
+.service-tab[data-state="active"]::after {
+  transform: none;
 }
 
-.service-tab[aria-selected="true"] > svg {
+.service-tab[data-state="active"] .service-tab__arrow {
   opacity: 1;
   transform: none;
 }
@@ -148,30 +187,27 @@
     grid-template-columns: 1fr;
   }
 
-  .service-stage__body .button {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
+  .service-stage__action {
+    align-items: flex-start;
   }
 }
 
 @media (max-width: 820px) {
   .services-layout {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    margin-top: var(--space-8);
-  }
-
-  .service-stage,
-  .service-list {
-    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-list {
-    order: -1;
     display: grid;
+    grid-column: 1;
+    grid-row: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-5);
+  }
+
+  .service-stage {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .service-tab {
@@ -181,7 +217,6 @@
 
 @media (max-width: 640px) {
   .service-list {
-    grid-template-columns: 1fr 1fr;
     column-gap: var(--space-4);
   }
 
@@ -190,7 +225,7 @@
     gap: var(--space-2);
   }
 
-  .service-tab > svg {
+  .service-tab__arrow {
     display: none;
   }
 
@@ -202,7 +237,8 @@
     aspect-ratio: 4 / 3;
   }
 
-  .service-stage__body .button {
+  .service-stage__action,
+  .service-stage__action .button {
     width: 100%;
   }
 }

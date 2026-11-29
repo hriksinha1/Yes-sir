@@ -80,6 +80,10 @@
   line-height: 1.5;
 }
 
+.city-check__link {
+  font-size: var(--fs-body-sm);
+}
+
 .city-check__note {
   margin-top: var(--space-2);
   color: var(--text-muted);
