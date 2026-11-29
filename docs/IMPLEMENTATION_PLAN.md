@@ -36,7 +36,7 @@ Playwright screenshots are saved in `docs/screenshots/phase-1/{before,after}/`. 
 | 768 × 1024 | 8917 px | 8917 px | 0 pixels |
 | 390 × 844 | 10665 px | 10665 px | 0 pixels |
 
-The phase prompt's reference heights (9390 / 8890 / 10757 px) did not match measurements from these explicit Playwright viewport dimensions. The before/after comparison uses the same local Chromium and viewport settings, and is pixel-identical. No CSS declaration or visible UI behavior was changed to force those reference heights.
+The connected VS Code browser was also checked after the refactor at 1440 × 900, 768 × 900, and 390 × 844; its document heights were 9390 / 8890 / 10757 px, matching the phase prompt's reference values. The saved headless Playwright screenshots report different heights because that local browser uses different viewport/layout geometry. The before/after screenshots use identical local settings and are pixel-identical; no CSS declaration or visible UI behavior was changed to force the reference heights.
 
 Final Phase 1 checks:
 
