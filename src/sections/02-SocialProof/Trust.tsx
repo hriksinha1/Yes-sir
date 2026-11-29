@@ -24,9 +24,27 @@ export default function TrustSection() {
             <span>{pageCopy.trust.trustedLabel}</span>
           </div>
           <div className="trust-badges">
-            <img src="/images/trust-badge-1.png" alt={pageCopy.trust.privacyAlt} loading="lazy" />
-            <img src="/images/trust-badge-2.png" alt={pageCopy.trust.lgbtqAlt} loading="lazy" />
-            <img src="/images/trust-badge-3.png" alt={pageCopy.trust.certifiedAlt} loading="lazy" />
+            <img
+              src="/images/trust-badge-1.png"
+              alt={pageCopy.trust.privacyAlt}
+              width={500}
+              height={500}
+              loading="lazy"
+            />
+            <img
+              src="/images/trust-badge-2.png"
+              alt={pageCopy.trust.lgbtqAlt}
+              width={500}
+              height={500}
+              loading="lazy"
+            />
+            <img
+              src="/images/trust-badge-3.png"
+              alt={pageCopy.trust.certifiedAlt}
+              width={500}
+              height={500}
+              loading="lazy"
+            />
           </div>
         </div>
         <div className="trust-gallery" aria-label={pageCopy.trust.galleryLabel}>
@@ -34,24 +52,32 @@ export default function TrustSection() {
             className="trust-gallery__main"
             src="/images/trust-session.webp"
             alt={pageCopy.trust.mainImageAlt}
+            width={1411}
+            height={752}
             loading="lazy"
           />
           <img
             className="trust-gallery__top"
             src="/images/trust-session-2.webp"
             alt={pageCopy.trust.topImageAlt}
+            width={669}
+            height={365}
             loading="lazy"
           />
           <img
             className="trust-gallery__bottom"
             src="/images/trust-session-3.webp"
             alt={pageCopy.trust.bottomImageAlt}
+            width={1672}
+            height={941}
             loading="lazy"
           />
           <img
             className="trust-gallery__seal"
             src="/images/trust-badge-1.png"
             alt={pageCopy.trust.privacyAlt}
+            width={500}
+            height={500}
             loading="lazy"
           />
         </div>

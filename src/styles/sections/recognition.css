@@ -13,7 +13,7 @@
 .recognition-label {
   margin: 0;
   color: var(--text-tertiary);
-  font-size: var(--fs-caption);
+  font-size: var(--fs-body-sm);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
