@@ -1,0 +1,31 @@
+.recognition-section {
+  background: #0a0a0a;
+  text-align: center;
+}
+
+.recognition-section h2 {
+  max-width: none;
+  margin-inline: auto;
+}
+
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 26px;
+  margin-top: 48px;
+}
+
+.recognition-item {
+  display: grid;
+  min-height: 118px;
+  place-items: center;
+  margin: 0;
+}
+
+.recognition-item img {
+  width: 100%;
+  max-width: 150px;
+  height: 120px;
+  object-fit: contain;
+}

@@ -1,0 +1,42 @@
+import { useState } from 'react'
+import { pageCopy } from '../data/content'
+import { faqs } from '../data/faqs'
+
+export default function FaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
+
+  return (
+    <section className="faq-section section" id="faq" aria-labelledby="faq-title">
+      <div className="container faq-layout">
+        <div className="faq-heading">
+          <h2 id="faq-title">{pageCopy.faq.title}</h2>
+          <p>{pageCopy.faq.description}</p>
+        </div>
+        <div className="faq-list">
+          {faqs.map((item, index) => {
+            const isOpen = openIndex === index
+            const answerId = `faq-answer-${index}`
+            return (
+              <article className={`faq-item${isOpen ? ' faq-item--open' : ''}`} key={item.question}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                  >
+                    {item.question}
+                    <span aria-hidden="true">{isOpen ? pageCopy.faq.open : pageCopy.faq.closed}</span>
+                  </button>
+                </h3>
+                <div className="faq-answer" id={answerId} hidden={!isOpen}>
+                  <p>{item.answer}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

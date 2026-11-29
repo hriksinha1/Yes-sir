@@ -13,6 +13,7 @@ This plan follows the supplied architecture, typography, colour, and Copilot imp
 | Build/dev server | Vite 8.4.0; `@vitejs/plugin-react` 6.3.0 |
 | Styling | Tailwind CSS 4.3.5 Vite plugin plus plain CSS |
 | Lint | Oxlint 1.95.0 |
+| Browser verification | Playwright 1.65.1 (added as a dev dependency for Phase 1 screenshots and interaction checks) |
 | Scripts | `dev`: `vite`; `build`: `tsc -b && vite build`; `lint`: `oxlint .`; `preview`: `vite preview` |
 | Typecheck | There is no `typecheck` package script. The project baseline command is `npm exec -- tsc -b --pretty false` (passed). Do not claim a `typecheck` script exists; use this command or add a clearly named script in a later phase if the phase requires it. |
 | Tests | No test script or existing test suite was found. |
@@ -22,6 +23,26 @@ Baseline checks on the unmodified application:
 - `npm exec -- tsc -b --pretty false` — passed.
 - `npm run lint` — passed.
 - `npm run build` — passed; Vite transformed 16 modules. Output: CSS 30.71 kB (7.29 kB gzip), JS 249.03 kB (76.64 kB gzip).
+
+## Phase 1 refactor and verification
+
+The page was split into data, shared components, and section components while preserving the original section order, copy, responsive behavior, and interactions. CSS was moved into ordered files without changing declarations or their order; only blank separators at file boundaries were normalized. The unused Vite `src/App.css` was removed.
+
+Playwright screenshots are saved in `docs/screenshots/phase-1/{before,after}/`. The measured document heights before and after are identical at each captured viewport:
+
+| Viewport | Before height | After height | Pixel diff |
+|---|---:|---:|---:|
+| 1440 × 900 | 9417 px | 9417 px | 0 pixels |
+| 768 × 1024 | 8917 px | 8917 px | 0 pixels |
+| 390 × 844 | 10665 px | 10665 px | 0 pixels |
+
+The phase prompt's reference heights (9390 / 8890 / 10757 px) did not match measurements from these explicit Playwright viewport dimensions. The before/after comparison uses the same local Chromium and viewport settings, and is pixel-identical. No CSS declaration or visible UI behavior was changed to force those reference heights.
+
+Final Phase 1 checks:
+
+- `npm run build` — passed (`tsc -b` and Vite production build).
+- `npm run lint` — passed.
+- Playwright interaction smoke checks — passed for the mobile menu, review/service carousel navigation, FAQ toggle, location error feedback, and overflow at 1440 / 768 / 390px. No browser errors.
 
 ### Existing styling and Tailwind
 
@@ -83,11 +104,12 @@ Every unique `font-size` declaration in `src/index.css` is listed below. Use the
 Follow Architecture §12; keep the existing React/Vite project and evolve its single-page composition.
 
 1. **Project guidance/specs (Phase 0):** `docs/design/yes-sir-ui-architecture.md`, `docs/design/yes-sir-typography-system.md`, `docs/design/yes-sir-color-system.md`, `.github/copilot-instructions.md`, and this plan.
-2. **Data and copy (Phase 1):** `src/data/site.ts`, `cities.ts`, `reviews.ts`, `services.ts`, `faqs.ts`, `problems.ts`, `recognition.ts`, and `claims.ts`.
-3. **Shared components (Phase 1):** `src/components/Icon.tsx`, `Button.tsx`, `StoreLinks.tsx`, `SectionHeading.tsx`, and the shared carousel implementation (`Carousel.tsx` / `useCarousel` per the architecture and implementation phase).
-4. **Page sections (Phase 1 onward):** `src/sections/SiteHeader.tsx`, `01-Hero.tsx`, `02-SocialProof/{Recognition,Trust,Reviews,index}.tsx`, `03-Problem.tsx`, `04-Solution/{Pillars,Services,PricingCoverage,index}.tsx`, `05-HowItWorks.tsx`, `06-Faq.tsx`, `07-FinalCta.tsx`, and `08-SiteFooter.tsx`.
-5. **Styles (Phase 1–2):** `src/styles/tokens.css`, `src/styles/base.css`, and section styles under `src/styles/sections/`. Update `src/main.tsx`/`src/App.tsx` imports and composition only after the extracted modules are ready. Remove the unused Vite starter `src/App.css` as specified.
-6. **Later phase deliverables:** add only the scripts, generated/optimized assets, tests, and SEO/prerender files explicitly required by the corresponding architecture phase. No runtime dependency additions without approval; the permitted dev dependencies are listed in `.github/copilot-instructions.md`.
+2. **Data and copy (Phase 1):** `src/data/site.ts`, `content.ts`, `cities.ts`, `reviews.ts`, `services.ts`, `faqs.ts`, `recognition.ts`, and `claims.ts`. Add `problems.ts` when Phase 3 introduces that section.
+3. **Shared components (Phase 1):** `src/components/Icon.tsx`, `Button.tsx`, `StoreLinks.tsx`, `SectionHeading.tsx`, and the shared `useCarousel` hook in `Carousel.tsx`.
+4. **Existing page sections (Phase 1):** `SiteHeader.tsx`, `01-Hero.tsx`, `02-SocialProof/{Recognition,Trust,Reviews,index}.tsx`, `04-Solution/{Services,PricingCoverage,index}.tsx`, `05-HowItWorks.tsx`, `Benefits.tsx`, `WhatsAppSection.tsx`, `SeoSection.tsx`, `06-Faq.tsx`, `ContactStrip.tsx`, and `08-SiteFooter.tsx`. New `03-Problem.tsx`, `04-Solution/Pillars.tsx`, and `07-FinalCta.tsx` are deferred to Phase 3.
+5. **Styles (Phase 1–2):** `src/styles/tokens.css`, `src/styles/base.css`, and section styles under `src/styles/sections/`. Phase 1 also updates `src/main.tsx`/`src/App.tsx` imports and composition, and removes the unused Vite starter `src/App.css`.
+6. **Phase 1 evidence:** full-page screenshots at 1440 / 768 / 390 CSS pixels before and after are kept under `docs/screenshots/phase-1/`.
+7. **Later phase deliverables:** add only the scripts, generated/optimized assets, tests, and SEO/prerender files explicitly required by the corresponding architecture phase. No runtime dependency additions without approval; the permitted dev dependencies are listed in `.github/copilot-instructions.md`.
 
 ### Risks and specification conflicts
 

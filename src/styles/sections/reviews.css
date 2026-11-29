@@ -1,0 +1,141 @@
+.reviews-section {
+  background: #0a0a0a;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.section-heading > p,
+.section-heading > div > p {
+  max-width: 60ch;
+  margin-top: 14px;
+}
+
+.section-heading--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section-heading--center h2 {
+  max-width: none;
+}
+
+.carousel-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.carousel-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.carousel-controls button:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.review {
+  position: relative;
+  max-width: 920px;
+  margin: 56px auto 0;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review__mark {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 76px;
+  line-height: 0.9;
+}
+
+.review blockquote {
+  max-width: 70ch;
+  margin-top: 8px;
+  color: var(--white);
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.55;
+}
+
+.review__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.review__person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.review__avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 185, 22, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 185, 22, 0.1);
+  color: var(--gold);
+  font-family: "League Spartan", sans-serif;
+  font-size: 20px;
+}
+
+.review__person strong,
+.review__person small {
+  display: block;
+}
+
+.review__person strong {
+  color: var(--white);
+  font-size: 14px;
+}
+
+.review__person small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.review-dots,
+.service-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.review-dots button,
+.service-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+}
+
+.review-dots button[aria-current="true"],
+.service-dots button[aria-current="true"] {
+  width: 26px;
+  background: var(--gold);
+}
