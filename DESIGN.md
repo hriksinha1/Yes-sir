@@ -59,13 +59,16 @@ Fonts and detailed metrics come from the [typography system](/home/hrik-sinha/De
 
 ## 4. Component styling
 
-- Primary action: gold fill, dark text, `--radius-pill`, `--control-md` (52px) height everywhere; reserved for "Book a Massage" and never two in one viewport.
-- Secondary action: transparent outline pill with `--border-control`; turns gold-outlined on hover.
+- Primary action: gold fill, dark text, a 12px rounded rectangle (`--radius-button`), `--control-md` (52px) high everywhere; reserved for "Book a Massage" (the `BookingLink` component) and never two in one viewport.
+- Secondary action: transparent outline rectangle with `--border-control`; turns gold-outlined on hover.
+- One shape language: buttons, controls, cards (`.panel`) and photograph frames all use 12px corners.
 - The header's "Book a Massage" is an outline pill while another `[data-primary-cta]` is on screen and gold otherwise.
-- Prefer ruled ledgers (hairline rows, numbered indexes) to cards. Photographs use `.frame` + `Photo`, `--radius-photo`, one grade (`--photo-filter`).
+- One card style, `.panel`: `--bg-band`, `--border-default`, 12px corners. Used for the worry cards, rate cards and steps; never nested.
+- Photographs use `.frame` + `Photo`, `--radius-photo`, one grade (`--photo-filter`). They are framed in the grid, never full-bleed behind text.
 - FAQ rows: border-separated, no nested card treatment.
-- City selector: native `<select>` with a visible label. Services: an ARIA tablist (arrow keys, Home, End).
-- Mobile navigation: a full-height panel; the toggle exposes `aria-expanded` and `aria-controls`, focus moves into the menu and Escape returns it.
+- City selector: native `<select>` with a visible label. Services: shadcn Tabs (Radix), every panel prerendered. FAQ: shadcn Accordion (Radix), every answer prerendered.
+- Mobile navigation: shadcn Sheet (Radix Dialog): modal, focus-trapped, scroll-locked; Escape and every link close it and focus returns to the toggle.
+- Icons: `lucide-react` named imports, decorative ones `aria-hidden`. Store badges are Apple's and Google's official artwork; social links are names in type, never drawn logos.
 - Sticky mobile booking: one fixed primary action; hide it while the hero or final booking section is visible.
 - Buttons use the existing component classes in `src/components/Button.tsx`.
 
@@ -128,7 +131,7 @@ Voice: Indian English, plain, discreet and confident. Write like a real service,
 - 640px: switch sections to one-column layouts, reduce display sizes and remove decorative furniture.
 - Hero: desktop left column, mobile stacked with visible subject.
 - Store badges remain secondary and never compete with the primary booking action.
-- The WhatsApp QR is not shown until its target number is confirmed (docs/OPEN_QUESTIONS.md).
+- The WhatsApp QR (verified to open wa.me/919147212865) shows on desktop only: hidden on touch devices and under 640px.
 - Sticky bar (phones) appears only when no other booking CTA or the footer is on screen.
 - Respect `prefers-reduced-motion`; do not add autoplay or mandatory motion.
 

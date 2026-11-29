@@ -2,15 +2,29 @@
 
 Business decisions and facts the redesign could not confirm. Updated 29 Nov 2026.
 
-## Contact details (changed in this redesign)
+## Contact details (corrected 29 Nov 2026)
 
-The previous build used phone **+91 924 024 1690** and WhatsApp **wa.me/919147212865**. The live site
-(https://yes-sir.in, home and /contact-us, checked 29 Nov 2026) publishes **+91 760 307 0744** for both
-calls and WhatsApp, so the page now uses that number. Please confirm which number support answers.
+An earlier pass of this redesign switched the page to **+91 760 307 0744**. That was wrong: it is a
+hardcoded fallback in the live site's JavaScript, shown only until the page loads its real support
+record. The live record (`prod-backend.yes-sir.in/api/v2/support-contact/active`, updated 5 Nov 2026)
+and the rendered live page both say:
 
-The WhatsApp QR image (`assets/images-source/whatsapp-qr.jpg`) is no longer shown: its target could not
-be decoded here and may point at the old number. If the QR is wanted on desktop, supply one generated
-for the confirmed number.
+- Phone: **+91 924 024 1690**
+- WhatsApp: **wa.me/919147212865** (the WhatsApp QR decodes to `https://wa.me/919147212865?text=Hi`)
+
+The page now uses those, and the QR is shown again on desktop. A test fails if 760 307 0744 ever
+reappears. Still to confirm: the record lists **admin@yes-sir.in** while every page shows
+**accounts@yes-sir.in** (the page keeps accounts@).
+
+The live site's own search-engine data (the `telephone` in its JSON-LD) already says 924 024 1690; its
+FAQ text still says 760 307 0744. The business may want to fix that on yes-sir.in too.
+
+## Broken links found and fixed
+
+- `/male-to-male-massage-bengaluru` returned 404; the live site uses `/male-to-male-massage-bangalore`.
+- `/privacy-policy` and `/cancellation-refund-policy` returned 404; the live footer uses `/privacy` and
+  `/cancellation-policy?section=7`.
+- The ANI article returns 403 to automated checks (bot protection); it could not be verified to load.
 
 ## Recognition assets
 
@@ -32,7 +46,7 @@ The Business Standard and ANI article URLs match the press links on the live sit
 
 - 1,50,000+ men served; 300+ verified therapist profiles; ₹100 OFF on the first booking; "We reply within 60 minutes". All four appear on the live site.
 - Whether the six reviews may be quoted, and links to them on Google and the Play Store.
-- Services other than Massage Therapy (YesRoom, Looks Makeover, Fitness Training, Meditation Lesson, Body Hair Removal): the live homepage names only Massage Therapy in its rendered text. Confirm the five others, their tags and that `/contact-us` handles callback requests.
+- Services: all six (Massage Therapy, YesRoom, Looks Makeover, Fitness Training, Meditation Lesson, Body Hair Removal) and their tags are confirmed on the live carousel. Their "Request a callback" buttons go to `/login` on the live site, so the page now does the same and says sign-in comes first. Confirm a callback request is actually handled after sign-in.
 - The Instagram handle `yessirservices`.
 
 ## Decisions taken for the owner (reversible)

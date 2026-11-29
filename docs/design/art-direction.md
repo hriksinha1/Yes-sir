@@ -32,15 +32,15 @@ journal pages). Only principles were taken, never layouts, copy or effects.
 
 | # | Decision | Choice and reason |
 |---|---|---|
-| 1 | Hero composition | Asymmetric split: copy on black at left (max 780px so "Elite Pampering" holds one line), the treatment photograph filling the right 58% edge to edge. Text never crosses a face or hands. A three-fact ledger (price, cities, hours) sits on the base line. Phones: photo first (below the header, cropped toward the therapist so the in-photo sign never sits beside the logo), copy under it, hero fills the first screen. |
+| 1 | Hero composition | 12-column split: copy in columns 1-7, the treatment photograph framed at 5:6 in columns 8-12, cropped so both people are whole and the wall sign is out of frame. Nothing overlaps the photo. The H1 uses `--fs-hero` (display-1 capped at 92px) so "Elite Pampering" holds one line in its column. The facts ledger sits directly under the offer. Phones: photo first (4:3 from the right edge), copy under it. |
 | 2 | Image treatment | One grade for every frame: `saturate(0.92) contrast(1.04)` (`--photo-filter`). Scrims only where a photo meets text (`--g-photo-edge`, `--g-photo-floor`). Photos are never tinted gold. |
 | 3 | Content width | 1240px container, 12-column grid, `--grid-gap` 24–40px. Running text capped at 44–60ch. |
 | 4 | Type hierarchy | H1 `display-1` with the 0.9em second line from the spec. Every H2 `title-1`. Display H3s `title-4`. FAQ questions stay Poppins 600 (`faq-q`) as the spec requires for accordion rows. Figures (1,50,000+, ₹999, step numerals) at `title-1`, never larger than an H2. |
 | 5 | Section grounds | Alternation of `--bg-canvas` (#000) and `--bg-band` (#09090B); photo spreads open and close the page. Hairlines (`--border-default`, `--border-strong`) separate parts inside a section. |
-| 6 | Photo ratios | Hero and closing: full-height cover. Trust: 4:5. Problem: 16:10. Services stage: 16:10 (4:3 on phones). Corners `--radius-photo` 2px. |
-| 7 | Card construction | Almost none. Ledgers and ruled rows carry the content; the only boxed elements are the answer panels on tablets and phones, store badges and the select. |
-| 8 | CTA placement | "Book a Massage" in the hero, after How it works, in the closing spread, in the header (outline while another booking CTA is on screen, gold otherwise) and in a phone sticky bar (shown only when no other booking CTA or the footer is visible). One gold button per viewport, always. Every other action is an outline pill or a text link. |
-| 9 | Navigation | Fixed header: transparent over the hero, solid with blur after 8px of scroll. In-page links only (Services, Pricing, How it works, FAQ, Contact); About, Blog, YesRoom and Apply for jobs live in the mobile menu and footer. Phones: a full-height menu with a morphing two-line toggle, focus moved into the menu, Escape returns focus to the toggle. |
+| 6 | Photo ratios | Hero and closing: 5:6 frames (16:9 / 4:3 on tablets and phones). Trust: 4:5. Problem: 4:3, sticky beside the cards. Services stage: 16:9 (the photographs' own shape; 4:3 on phones). Corners `--radius-photo` 12px. Each photograph's faces and working hands are recorded in `src/data/images.ts`; a browser test checks at 14 viewport sizes that both people stay in frame and no text covers them. |
+| 7 | Card construction | One card, `.panel` (band ground, hairline, 12px). Used where content is a set of equal items: the four worry→answer cards, the three rate cards, the three steps. Ruled rows remain for indexes (services, FAQ, contact). |
+| 8 | CTA placement | "Book a Massage" (one `BookingLink` component) in the hero, in the city-check card, after How it works, in the closing section, in the header (outline while another booking CTA is on screen, gold otherwise) and in a phone sticky bar (only when no other booking CTA or the footer is visible). A test scrolls the page and fails if two gold buttons ever share the screen. All buttons are 12px rounded rectangles. |
+| 9 | Navigation | Fixed header, solid with blur after 8px of scroll; the link for the section in view is gold and underlined (`aria-current`). In-page links only (Services, Pricing, How it works, FAQ, Contact); About, Blog, YesRoom and Apply for jobs live in the mobile menu and footer. Phones: a full-screen shadcn Sheet, modal and focus-trapped. |
 | 10 | Motion language | `--ease-out` cubic-bezier(0.22, 1, 0.36, 1). Hero enters once on load (rise and fade, staggered 90ms). Hover: buttons step their arrow, photos zoom 1.03 inside the frame, links draw an underline, tabs indent. No scroll-triggered reveals, no parallax, no smooth scrolling (it delayed keyboard focus). `prefers-reduced-motion` collapses everything. |
 
 ## 4. Photography inventory
@@ -61,10 +61,11 @@ writes responsive WebP files to `public/images/`. Sizes are the source files.
 | `meditation.webp` | 1672×941 | 16:9 | 82 KB | Services: Meditation Lesson | Calm room. |
 | `body-hair-removal.webp` | 1672×941 | 16:9 | 106 KB | Services: Body Hair Removal | Treatment in progress. |
 | `hero.webp` | 6750×6750 | 1:1 | 923 KB | Not used | Cut-out with a gold glow halo and heavy smoothing; read as cheap beside the treatment photographs, and 923 KB. Kept as a source only. |
-| `whatsapp-qr.jpg` | 300×300 | 1:1 | 28 KB | Not used | Its target could not be decoded here and the WhatsApp number changed; see OPEN_QUESTIONS. |
+| `whatsapp-qr.jpg` | 300×300 | 1:1 | 28 KB | Contact block, desktop only (re-saved as lossless PNG) | Decoded: opens wa.me/919147212865, the live support WhatsApp. Hidden on touch devices. |
 | `yes-sir-logo.png` | 3275×1424 | — | 545 KB | Header, footer (320w WebP, 19 KB); icons | Wordmark. Favicon and touch icon are cut from its "YES". |
 | `trust-badge-1..3.png` | 500×500 | 1:1 | 115–154 KB | Trust section (160w WebP, 12–14 KB) | Business artwork, shown once (previously three times). |
-| `award-business-standard.png`, `award-ani.png` | 1200×1200 | 1:1 | 92–108 KB | Press row (240w WebP, 4–9 KB) | Linked to the published articles. |
+| `award-business-standard.png`, `award-ani.png` | 1200×1200 | 1:1 | 92–108 KB | Not used | The press row now cites both outlets by name in the page's own type: the ANI mark was illegible at strip size. |
+| `badge-app-store.svg`, `badge-google-play.png` | — | — | — | Store links | Apple's and Google's official badges, downloaded from their badge guidelines pages on 29 Nov 2026; never redrawn. |
 | `award-bbc.png`, `award-startup.png`, `award-eiilm.png`, `award-kvarys.png` | 1200×1200 | 1:1 | 137–235 KB | Not used | File names do not match contents: "award-bbc" shows "Google Reviews 4.9/5 · DPIIT certified", "award-startup" shows EIILM, "award-eiilm" shows "Kolkata Ventures", "award-kvarys" shows Bengal Business Council. See OPEN_QUESTIONS. |
 
 `trust-session-4.webp` was a byte-identical copy of `massage-therapy.webp` and was removed.
