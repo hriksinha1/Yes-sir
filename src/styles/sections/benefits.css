@@ -1,7 +1,7 @@
 .benefits-section {
   padding-block: 36px;
-  border-block: 1px solid var(--line);
-  background: #0a0a0a;
+  border-block: 1px solid var(--border-default);
+  background: var(--bg-canvas);
 }
 
 .benefits-list {
@@ -14,7 +14,7 @@
   align-items: center;
   gap: 14px;
   padding-inline: 24px;
-  color: var(--gold);
+  color: var(--text-brand);
 }
 
 .benefit:first-child {
@@ -22,7 +22,7 @@
 }
 
 .benefit + .benefit {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--border-default);
 }
 
 .benefit > span:last-child strong,
@@ -31,14 +31,15 @@
 }
 
 .benefit strong {
-  color: var(--white);
-  font-size: 14px;
+  color: var(--text-primary);
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-semibold);
 }
 
 .benefit small {
   margin-top: 3px;
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--text-tertiary);
+  font-size: var(--fs-caption);
 }
 
 .benefit__check {
@@ -48,5 +49,5 @@
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid currentColor;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
 }

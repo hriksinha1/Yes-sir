@@ -1,5 +1,5 @@
 .seo-section {
-  background: #0a0a0a;
+  background: var(--bg-canvas);
 }
 
 .prose {
@@ -18,7 +18,7 @@
 }
 
 .faq-section {
-  background: var(--black);
+  background: var(--bg-canvas);
 }
 
 .faq-layout {
@@ -33,11 +33,24 @@
 }
 
 .faq-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border-default);
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-default);
+  transition: border-color 180ms ease;
+}
+
+.faq-item:hover {
+  border-color: var(--border-brand-soft);
+}
+
+.faq-item--open {
+  border-color: var(--border-brand);
+}
+
+.faq-item:focus-within {
+  border-color: var(--border-brand-strong);
 }
 
 .faq-item h3 {
@@ -54,17 +67,20 @@
   padding: 15px 0;
   border: 0;
   background: transparent;
-  color: var(--white);
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-faq-q);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
 }
 
 .faq-item h3 button span {
-  color: var(--gold);
-  font-size: 22px;
-  font-weight: 400;
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--fs-title-4);
+  font-weight: var(--fw-title-sm);
 }
 
 .faq-answer {
@@ -73,5 +89,5 @@
 
 .faq-answer p {
   max-width: 68ch;
-  font-size: 14px;
+  font-size: var(--fs-body-sm);
 }

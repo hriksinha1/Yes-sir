@@ -14,7 +14,9 @@ export default function ServicesSection() {
       <div className="container">
         <SectionHeading className="section-heading--split">
           <div>
-            <h2 id="services-title">{pageCopy.services.title}</h2>
+            <h2 id="services-title" className="t-title-1">
+              {pageCopy.services.title}{' '}<em className="t-accent">{pageCopy.services.titleAccent}</em>
+            </h2>
             <p>{pageCopy.services.description}</p>
           </div>
           <div className="carousel-controls">

@@ -2,14 +2,25 @@ import { claims } from '../../data/claims'
 import { pageCopy } from '../../data/content'
 
 export default function TrustSection() {
+  const trustedMen = new Intl.NumberFormat('en-IN').format(claims.trustedMen)
+
   return (
     <section className="trust-section section" id="trust" aria-labelledby="trust-title">
       <div className="container trust-layout">
         <div className="trust-copy">
-          <h2 id="trust-title">{pageCopy.trust.title}</h2>
+          <h2 id="trust-title" className="t-title-1">
+            {pageCopy.trust.title}{' '}<em className="t-accent">{pageCopy.trust.titleAccent}</em>
+          </h2>
           <p>{pageCopy.trust.description}</p>
           <div className="trust-number">
-            <strong>{claims.trustedMen}<span>{claims.trustedMenPlus}</span></strong>
+            <strong className="trust-number__value">
+              <span className="trust-number__ghost" aria-hidden="true">
+                {trustedMen}<span className="trust-number__plus">{claims.trustedMenPlus}</span>
+              </span>
+              <span className="trust-number__live" aria-live="off">
+                {trustedMen}<span className="trust-number__plus">{claims.trustedMenPlus}</span>
+              </span>
+            </strong>
             <span>{pageCopy.trust.trustedLabel}</span>
           </div>
           <div className="trust-badges">

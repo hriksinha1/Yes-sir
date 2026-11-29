@@ -8,7 +8,10 @@ export default function WhatsAppSection() {
     <section className="whatsapp-section section" aria-labelledby="whatsapp-title">
       <div className="container whatsapp-panel">
         <div className="whatsapp-copy">
-          <h2 id="whatsapp-title">{pageCopy.whatsapp.title}<br /><span>{pageCopy.whatsapp.titleAccent}</span></h2>
+          <h2 id="whatsapp-title" className="t-title-1">
+            {pageCopy.whatsapp.title}<br />
+            <span className="t-accent">{pageCopy.whatsapp.titleAccent}</span>
+          </h2>
           <p>{pageCopy.whatsapp.description}</p>
           <Button
             variant="outline"

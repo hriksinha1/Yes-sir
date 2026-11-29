@@ -25,7 +25,8 @@ export const pageCopy = {
     scrollLabel: 'Scroll to discover more',
   },
   trust: {
-    title: 'A growing community of men choosing better care.',
+    title: 'A growing community of men choosing better',
+    titleAccent: 'care.',
     description:
       'A private, professional way to make time for your wellbeing — delivered by verified male therapists, at home or in a YesRoom.',
     trustedLabel: 'Men have trusted Yes Sir',
@@ -38,7 +39,8 @@ export const pageCopy = {
     bottomImageAlt: 'A Yes Sir therapist in uniform',
   },
   reviews: {
-    title: 'Real reviews from our clients',
+    title: 'Real reviews from our',
+    titleAccent: 'clients',
     previous: 'Previous review',
     next: 'Next review',
     choose: 'Choose a review',
@@ -79,7 +81,8 @@ export const pageCopy = {
     qrCaption: 'Scan to chat',
   },
   pricing: {
-    title: 'Transparent pricing',
+    title: 'Transparent',
+    titleAccent: 'pricing',
     description: 'We believe in clear, upfront pricing with no hidden charges.',
     otherCities: 'Delhi NCR · Mumbai · Bengaluru · Hyderabad · Ahmedabad · Pune · Lucknow',
     kolkata: 'Kolkata',
@@ -103,7 +106,8 @@ export const pageCopy = {
     priceNote: 'Default range shown above. Confirm your city while booking for the exact rate.',
   },
   cities: {
-    title: 'Massage at home in your city',
+    title: 'Massage at home in your',
+    titleAccent: 'city',
     description: 'Check local service areas, starting prices, and booking information.',
     bookingAction: 'See booking options',
     ratePrefix: 'From',
@@ -111,7 +115,8 @@ export const pageCopy = {
     disclaimer: 'Appointments depend on your address and available therapist slots.',
   },
   services: {
-    title: 'Our services',
+    title: 'Our',
+    titleAccent: 'services',
     description: 'Premium, on-demand experiences designed exclusively for men.',
     previous: 'Previous service',
     next: 'Next service',
@@ -119,7 +124,8 @@ export const pageCopy = {
     show: (title: string) => `Show ${title}`,
   },
   seo: {
-    title: 'Male massage at home with Yes Sir',
+    title: 'Male massage at home with',
+    titleAccent: 'Yes Sir',
     paragraphs: [
       'Yes Sir is a male-to-male home massage booking service built for men who want professional wellness without visiting a crowded salon. Browse verified male therapists, compare profiles, and book a private session at your home or hotel across Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune, and Lucknow.',
       'Every booking emphasises verification, safety, and privacy. Therapists complete identity checks and service onboarding before they appear in the app. Appointment details stay confidential, sessions follow clear hygiene and boundary guidelines, and support is available if you need help before or after your visit.',
@@ -128,13 +134,15 @@ export const pageCopy = {
     ],
   },
   faq: {
-    title: 'Frequently asked questions',
+    title: 'Frequently asked',
+    titleAccent: 'questions',
     description: 'Everything you need to know before your first booking.',
     open: '−',
     closed: '+',
   },
   recognition: {
-    title: 'Awards & recognitions',
+    title: 'Awards &',
+    titleAccent: 'recognitions',
   },
   contact: {
     label: 'Contact Yes Sir',

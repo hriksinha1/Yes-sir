@@ -12,7 +12,9 @@ export default function ReviewsSection() {
     <section className="reviews-section section" aria-labelledby="reviews-title">
       <div className="container">
         <SectionHeading className="section-heading--split">
-          <h2 id="reviews-title">{pageCopy.reviews.title}</h2>
+          <h2 id="reviews-title" className="t-title-1">
+            {pageCopy.reviews.title}{' '}<em className="t-accent">{pageCopy.reviews.titleAccent}</em>
+          </h2>
           <div className="carousel-controls">
             <button type="button" onClick={carousel.previous} aria-label={pageCopy.reviews.previous}>
               <Icon name="arrow-left" />

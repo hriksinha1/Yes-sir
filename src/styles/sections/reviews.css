@@ -1,5 +1,5 @@
 .reviews-section {
-  background: #0a0a0a;
+  background: var(--bg-canvas);
 }
 
 .section-heading {
@@ -36,17 +36,17 @@
   width: 44px;
   height: 44px;
   place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-circle);
   background: transparent;
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
 .carousel-controls button:hover {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--black);
+  border-color: var(--border-brand-full);
+  background: var(--bg-brand);
+  color: var(--text-on-brand);
 }
 
 .review {
@@ -54,22 +54,24 @@
   max-width: 920px;
   margin: 56px auto 0;
   padding: 0 0 28px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .review__mark {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 76px;
+  color: var(--text-brand);
+  font-family: var(--font-body);
+  font-size: var(--fs-display-2);
   line-height: 0.9;
 }
 
 .review blockquote {
   max-width: 70ch;
   margin-top: 8px;
-  color: var(--white);
-  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
-  line-height: 1.55;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-review);
+  font-weight: var(--fw-medium);
+  line-height: 1.625;
 }
 
 .review__footer {
@@ -91,12 +93,13 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid rgba(255, 185, 22, 0.45);
-  border-radius: 50%;
-  background: rgba(255, 185, 22, 0.1);
-  color: var(--gold);
-  font-family: "League Spartan", sans-serif;
-  font-size: 20px;
+  border: 1px solid var(--border-brand-soft);
+  border-radius: var(--radius-circle);
+  background: var(--bg-brand-tint);
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--fs-title-5);
+  font-weight: var(--fw-title-sm);
 }
 
 .review__person strong,
@@ -105,14 +108,15 @@
 }
 
 .review__person strong {
-  color: var(--white);
-  font-size: 14px;
+  color: var(--text-primary);
+  font-size: var(--fs-review-name);
+  font-weight: var(--fw-medium);
 }
 
 .review__person small {
   margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
 }
 
 .review-dots,
@@ -129,13 +133,13 @@
   height: 8px;
   padding: 0;
   border: 0;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.38);
+  border-radius: var(--radius-pill);
+  background: var(--fill-hover);
   cursor: pointer;
 }
 
 .review-dots button[aria-current="true"],
 .service-dots button[aria-current="true"] {
   width: 26px;
-  background: var(--gold);
+  background: var(--bg-brand);
 }

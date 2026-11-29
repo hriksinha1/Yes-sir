@@ -1,5 +1,5 @@
 .cities-section {
-  background: #0a0a0a;
+  background: var(--bg-band);
 }
 
 .city-list {
@@ -15,33 +15,33 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .city-link__name {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--white);
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-semibold);
   transition: color 180ms ease;
 }
 
 .city-link__name svg,
 .city-link > svg {
   flex: 0 0 auto;
-  color: var(--gold);
+  color: var(--text-brand);
 }
 
 .city-link__rate {
   margin-left: auto;
-  color: var(--muted);
-  font-size: 11px;
+  color: var(--text-tertiary);
+  font-size: var(--fs-caption);
   text-align: right;
 }
 
 .city-disclaimer {
   margin-top: 18px;
-  font-size: 12px;
+  font-size: var(--fs-caption);
 }

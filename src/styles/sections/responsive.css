@@ -4,7 +4,7 @@
   }
 
   .main-nav > a:not(.nav-apply) {
-    font-size: 12px;
+    font-size: var(--fs-nav);
   }
 
   .brand img {
@@ -53,15 +53,14 @@
     align-items: stretch;
     gap: 0;
     padding: 12px 18px;
-    border: 1px solid var(--line);
-    background: #080808;
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-default);
+    background: var(--bg-band);
   }
 
   .main-nav--open > a:not(.nav-apply) {
     padding-block: 12px;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
+    border-bottom: 1px solid var(--border-default);
+    font-size: var(--fs-nav);
   }
 
   .main-nav--open .nav-apply {
@@ -86,10 +85,6 @@
     padding-top: 95px;
   }
 
-  .hero h1 {
-    font-size: clamp(3.15rem, 10vw, 5rem);
-  }
-
   .trust-layout,
   .faq-layout {
     grid-template-columns: 1fr;
@@ -112,20 +107,12 @@
 }
 
 @media (max-width: 640px) {
-  body {
-    font-size: 14px;
-  }
-
   .container {
     width: min(calc(100% - 32px), var(--content));
   }
 
   .section {
     padding-block: 68px;
-  }
-
-  h2 {
-    font-size: clamp(2.15rem, 10vw, 3.2rem);
   }
 
   .brand img {
@@ -143,8 +130,7 @@
 
   .hero__shade {
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.74)),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15));
+      var(--g-scrim-hero);
   }
 
   .hero__content {
@@ -153,12 +139,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 13vw, 4.5rem);
-  }
-
-  .hero__content > p {
     margin-top: 20px;
-    font-size: 14px;
   }
 
   .desktop-break {
@@ -185,7 +166,7 @@
   }
 
   .store-link strong {
-    font-size: 11px;
+    font-size: var(--fs-caption);
   }
 
   .hero__coverage {
@@ -197,7 +178,7 @@
   }
 
   .hero__cities a {
-    font-size: 11px;
+    font-size: var(--fs-caption);
   }
 
   .trust-layout {
@@ -258,11 +239,6 @@
     margin-top: 36px;
   }
 
-  .review blockquote {
-    font-size: 1.2rem;
-    line-height: 1.58;
-  }
-
   .review__footer {
     align-items: flex-start;
   }
@@ -277,7 +253,7 @@
     min-height: 0;
     padding: 20px 0;
     border-left: 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--border-default);
   }
 
   .step:first-child {
@@ -307,7 +283,7 @@
   }
 
   .benefit + .benefit {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border-default);
     border-left: 0;
   }
 
@@ -354,7 +330,7 @@
   }
 
   .city-link__rate {
-    font-size: 10px;
+    font-size: var(--fs-caption);
   }
 
   .service-stage,
@@ -367,7 +343,7 @@
   }
 
   .service-stage__shade {
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.16) 85%);
+    background: var(--g-scrim-photo);
   }
 
   .service-stage__content {
@@ -381,7 +357,7 @@
 
   .service-tags span {
     padding: 7px 10px;
-    font-size: 10px;
+    font-size: var(--fs-caption);
   }
 
   .prose h2 {
@@ -389,7 +365,7 @@
   }
 
   .prose p {
-    font-size: 13px;
+    font-size: var(--fs-body);
     line-height: 1.75;
   }
 
@@ -399,11 +375,11 @@
 
   .faq-item h3 button {
     min-height: 64px;
-    font-size: 14px;
+    font-size: var(--fs-faq-q);
   }
 
   .faq-answer p {
-    font-size: 13px;
+    font-size: var(--fs-body-sm);
   }
 
   .recognition-grid {
@@ -430,7 +406,7 @@
 
   .contact-strip__inner > a + a {
     padding-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border-default);
     border-left: 0;
   }
 

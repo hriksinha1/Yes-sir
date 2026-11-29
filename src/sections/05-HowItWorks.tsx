@@ -7,8 +7,9 @@ export default function HowItWorks() {
     <section className="steps-section section" id="how-it-works" aria-labelledby="steps-title">
       <div className="container">
         <div className="steps-intro">
-          <h2 id="steps-title">
-            {pageCopy.steps.title}<br />{pageCopy.steps.titleConnector} <span>{pageCopy.steps.titleAccent}</span>
+          <h2 id="steps-title" className="t-title-1">
+            {pageCopy.steps.title}<br />{pageCopy.steps.titleConnector}{' '}
+            <span className="t-accent">{pageCopy.steps.titleAccent}</span>
           </h2>
           <a className="text-link" href={`${siteUrl}/how-it-works`}>
             {pageCopy.steps.link} <Icon name="arrow" size={18} />

@@ -1,5 +1,5 @@
 .whatsapp-section {
-  background: #0a0a0a;
+  background: var(--bg-canvas);
 }
 
 .whatsapp-panel {
@@ -8,18 +8,17 @@
   justify-content: space-between;
   gap: 40px;
   padding: clamp(28px, 5vw, 64px);
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 74% 44%, rgba(255, 185, 22, 0.08), transparent 35%),
-    #101010;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-feature);
+  background: var(--g-card);
 }
 
 .whatsapp-copy {
   max-width: 58ch;
 }
 
-.whatsapp-copy h2 span {
-  color: var(--gold);
+.whatsapp-copy h2 .t-accent {
+  color: var(--text-brand);
 }
 
 .whatsapp-copy p {
@@ -37,10 +36,11 @@
   align-items: center;
   gap: 12px;
   padding: 15px;
-  background: #fff;
-  color: #151515;
-  font-size: 12px;
-  font-weight: 700;
+  border-radius: var(--radius-feature);
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
 }
 
 .qr-card img {

@@ -15,9 +15,12 @@ export default function Hero() {
       />
       <div className="hero__shade" />
       <div className="container hero__content">
-        <h1 id="hero-title">
+        <h1 id="hero-title" className="t-display-1">
           {pageCopy.hero.titleFirstLine}
-          <span><em>{pageCopy.hero.titleAccent}</em>{pageCopy.hero.titleRest}</span>
+          <span className="hero__line-two t-hero-line2">
+            <em className="t-accent">{pageCopy.hero.titleAccent}</em>
+            <span className="t-dim">{pageCopy.hero.titleRest}</span>
+          </span>
         </h1>
         <p>
           {pageCopy.hero.description}

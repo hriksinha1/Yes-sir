@@ -1,5 +1,5 @@
 .trust-section {
-  background: var(--black);
+  background: var(--bg-canvas);
 }
 
 .trust-layout {
@@ -25,23 +25,39 @@
   margin-top: 32px;
 }
 
-.trust-number > strong {
-  color: var(--gold);
-  font-family: "League Spartan", sans-serif;
-  font-size: clamp(3.4rem, 6vw, 5.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+.trust-number__value {
+  position: relative;
+  display: inline-block;
+  color: var(--text-brand);
+  font-family: var(--font-display);
+  font-size: var(--fs-display-2);
+  font-weight: var(--fw-display-heavy);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.trust-number > strong span {
-  color: var(--white);
+.trust-number__ghost {
+  display: block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.trust-number__live {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.trust-number__plus {
+  color: var(--text-primary);
 }
 
 .trust-number > span {
   margin-top: 8px;
-  color: var(--white);
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-semibold);
 }
 
 .trust-badges {
@@ -79,7 +95,7 @@
   left: 0;
   width: 42%;
   height: 39%;
-  border: 7px solid var(--black);
+  border: 7px solid var(--bg-canvas);
 }
 
 .trust-gallery__bottom {
@@ -87,7 +103,7 @@
   left: 7%;
   width: 43%;
   height: 43%;
-  border: 7px solid var(--black);
+  border: 7px solid var(--bg-canvas);
 }
 
 .trust-gallery .trust-gallery__seal {

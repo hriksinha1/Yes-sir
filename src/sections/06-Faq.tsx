@@ -9,7 +9,9 @@ export default function FaqSection() {
     <section className="faq-section section" id="faq" aria-labelledby="faq-title">
       <div className="container faq-layout">
         <div className="faq-heading">
-          <h2 id="faq-title">{pageCopy.faq.title}</h2>
+          <h2 id="faq-title" className="t-title-1">
+            {pageCopy.faq.title}{' '}<em className="t-accent">{pageCopy.faq.titleAccent}</em>
+          </h2>
           <p>{pageCopy.faq.description}</p>
         </div>
         <div className="faq-list">

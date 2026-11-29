@@ -1,5 +1,5 @@
 .recognition-section {
-  background: #0a0a0a;
+  background: var(--g-awards);
   text-align: center;
 }
 

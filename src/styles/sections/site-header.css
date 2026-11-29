@@ -2,7 +2,7 @@
   position: absolute;
   z-index: 20;
   inset: 0 0 auto;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0));
+  background: linear-gradient(180deg, var(--bg-glass), transparent);
 }
 
 .site-header__inner {
@@ -34,16 +34,16 @@
 }
 
 .main-nav > a:not(.nav-apply) {
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
   transition: color 180ms ease;
 }
 
 .main-nav > a:not(.nav-apply):hover,
 .footer-links a:hover,
 .city-link:hover .city-link__name {
-  color: var(--gold);
+  color: var(--color-primary-400);
 }
 
 .nav-apply {
@@ -52,11 +52,16 @@
   align-items: center;
   gap: 12px;
   padding: 0 18px;
-  border-radius: 100px;
-  background: var(--gold);
-  color: #14100a;
-  font-size: 13px;
-  font-weight: 700;
+  padding-top: 0.18em;
+  border-radius: var(--radius-pill);
+  background: var(--bg-brand);
+  color: var(--text-on-brand);
+  font-family: var(--font-display);
+  font-size: var(--fs-button-sm);
+  font-weight: var(--fw-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-feature-settings: "case" 1;
 }
 
 .header-account,
@@ -66,9 +71,10 @@
   height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-circle);
+  background: var(--fill-subtle);
+  color: var(--text-primary);
 }
 
 .menu-toggle {

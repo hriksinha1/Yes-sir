@@ -40,7 +40,9 @@ function PricingSection() {
     <section className="pricing-section section" id="pricing" aria-labelledby="pricing-title">
       <div className="container">
         <SectionHeading className="section-heading--center">
-          <h2 id="pricing-title">{pageCopy.pricing.title}</h2>
+          <h2 id="pricing-title" className="t-title-1">
+            {pageCopy.pricing.title}{' '}<em className="t-accent">{pageCopy.pricing.titleAccent}</em>
+          </h2>
           <p>{pageCopy.pricing.description}</p>
         </SectionHeading>
         <div className="pricing-cards">
@@ -80,7 +82,9 @@ function CitiesSection() {
       <div className="container">
         <SectionHeading className="section-heading--split">
           <div>
-            <h2 id="cities-title">{pageCopy.cities.title}</h2>
+            <h2 id="cities-title" className="t-title-1">
+              {pageCopy.cities.title}{' '}<em className="t-accent">{pageCopy.cities.titleAccent}</em>
+            </h2>
             <p>{pageCopy.cities.description}</p>
           </div>
           <a className="text-link" href={bookingUrl}>

@@ -46,7 +46,7 @@ export default function SiteFooter() {
           </a>
         </div>
         <div className="footer-apps">
-          <h2>{pageCopy.footer.getApp}</h2>
+          <h2 className="t-footer-title">{pageCopy.footer.getApp}</h2>
           <StoreLinks compact />
           <a className="footer-offer" href={bookingUrl}>
             {pageCopy.footer.offerPrefix} <strong>{claims.firstBookingOffer}</strong> {pageCopy.footer.offerSuffix}
@@ -58,7 +58,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="footer-links">
-          <h2>{pageCopy.footer.serve}</h2>
+          <h2 className="t-footer-title">{pageCopy.footer.serve}</h2>
           {cities.map((city) => (
             <a key={city.slug} href={cityPageUrl(city.slug)}>
               {pageCopy.footer.cityLink(city.name)}
@@ -66,9 +66,9 @@ export default function SiteFooter() {
           ))}
         </div>
         <div className="footer-links footer-links--compact">
-          <h2>{pageCopy.footer.quickLinks}</h2>
+          <h2 className="t-footer-title">{pageCopy.footer.quickLinks}</h2>
           {footerQuickLinks.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
-          <h2 className="footer-links__subhead">{pageCopy.footer.company}</h2>
+          <h2 className="footer-links__subhead t-footer-title">{pageCopy.footer.company}</h2>
           {companyLinks.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
         </div>
       </div>
