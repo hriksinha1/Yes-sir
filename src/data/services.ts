@@ -24,7 +24,7 @@ export const services: readonly Service[] = [
       height: 941,
       widths: standard,
       alt: 'A Yes Sir therapist providing a back massage in a private treatment room',
-      focus: '62% 45%',
+      focus: '72% 45%',
     },
     tags: ['Male-to-male', 'Verified therapists', '60–90 min delivery'],
     action: 'See profiles',
