@@ -1,0 +1,1095 @@
+{
+  "390": {
+    "documentWidth": 390,
+    "viewportWidth": 390,
+    "goldH2SpanCount": 1,
+    "sections": [
+      {
+        "index": 0,
+        "id": "top",
+        "className": "hero",
+        "top": 0,
+        "height": 780,
+        "heading": "Elite Pamperingfor Men, by Men."
+      },
+      {
+        "index": 1,
+        "id": "recognition",
+        "className": "recognition-section",
+        "top": 780,
+        "height": 224,
+        "heading": "Media coverage"
+      },
+      {
+        "index": 2,
+        "id": "trust",
+        "className": "trust-section section",
+        "top": 1004,
+        "height": 981,
+        "heading": "A growing community of men choosing better care."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "className": "reviews-section section",
+        "top": 1986,
+        "height": 767,
+        "heading": "Real reviews from our clients"
+      },
+      {
+        "index": 4,
+        "id": "problem",
+        "className": "problem-section section",
+        "top": 2752,
+        "height": 1022,
+        "heading": "You want to unwind. You don't want the awkward part."
+      },
+      {
+        "index": 5,
+        "id": "solution",
+        "className": "pillars-section section",
+        "top": 3775,
+        "height": 740,
+        "heading": "Service benefits"
+      },
+      {
+        "index": 6,
+        "id": "services",
+        "className": "services-section section",
+        "top": 4515,
+        "height": 873,
+        "heading": "Our services"
+      },
+      {
+        "index": 7,
+        "id": "pricing",
+        "className": "pricing-section section",
+        "top": 5388,
+        "height": 1824,
+        "heading": "What it costs, and where"
+      },
+      {
+        "index": 8,
+        "id": "how-it-works",
+        "className": "steps-section section",
+        "top": 7212,
+        "height": 703,
+        "heading": "Book a massagein 3 clicks."
+      },
+      {
+        "index": 9,
+        "id": "faq",
+        "className": "faq-section section",
+        "top": 7915,
+        "height": 1078,
+        "heading": "Frequently asked questions"
+      },
+      {
+        "index": 10,
+        "id": "book",
+        "className": "final-cta section",
+        "top": 8993,
+        "height": 511,
+        "heading": "Your next hour is yours."
+      },
+      {
+        "index": 11,
+        "id": null,
+        "className": "final-support section",
+        "top": 9504,
+        "height": 939,
+        "heading": "Prefer to talk first?"
+      }
+    ],
+    "under14": [
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "App Store",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Google Play",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "+5 more",
+        "size": 12,
+        "selector": "undefined.hero__more-cities"
+      },
+      {
+        "text": "2 months ago · Google",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "01 / 06",
+        "size": 12,
+        "selector": "undefined.service-stage__count"
+      },
+      {
+        "text": "Male-to-Male",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Verified Therapists",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "60–90 Mins Delivery",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "From ₹999 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "Appointments depend on your address and available therapist slots.",
+        "size": 12,
+        "selector": "undefined.city-disclaimer"
+      },
+      {
+        "text": "01",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "02",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "03",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "App Store",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Google Play",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Scan to chat",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Call us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Available 8 AM – 11 PM",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Write to us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Follow us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "App Store",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Google Play",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "₹100 OFF",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Kolkata",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Mumbai",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Delhi",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Gurgaon",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Noida",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Bengaluru",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Hyderabad",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Ahmedabad",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Pune",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Lucknow",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "How It Works",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Cancellation & Refund Policy",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Terms of Services",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Privacy Policy",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "About Us",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Contact Us",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Apply for Jobs",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "© 2026 KVARYS International. All Rights Reserved.",
+        "size": 12,
+        "selector": "undefined"
+      }
+    ],
+    "longParagraphs": [
+      {
+        "text": "Book verified male therapists for private massage at home. Starting from ₹999+GST.",
+        "size": 16.0292,
+        "selector": "undefined"
+      },
+      {
+        "text": "A private, professional way to make time for your wellbeing — delivered by verified male therapists, at home or in a YesRoom.",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Most men put off a proper massage for the same few reasons. Here is how we think about each.",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes. Bookings are discreet, therapist details are shared securely, and sessions follow hygiene and boundary guidelines. Support is available if you need help be",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Therapists complete identity checks, training review, and service onboarding before they appear in Yes Sir. Profiles show experience and preferences so you can ",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata and from ₹1,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Choose a verified therapist, pick a timeslot between 8 AM and 11 PM, confirm your address, and pay online or as prompted in the app. Most bookings take only a f",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir is a male-to-male home massage booking service in India. Men book verified male therapists for private wellness sessions at home, in a hotel, or in a Ye",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir currently serves Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune, and Lucknow. Open a city page for neighbourhood coverage",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "YesRoom is Yes Sir’s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Call +91 924 024 1690, email accounts@yes-sir.in, or use WhatsApp chat from the website. Support hours follow the booking window of 8 AM to 11 PM.",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir is a male-to-male home massage booking service built for men who want professional wellness without visiting a crowded salon. Browse verified male thera",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Every booking emphasises verification, safety, and privacy. Therapists complete identity checks and service onboarding before they appear in the app. Appointmen",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Choose a therapist near your address, pick a timeslot, confirm your booking, and relax while a trained professional arrives. Whether you need recovery after tra",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Scan this code with your phone camera to start a WhatsApp chat with Yes Sir. Ask a question, get support, or plan your next booking.",
+        "size": 16,
+        "selector": "undefined"
+      }
+    ],
+    "imageTextOverlaps": [
+      {
+        "text": "for Men,",
+        "section": "top",
+        "selector": "undefined.t-accent"
+      },
+      {
+        "text": "by Men.",
+        "section": "top",
+        "selector": "undefined.t-dim"
+      },
+      {
+        "text": "Download on the",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "App Store",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "Google Play",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "10 cities",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "+5 more",
+        "section": "top",
+        "selector": "undefined.hero__more-cities"
+      },
+      {
+        "text": "01 / 06",
+        "section": "services",
+        "selector": "undefined.service-stage__count"
+      },
+      {
+        "text": "Massage Therapy",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "Male-to-Male",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "Verified Therapists",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "60–90 Mins Delivery",
+        "section": "services",
+        "selector": "undefined"
+      }
+    ],
+    "smallestFontSize": 12,
+    "layoutArchetypes": {
+      "hero": "centred-head-grid",
+      "recognition": "ledger",
+      "trust": "split",
+      "reviews": "carousel",
+      "problem": "ledger",
+      "pillars": "centred-head-grid",
+      "services": "full-bleed",
+      "pricing": "centred-head-grid",
+      "howItWorks": "centred-head-grid",
+      "faq": "offset-editorial",
+      "finalCta": "centred-head-grid",
+      "footer": "ledger"
+    }
+  },
+  "1440": {
+    "documentWidth": 1440,
+    "viewportWidth": 1440,
+    "goldH2SpanCount": 1,
+    "sections": [
+      {
+        "index": 0,
+        "id": "top",
+        "className": "hero",
+        "top": 0,
+        "height": 900,
+        "heading": "Elite Pamperingfor Men, by Men."
+      },
+      {
+        "index": 1,
+        "id": "recognition",
+        "className": "recognition-section",
+        "top": 900,
+        "height": 184,
+        "heading": "Media coverage"
+      },
+      {
+        "index": 2,
+        "id": "trust",
+        "className": "trust-section section",
+        "top": 1084,
+        "height": 833,
+        "heading": "A growing community of men choosing better care."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "className": "reviews-section section",
+        "top": 1917,
+        "height": 839,
+        "heading": "Real reviews from our clients"
+      },
+      {
+        "index": 4,
+        "id": "problem",
+        "className": "problem-section section",
+        "top": 2756,
+        "height": 760,
+        "heading": "You want to unwind. You don't want the awkward part."
+      },
+      {
+        "index": 5,
+        "id": "solution",
+        "className": "pillars-section section",
+        "top": 3516,
+        "height": 447,
+        "heading": "Service benefits"
+      },
+      {
+        "index": 6,
+        "id": "services",
+        "className": "services-section section",
+        "top": 3964,
+        "height": 956,
+        "heading": "Our services"
+      },
+      {
+        "index": 7,
+        "id": "pricing",
+        "className": "pricing-section section",
+        "top": 4920,
+        "height": 1323,
+        "heading": "What it costs, and where"
+      },
+      {
+        "index": 8,
+        "id": "how-it-works",
+        "className": "steps-section section",
+        "top": 6243,
+        "height": 617,
+        "heading": "Book a massagein 3 clicks."
+      },
+      {
+        "index": 9,
+        "id": "faq",
+        "className": "faq-section section",
+        "top": 6860,
+        "height": 993,
+        "heading": "Frequently asked questions"
+      },
+      {
+        "index": 10,
+        "id": "book",
+        "className": "final-cta section",
+        "top": 7853,
+        "height": 656,
+        "heading": "Your next hour is yours."
+      },
+      {
+        "index": 11,
+        "id": null,
+        "className": "final-support section",
+        "top": 8509,
+        "height": 754,
+        "heading": "Prefer to talk first?"
+      }
+    ],
+    "under14": [
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "2 months ago · Google",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "01 / 06",
+        "size": 12,
+        "selector": "undefined.service-stage__count"
+      },
+      {
+        "text": "Male-to-Male",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Verified Therapists",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "60–90 Mins Delivery",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "From ₹999 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "From ₹1,599 + GST / hour",
+        "size": 12,
+        "selector": "undefined.city-link__rate"
+      },
+      {
+        "text": "Appointments depend on your address and available therapist slots.",
+        "size": 12,
+        "selector": "undefined.city-disclaimer"
+      },
+      {
+        "text": "01",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "02",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "03",
+        "size": 12,
+        "selector": "undefined.step__number"
+      },
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Scan to chat",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Call us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Available 8 AM – 11 PM",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Write to us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Follow us",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Download on the",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "₹100 OFF",
+        "size": 12,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Kolkata",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Mumbai",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Delhi",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Gurgaon",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Noida",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Bengaluru",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Hyderabad",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Ahmedabad",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Pune",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Massage at home in Lucknow",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "How It Works",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Cancellation & Refund Policy",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Terms of Services",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Privacy Policy",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "About Us",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Contact Us",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "Apply for Jobs",
+        "size": 13,
+        "selector": "undefined"
+      },
+      {
+        "text": "© 2026 KVARYS International. All Rights Reserved.",
+        "size": 12,
+        "selector": "undefined"
+      }
+    ],
+    "longParagraphs": [
+      {
+        "text": "Book verified male therapists for private massage at home. Starting from ₹999+GST.",
+        "size": 18,
+        "selector": "undefined"
+      },
+      {
+        "text": "A private, professional way to make time for your wellbeing — delivered by verified male therapists, at home or in a YesRoom.",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Most men put off a proper massage for the same few reasons. Here is how we think about each.",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes. Bookings are discreet, therapist details are shared securely, and sessions follow hygiene and boundary guidelines. Support is available if you need help be",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Therapists complete identity checks, training review, and service onboarding before they appear in Yes Sir. Profiles show experience and preferences so you can ",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata and from ₹1,599+GST per hour in other live cities. Final pricing depends on city, therapist, slot, and",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Choose a verified therapist, pick a timeslot between 8 AM and 11 PM, confirm your address, and pay online or as prompted in the app. Most bookings take only a f",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir is a male-to-male home massage booking service in India. Men book verified male therapists for private wellness sessions at home, in a hotel, or in a Ye",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir currently serves Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune, and Lucknow. Open a city page for neighbourhood coverage",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "YesRoom is Yes Sir’s private-suite option in select cities. You book a hygienic room with an available male therapist when you prefer not to host the session at",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Call +91 924 024 1690, email accounts@yes-sir.in, or use WhatsApp chat from the website. Support hours follow the booking window of 8 AM to 11 PM.",
+        "size": 14,
+        "selector": "undefined"
+      },
+      {
+        "text": "Yes Sir is a male-to-male home massage booking service built for men who want professional wellness without visiting a crowded salon. Browse verified male thera",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Every booking emphasises verification, safety, and privacy. Therapists complete identity checks and service onboarding before they appear in the app. Appointmen",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Doorstep sessions start from ₹999+GST per hour in Kolkata, with city-specific pricing shown on each location page. Prefer a private suite? Book a YesRoom in sel",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Choose a therapist near your address, pick a timeslot, confirm your booking, and relax while a trained professional arrives. Whether you need recovery after tra",
+        "size": 16,
+        "selector": "undefined"
+      },
+      {
+        "text": "Scan this code with your phone camera to start a WhatsApp chat with Yes Sir. Ask a question, get support, or plan your next booking.",
+        "size": 16,
+        "selector": "undefined"
+      }
+    ],
+    "imageTextOverlaps": [
+      {
+        "text": "About Us",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "Book Massage",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "Book YesRoom",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "How It Works",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "Contact Us",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "Blog",
+        "section": null,
+        "selector": "undefined"
+      },
+      {
+        "text": "for Men,",
+        "section": "top",
+        "selector": "undefined.t-accent"
+      },
+      {
+        "text": "by Men.",
+        "section": "top",
+        "selector": "undefined.t-dim"
+      },
+      {
+        "text": "Download on the",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "App Store",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "Get it on",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "Google Play",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "10 cities",
+        "section": "top",
+        "selector": "undefined"
+      },
+      {
+        "text": "+5 more",
+        "section": "top",
+        "selector": "undefined.hero__more-cities"
+      },
+      {
+        "text": "01 / 06",
+        "section": "services",
+        "selector": "undefined.service-stage__count"
+      },
+      {
+        "text": "Massage Therapy",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "Male-to-Male",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "Verified Therapists",
+        "section": "services",
+        "selector": "undefined"
+      },
+      {
+        "text": "60–90 Mins Delivery",
+        "section": "services",
+        "selector": "undefined"
+      }
+    ],
+    "smallestFontSize": 12,
+    "layoutArchetypes": {
+      "hero": "centred-head-grid",
+      "recognition": "ledger",
+      "trust": "split",
+      "reviews": "carousel",
+      "problem": "ledger",
+      "pillars": "centred-head-grid",
+      "services": "full-bleed",
+      "pricing": "centred-head-grid",
+      "howItWorks": "centred-head-grid",
+      "faq": "offset-editorial",
+      "finalCta": "centred-head-grid",
+      "footer": "ledger"
+    }
+  }
+}
