@@ -1,5 +1,5 @@
-import { formatRupees, lowestRate, otherRate } from './cities'
-import { email, phone } from './site'
+import { formatRupees, lowestRate, otherRate } from './cities.ts'
+import { email, phone } from './site.ts'
 
 export const faqs = [
   {
