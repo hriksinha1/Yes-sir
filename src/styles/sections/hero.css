@@ -5,7 +5,7 @@
 .hero {
   position: relative;
   display: flex;
-  min-height: max(680px, min(100svh, 980px));
+  min-height: max(680px, 100svh);
   overflow: hidden;
   isolation: isolate;
   background: var(--bg-canvas);
@@ -103,6 +103,7 @@
 
 .hero__proof {
   color: var(--text-tertiary);
+  text-wrap: balance;
   font-size: var(--fs-body-sm);
 }
 
@@ -162,8 +163,13 @@
 /* Tablet and phone: the photograph sits on top, full width; copy stacks below it. */
 @media (max-width: 820px) {
   .hero {
-    display: block;
-    min-height: 0;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+
+  .hero__layout {
+    flex: 1;
   }
 
   .hero__media {

@@ -39,7 +39,7 @@ export default function FinalCta() {
     <>
       <section className="final-cta" id="book" aria-labelledby="final-cta-title">
         <div className="final-cta__media">
-          <Photo photo={photos.closing} className="final-cta__image" sizes="(max-width: 820px) 100vw, 55vw" />
+          <Photo photo={photos.closing} className="final-cta__image" sizes="(max-width: 820px) 100vw, 108vw" />
         </div>
         <div className="container final-cta__layout">
           <div className="final-cta__content">

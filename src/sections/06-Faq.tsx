@@ -34,7 +34,7 @@ export default function FaqSection() {
                     >
                       <span>{item.question}</span>
                       <span className="faq-item__icon" aria-hidden="true">
-                        <Icon name="plus" size={18} />
+                        <Icon name={isOpen ? 'minus' : 'plus'} size={18} />
                       </span>
                     </button>
                   </h3>
@@ -49,7 +49,8 @@ export default function FaqSection() {
             <summary>
               <span>{pageCopy.seo.aboutSummary}</span>
               <span className="faq-item__icon" aria-hidden="true">
-                <Icon name="plus" size={18} />
+                <span className="about-details__closed"><Icon name="plus" size={18} /></span>
+                <span className="about-details__open"><Icon name="minus" size={18} /></span>
               </span>
             </summary>
             <div className="about-details__content">

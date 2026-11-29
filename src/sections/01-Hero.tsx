@@ -13,7 +13,7 @@ export default function Hero() {
         <Photo
           photo={photos.hero}
           className="hero__image"
-          sizes="(max-width: 820px) 100vw, 58vw"
+          sizes="(max-width: 640px) 140vw, (max-width: 820px) 100vw, 112vw"
           priority
         />
       </div>

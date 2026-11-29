@@ -34,7 +34,7 @@
   display: block;
   color: var(--text-brand);
   font-family: var(--font-display);
-  font-size: var(--fs-display-2);
+  font-size: var(--fs-title-1);
   font-weight: var(--fw-display);
   line-height: 1;
   letter-spacing: -0.02em;

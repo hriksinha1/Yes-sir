@@ -146,13 +146,22 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-circle);
   color: var(--text-brand);
-  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
 .faq-item--open .faq-item__icon,
 .about-details[open] .faq-item__icon {
   border-color: var(--border-brand-strong);
-  transform: rotate(45deg);
+}
+
+.about-details__open,
+.about-details[open] .about-details__closed {
+  display: none;
+}
+
+.about-details[open] .about-details__open,
+.about-details__closed {
+  display: grid;
 }
 
 .faq-answer {

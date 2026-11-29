@@ -67,6 +67,16 @@
   border-top: 1px solid var(--border-default);
 }
 
+@media (max-width: 980px) {
+  .final-cta__media {
+    width: 50%;
+  }
+
+  .final-cta__content {
+    max-width: 420px;
+  }
+}
+
 /* Sticky booking bar: phones only. */
 .sticky-booking-bar {
   display: none;

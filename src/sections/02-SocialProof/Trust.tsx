@@ -29,7 +29,7 @@ export default function TrustSection() {
         </div>
         <div className="trust-layout">
           <figure className="trust-photo frame">
-            <Photo photo={photos.trust} sizes="(max-width: 820px) 100vw, 50vw" />
+            <Photo photo={photos.trust} sizes="(max-width: 820px) 100vw, 98vw" />
           </figure>
           <div className="trust-copy">
             <SectionHeading id="trust-title" eyebrow={copy.eyebrow} title={copy.title} accent={copy.titleAccent} lead={copy.description} />
