@@ -139,26 +139,35 @@
   }
 
   .hero {
-    min-height: 780px;
+    display: block;
+    min-height: 0;
     height: auto;
+    padding-top: 0;
   }
 
   .hero__image {
-    object-position: 54% center;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(208px, 65vw, 260px);
+    object-position: 66% 38%;
   }
 
   .hero__shade {
-    background:
-      var(--g-scrim-hero);
+    width: 100%;
+    height: clamp(208px, 65vw, 260px);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.02) 0%, rgb(0 0 0 / 0.04) 62%, var(--bg-canvas) 100%);
   }
 
   .hero__content {
-    padding-top: 125px;
-    padding-bottom: 76px;
+    width: min(calc(100% - 32px), var(--content));
+    margin-inline: auto;
+    padding-top: clamp(208px, 65vw, 260px);
+    padding-bottom: 72px;
   }
 
   .hero h1 {
-    margin-top: 20px;
+    max-width: 100%;
   }
 
   .desktop-break {
@@ -169,6 +178,10 @@
     width: min(100%, 320px);
     min-height: 54px;
     margin-top: 25px;
+  }
+
+  .hero__proof {
+    font-size: var(--fs-body-sm);
   }
 
   .store-links {
@@ -189,7 +202,7 @@
   }
 
   .hero__coverage {
-    margin-top: 42px;
+    margin-top: 30px;
   }
 
   .hero__cities {

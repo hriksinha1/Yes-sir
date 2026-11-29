@@ -21,10 +21,8 @@ export const pageCopy = {
     storeCityCount: '10 cities',
     currentlyServing: 'Currently serving in',
     citiesLabel: 'Cities served',
-    proofLabel: 'Service reassurance',
-    proofChips: ['100% private', 'Verified therapists', 'No hidden charges'],
+    proofLine: '100% private · Verified therapists · No hidden charges',
     moreCities: '+5 more',
-    scrollLabel: 'Scroll to discover more',
   },
   trust: {
     title: 'A growing community of men choosing better',
