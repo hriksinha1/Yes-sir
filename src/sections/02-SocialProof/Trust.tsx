@@ -9,7 +9,7 @@ export default function TrustSection() {
       <div className="container trust-layout">
         <div className="trust-copy">
           <h2 id="trust-title" className="t-title-1">
-            {pageCopy.trust.title}{' '}<em className="t-accent">{pageCopy.trust.titleAccent}</em>
+            {pageCopy.trust.title}{' '}{pageCopy.trust.titleAccent}
           </h2>
           <p>{pageCopy.trust.description}</p>
           <div className="trust-number">

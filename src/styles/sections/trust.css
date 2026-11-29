@@ -50,7 +50,7 @@
 }
 
 .trust-number__plus {
-  color: var(--text-primary);
+  color: var(--text-brand);
 }
 
 .trust-number > span {
@@ -75,7 +75,7 @@
 
 .trust-gallery {
   position: relative;
-  min-height: 465px;
+  min-height: 400px;
 }
 
 .trust-gallery img:not(.trust-gallery__seal) {

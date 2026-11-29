@@ -104,7 +104,7 @@
 
   .trust-gallery {
     width: min(100%, 620px);
-    min-height: 430px;
+    min-height: 380px;
     margin-inline: auto;
   }
 
@@ -136,6 +136,25 @@
 
   .brand img {
     width: 122px;
+  }
+
+  .recognition-section {
+    padding-block: 20px;
+  }
+
+  .recognition-content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .recognition-grid {
+    width: 100%;
+    justify-self: start;
+    gap: 18px;
+  }
+
+  .recognition-item a {
+    justify-items: start;
   }
 
   .hero {

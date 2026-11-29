@@ -1,13 +1,22 @@
 .recognition-section {
-  padding-block: 42px;
+  padding-block: 26px;
   background: var(--bg-band);
 }
 
 .recognition-content {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
-  gap: 48px;
+  gap: 40px;
+}
+
+.recognition-label {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .recognition-grid {
@@ -15,7 +24,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 24px;
-  max-width: 480px;
+  max-width: 320px;
   justify-self: end;
 }
 
@@ -27,7 +36,7 @@
 
 .recognition-item a {
   display: grid;
-  min-height: 100px;
+  min-height: 64px;
   width: 100%;
   place-items: center;
 }
@@ -35,6 +44,6 @@
 .recognition-item img {
   width: 100%;
   max-width: 150px;
-  height: 100px;
+  height: 64px;
   object-fit: contain;
 }

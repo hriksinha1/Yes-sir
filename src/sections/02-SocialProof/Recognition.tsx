@@ -3,11 +3,11 @@ import { recognition } from '../../data/recognition'
 
 export default function RecognitionSection() {
   return (
-    <section className="recognition-section" id="recognition" aria-labelledby="recognition-title">
+    <section className="recognition-section" id="recognition" aria-label={pageCopy.recognition.title}>
       <div className="container recognition-content">
-        <h2 id="recognition-title" className="t-title-1">
+        <p className="recognition-label">
           {pageCopy.recognition.title}
-        </h2>
+        </p>
         <div className="recognition-grid">
           {recognition.map((item) => (
             <figure className="recognition-item" key={item.image}>
