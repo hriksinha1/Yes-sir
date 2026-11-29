@@ -1,11 +1,14 @@
 export const siteUrl = 'https://yes-sir.in'
 export const bookingUrl = `${siteUrl}/home`
 
-// Phone, WhatsApp and email as published on https://yes-sir.in (home and /contact-us), checked 29 Nov 2026.
-// The previous build used +91 924 024 1690 and wa.me/919147212865; see docs/OPEN_QUESTIONS.md.
-export const phone = '+91 760 307 0744'
-export const phoneLink = 'tel:+917603070744'
-export const whatsappUrl = 'https://wa.me/917603070744'
+// Phone and WhatsApp match the live site's active support record
+// (prod-backend.yes-sir.in/api/v2/support-contact/active, updated 5 Nov 2026, checked 29 Nov 2026)
+// and the business's WhatsApp QR code. Do NOT take them from the server HTML of yes-sir.in: it shows
+// a hardcoded fallback number until that record loads.
+export const phone = '+91 924 024 1690'
+export const phoneLink = 'tel:+919240241690'
+export const whatsappUrl = 'https://wa.me/919147212865?text=Hi'
+// TODO(verify): pages show accounts@yes-sir.in; the active support record says admin@yes-sir.in.
 export const email = 'accounts@yes-sir.in'
 export const emailLink = `mailto:${email}`
 

@@ -66,10 +66,12 @@ test.describe('homepage', () => {
         .map((link) => link.href),
     )
     expect(unsafe).toEqual([])
-    await expect(page.locator('a[href="tel:+917603070744"]').first()).toBeAttached()
-    await expect(page.locator('a[href="https://wa.me/917603070744"]').first()).toBeAttached()
+    await expect(page.locator('a[href="tel:+919240241690"]').first()).toBeAttached()
+    await expect(page.locator('a[href="https://wa.me/919147212865?text=Hi"]').first()).toBeAttached()
     await expect(page.locator('a[href="mailto:accounts@yes-sir.in"]').first()).toBeAttached()
-    await expect(page.locator('a[href*="wa.me/919147212865"], a[href*="9240241690"]')).toHaveCount(0)
+    // 760 307 0744 is only the live site's pre-load fallback and must never ship.
+    await expect(page.locator('a[href*="7603070744"]')).toHaveCount(0)
+    expect(await page.content()).not.toMatch(/760[\s-]?307[\s-]?0744/)
   })
 
   test('the primary booking action is visible on the first screen', async ({ page }) => {
