@@ -84,19 +84,26 @@
 }
 
 .trust-stats {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-5) var(--space-7);
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
+  margin-top: var(--space-7);
   border-top: 1px solid var(--border-default);
 }
 
+/* The customer count leads; the therapist count sits beneath it on its own ruled line. */
 .trust-stats > div {
   display: flex;
   flex-direction: column-reverse;
   gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+
+.trust-stats > div + div {
+  flex-direction: row-reverse;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-default);
 }
 
 .trust-stats dt {

@@ -39,7 +39,7 @@ export const photos = {
     height: 941,
     widths: standard,
     alt: 'A Yes Sir therapist working on a client’s shoulders during a session',
-    focus: '52% 42%',
+    focus: '56% 42%',
     subjects: [
       [0.575, 0.04, 0.7, 0.34],
       [0.285, 0.5, 0.43, 0.86],

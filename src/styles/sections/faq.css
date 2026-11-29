@@ -117,6 +117,12 @@
   }
 }
 
+@media (max-width: 640px) {
+  .contact-qr {
+    display: none;
+  }
+}
+
 /* Accordion */
 .faq-list {
   border-top: 1px solid var(--border-strong);

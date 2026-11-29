@@ -21,7 +21,9 @@
 .final-cta__media::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(270deg, var(--bg-canvas) 0%, var(--scrim-55) 20%, var(--scrim-0) 46%);
+  background:
+    linear-gradient(270deg, var(--bg-canvas) 0%, var(--scrim-55) 20%, var(--scrim-0) 46%),
+    linear-gradient(90deg, var(--bg-canvas) 0%, var(--scrim-0) 7%);
   content: "";
 }
 
@@ -115,6 +117,15 @@
 }
 
 @media (max-width: 640px) {
+  .final-cta__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .final-cta__image {
+    object-position: 100% 40%;
+  }
+
   .final-cta__content .button {
     width: 100%;
   }
@@ -130,12 +141,17 @@
     border-top: 1px solid var(--border-default);
     background: var(--bg-header);
     backdrop-filter: blur(14px);
+    visibility: hidden;
     transform: translateY(110%);
-    transition: transform var(--dur-base) var(--ease-out);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      visibility 0s linear var(--dur-base);
   }
 
   .sticky-booking-bar--visible {
+    visibility: visible;
     transform: none;
+    transition-delay: 0s;
   }
 
   .sticky-booking-bar .button {
