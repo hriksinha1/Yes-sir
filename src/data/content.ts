@@ -21,6 +21,8 @@ export const pageCopy = {
     storeCityCount: '10 cities',
     currentlyServing: 'Currently serving in',
     citiesLabel: 'Cities served',
+    proofLabel: 'Service reassurance',
+    proofChips: ['100% private', 'Verified therapists', 'No hidden charges'],
     moreCities: '+5 more',
     scrollLabel: 'Scroll to discover more',
   },
@@ -62,13 +64,8 @@ export const pageCopy = {
       { number: '03', title: 'Confirm Booking', text: 'Relax. We will come to your doorstep.' },
     ],
   },
-  benefits: {
-    label: 'Service benefits',
-    items: [
-      { title: '60–90 min', description: 'Express service' },
-      { title: '100% safe & private', description: 'Discreet, professional care' },
-      { title: 'Human support', description: 'Real people, when you need us' },
-    ],
+  pillars: {
+    title: 'Service benefits',
   },
   whatsapp: {
     title: 'Scan. Chat.',
@@ -81,8 +78,8 @@ export const pageCopy = {
     qrCaption: 'Scan to chat',
   },
   pricing: {
-    title: 'Transparent',
-    titleAccent: 'pricing',
+    title: 'What it costs,',
+    titleAccent: 'and where',
     description: 'We believe in clear, upfront pricing with no hidden charges.',
     otherCities: 'Delhi NCR · Mumbai · Bengaluru · Hyderabad · Ahmedabad · Pune · Lucknow',
     kolkata: 'Kolkata',
@@ -92,24 +89,21 @@ export const pageCopy = {
     rateSuffix: '/hr',
     rateDetails: '+ GST · doorstep male massage',
     locationTitle: 'Personalise pricing',
-    locationDescription: 'Allow location access to highlight your city rate.',
-    checkingLocation: 'Checking location…',
-    checkLocation: 'Check my city price',
-    locationUnavailable: 'Location is not available in this browser. Choose your city below.',
-    waitingForPermission: 'Waiting for your browser’s location permission…',
-    locationAllowed:
-      'Location access is on. Choose your city below to see its starting rate.',
-    permissionDenied: 'Location permission was denied. You can still choose your city below.',
-    locationUndetected: 'Your location could not be detected. Choose your city below instead.',
-    locationTimedOut: 'The location request timed out. Choose your city below instead.',
-    locationCouldNotCheck: 'Location could not be checked. Choose your city below.',
+    locationDescription: 'Choose your city to highlight the matching starting rate.',
+    citySelectLabel: 'Choose a city',
+    citySelectPlaceholder: 'Select a city',
+    selectedRate: (city: string, price: string) =>
+      `Starting price for ${city}: ${price} + GST per hour.`,
     priceNote: 'Default range shown above. Confirm your city while booking for the exact rate.',
   },
+  finalCta: {
+    title: 'Your next hour is yours.',
+    description: 'A verified male therapist, at your door, from ₹999+GST.',
+    bookingAction: 'Book a Massage',
+    alternateTitle: 'Prefer to talk first?',
+    humanSupport: 'Human support — real people, when you need us.',
+  },
   cities: {
-    title: 'Massage at home in your',
-    titleAccent: 'city',
-    description: 'Check local service areas, starting prices, and booking information.',
-    bookingAction: 'See booking options',
     ratePrefix: 'From',
     rateSuffix: '+ GST / hour',
     disclaimer: 'Appointments depend on your address and available therapist slots.',
@@ -124,8 +118,7 @@ export const pageCopy = {
     show: (title: string) => `Show ${title}`,
   },
   seo: {
-    title: 'Male massage at home with',
-    titleAccent: 'Yes Sir',
+    aboutSummary: 'About Yes Sir — male massage at home',
     paragraphs: [
       'Yes Sir is a male-to-male home massage booking service built for men who want professional wellness without visiting a crowded salon. Browse verified male therapists, compare profiles, and book a private session at your home or hotel across Kolkata, Mumbai, Delhi, Gurgaon, Noida, Bengaluru, Hyderabad, Ahmedabad, Pune, and Lucknow.',
       'Every booking emphasises verification, safety, and privacy. Therapists complete identity checks and service onboarding before they appear in the app. Appointment details stay confidential, sessions follow clear hygiene and boundary guidelines, and support is available if you need help before or after your visit.',
@@ -141,15 +134,13 @@ export const pageCopy = {
     closed: '+',
   },
   recognition: {
-    title: 'Awards &',
-    titleAccent: 'recognitions',
+    title: 'Media coverage',
   },
   contact: {
     label: 'Contact Yes Sir',
     call: 'Call us',
     email: 'Write to us',
     availability: 'Available 8 AM – 11 PM',
-    replyTime: 'We reply within 60 minutes',
   },
   footer: {
     logoAlt: 'Yes Sir — At Your Service',

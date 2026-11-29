@@ -14,29 +14,40 @@ export default function FaqSection() {
           </h2>
           <p>{pageCopy.faq.description}</p>
         </div>
-        <div className="faq-list">
-          {faqs.map((item, index) => {
-            const isOpen = openIndex === index
-            const answerId = `faq-answer-${index}`
-            return (
-              <article className={`faq-item${isOpen ? ' faq-item--open' : ''}`} key={item.question}>
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                  >
-                    {item.question}
-                    <span aria-hidden="true">{isOpen ? pageCopy.faq.open : pageCopy.faq.closed}</span>
-                  </button>
-                </h3>
-                <div className="faq-answer" id={answerId} hidden={!isOpen}>
-                  <p>{item.answer}</p>
-                </div>
-              </article>
-            )
-          })}
+        <div className="faq-content">
+          <div className="faq-list">
+            {faqs.map((item, index) => {
+              const isOpen = openIndex === index
+              const answerId = `faq-answer-${index}`
+              return (
+                <article className={`faq-item${isOpen ? ' faq-item--open' : ''}`} key={item.question}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                    >
+                      {item.question}
+                      <span aria-hidden="true">{isOpen ? pageCopy.faq.open : pageCopy.faq.closed}</span>
+                    </button>
+                  </h3>
+                  <div className="faq-answer" id={answerId} hidden={!isOpen}>
+                    <p>{item.answer}</p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+          <details className="about-details">
+            <summary>
+              {pageCopy.seo.aboutSummary}
+              <span aria-hidden="true">{pageCopy.faq.closed}</span>
+            </summary>
+            <div className="about-details__content prose">
+              {pageCopy.seo.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </details>
         </div>
       </div>
     </section>

@@ -1,0 +1,45 @@
+.pillars-section {
+  background: var(--bg-canvas);
+}
+
+.pillars-section h2 {
+  max-width: none;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.pillars-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  padding-inline: 22px;
+}
+
+.pillar:first-child {
+  padding-left: 0;
+}
+
+.pillar + .pillar {
+  border-left: 1px solid var(--border-default);
+}
+
+.pillar h3 {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.pillar p {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-sm);
+  line-height: 1.55;
+}

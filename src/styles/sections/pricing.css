@@ -23,13 +23,9 @@
   background: var(--bg-brand-tint);
 }
 
-.price-card--kolkata {
-  border-color: var(--border-brand-soft);
-  background: var(--g-card);
-}
-
-.price-card--kolkata:hover {
-  border-color: var(--border-brand-full);
+.price-card--selected {
+  border-color: var(--border-brand-strong);
+  background: var(--bg-brand-tint);
 }
 
 .price-card__cities {
@@ -68,34 +64,45 @@
   font-size: var(--fs-body-sm);
 }
 
-.location-check {
-  display: flex;
+.city-price-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 8px 24px;
   margin-top: 28px;
   padding-block: 22px;
   border-bottom: 1px solid var(--border-default);
 }
 
-.location-check strong {
+.city-price-selector strong {
   font-size: var(--fs-body-strong);
 }
 
-.location-check p {
+.city-price-selector > div p {
   margin-top: 3px;
   font-size: var(--fs-body-sm);
 }
 
-.location-check button:disabled {
-  cursor: wait;
-  opacity: 0.68;
+.city-price-selector select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-control);
+  color: var(--text-primary);
+  font: var(--fw-medium) var(--fs-body-ui)/1.4 var(--font-body);
 }
 
-.location-message {
-  min-height: 1.7em;
-  margin-top: 10px;
-  color: var(--text-brand);
+.city-price-selector select:focus-visible {
+  outline: 2px solid var(--text-brand);
+  outline-offset: 3px;
+}
+
+.city-price-selector__message {
+  grid-column: 2;
+  min-height: 1.5em;
+  color: var(--text-secondary);
   font-size: var(--fs-body-sm);
 }
 

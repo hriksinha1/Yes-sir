@@ -1,7 +1,3 @@
-.cities-section {
-  background: var(--bg-band);
-}
-
 .city-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -26,6 +22,15 @@
   font-size: var(--fs-body-strong);
   font-weight: var(--fw-semibold);
   transition: color 180ms ease;
+}
+
+.city-link--selected {
+  background: var(--bg-brand-tint);
+}
+
+.city-link--selected .city-link__name,
+.city-link--selected .city-link__rate {
+  color: var(--text-brand);
 }
 
 .city-link__name svg,

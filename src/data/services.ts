@@ -37,7 +37,7 @@ export const services = [
     title: 'Meditation Lesson',
     image: '/images/meditation.webp',
     alt: 'A meditation lesson in a calm indoor setting',
-    tags: ['Mantra Meditation', 'FREE of Cost', 'Spiritual Guidance'],
+    tags: ['Mantra Meditation', 'Free of cost', 'Spiritual Guidance'],
     action: 'Request Callback',
     href: `${siteUrl}/contact-us`,
   },

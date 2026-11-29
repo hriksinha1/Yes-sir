@@ -1,13 +1,10 @@
-.whatsapp-section {
-  background: var(--bg-canvas);
-}
-
 .whatsapp-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
   padding: clamp(28px, 5vw, 64px);
+  margin-top: 28px;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-feature);
   background: var(--g-card);
@@ -17,7 +14,7 @@
   max-width: 58ch;
 }
 
-.whatsapp-copy h2 .t-accent {
+.whatsapp-copy h3 .t-accent {
   color: var(--text-brand);
 }
 

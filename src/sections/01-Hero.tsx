@@ -29,6 +29,14 @@ export default function Hero() {
         <a className="button button--gold hero__cta" href={bookingUrl}>
           {pageCopy.hero.bookingAction} <Icon name="arrow" />
         </a>
+        <ul className="hero__proof" aria-label={pageCopy.hero.proofLabel}>
+          {pageCopy.hero.proofChips.map((proof) => (
+            <li key={proof}>
+              <Icon name="check" size={16} />
+              {proof}
+            </li>
+          ))}
+        </ul>
         <StoreLinks />
         <div className="hero__coverage">
           <p>{pageCopy.hero.currentlyServing}{' '}<strong>{pageCopy.hero.storeCityCount}</strong></p>
@@ -43,7 +51,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <a className="hero__scroll" href="#trust" aria-label={pageCopy.hero.scrollLabel}>
+      <a className="hero__scroll" href="#recognition" aria-label={pageCopy.hero.scrollLabel}>
         <span />
       </a>
     </section>
