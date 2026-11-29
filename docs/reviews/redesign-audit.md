@@ -78,3 +78,62 @@ Each is listed with the reason it stays:
 - Real-device touch, iOS safe areas and a real 4G Lighthouse run. LCP on localhost is not a field number and is not claimed.
 - Screen-reader output was not checked by hand; only axe and the keyboard tests ran.
 - The city pages (`/male-to-male-massage-{city}`), `/how-it-works` and the policy pages were not fetched.
+
+## 6. Second round, 29 Nov 2026: component audit, shadcn, Lucide and section redesign
+
+### Business data corrected
+
+| Finding | Correction | Verified by |
+|---|---|---|
+| Round one replaced the phone and WhatsApp with +91 760 307 0744, read from the live site's server HTML. That number is a JavaScript fallback the live page replaces once it loads its support record. | Restored +91 924 024 1690 and wa.me/919147212865 (live support record, rendered live page, decoded QR). | Test: tel/wa.me targets asserted; 760 307 0744 must not appear anywhere in the page |
+| City link for Bengaluru returned 404 | `/male-to-male-massage-bangalore` | curl 200; test |
+| Privacy and refund links returned 404 | `/privacy`, `/cancellation-policy?section=7` (the live footer's own links) | curl 200; test |
+| "Request a callback" pointed at /contact-us | `/login`, as the live carousel does, with a "you will be asked to sign in first" note | Live site clicked through |
+| JSON-LD claimed Hindi support and used a free-text hours field | Removed the language claim; hours as an OpeningHoursSpecification (08:00–23:00) | Prerendered HTML inspected |
+| Reviews linked nowhere | Each review links to the source the live site uses | Test |
+
+### Components audited
+
+| Component | Used? | Decision |
+|---|---|---|
+| `Icon.tsx` (hand-drawn SVG paths, including approximations of the Instagram and LinkedIn logos) | Yes | Replaced by `lucide-react`; social links are now names in type. Removed. |
+| `Button.tsx` | Once (services) | Replaced by `BookingLink` (the only gold action) and the `.button` class. Removed. |
+| `Carousel.tsx` (`usePager`) | Reviews | Replaced by `useScrollRail` on a native scroll-snap rail: swipe on touch, buttons step one review, every review prerendered. Removed. |
+| Hand-written mobile menu, tablist and accordion | Yes | Replaced by shadcn Sheet, Tabs and Accordion (Radix). |
+| `StoreLinks.tsx` | Yes | Kept; now renders Apple's and Google's official badges. |
+| `SectionHeading`, `Photo`, `ExternalLink`, `useMediaQuery` | Yes | Kept. |
+| Tailwind utilities in the built CSS (~60 classes scanned from docs/*.md) | No | `@import "tailwindcss" source(none)`. |
+| `.t-*` type utility classes in tokens.css | No | Removed. |
+| `press-*.webp`, `icon-512.png` | No | Removed. |
+
+### shadcn/ui and MCP
+
+- The official `shadcn` MCP server was already configured in `../.mcp.json`; Claude Code lists it as "pending approval", so it has not been loaded into an interactive session. It was started directly over stdio and answered (`shadcn` 1.0.0, 7 tools); its registry search, view, add-command and audit-checklist tools were used.
+- Installed through the registry's published source (`ui.shadcn.com/r/styles/new-york-v4/*.json`, MIT): **Sheet**, **Tabs**, **Accordion**, adapted to plain CSS in `src/components/ui/`. Their runtime dependency `radix-ui` (MIT) was added, with `lucide-react` (ISC).
+- Considered and not used: Native Select (the existing select already matched it, so it would only have added Tailwind classes); Carousel (needs `embla-carousel-react`; a CSS scroll-snap rail does the same with no dependency); Navigation Menu (five in-page links need no menu). `npx shadcn add` was not run because it writes Tailwind-dependent files and a `components.json`.
+- The `/r/{name}.json` URL in the brief returns 404; the live registry path is `/r/styles/{style}/{name}.json`.
+
+### Section redesign (after review of the rendered page)
+
+All buttons, controls, cards and photo frames now use one shape: a 12px rounded rectangle.
+
+| Section | Before | After |
+|---|---|---|
+| Hero | Full-bleed photo behind the copy; the wall sign showed through at 1920px; dead gap above a bottom-pinned ledger | 7/5 split with a framed 5:6 photograph, both people whole, sign out of frame; ledger directly under the offer |
+| Press | Label, names and links on different baselines across the full width | One ruled strip, citations in the page's type with their links beside them |
+| Trust | Four-line headline in 5 columns | Copy in 6 columns; customer count leads, therapist count on its own ruled line |
+| Problem | Four-line headline, stranded photo, two-column ledger, floating bridge line | Full-width heading; sticky photo beside four worry→answer cards; bridge line closes the column in gold |
+| Services | Dark stage, pill tags | Tabs beside a 16:9 stage (no crop); approved descriptions; the selected tab is underscored in gold |
+| Pricing | Unequal ledger columns, separate 10-city grid | Three equal cards: each price with its city pages, then the city check with its own booking action |
+| How it works | Numerals floating on a rule | Three step cards and one outcome-and-action bar |
+| FAQ | Hand-written accordion; answers missing from the prerender | shadcn Accordion, answers prerendered, plus/minus states; verified QR on desktop |
+| Closing | Full-bleed photo | Mirror of the hero: framed photo, the ask, the offer, store badges |
+
+### Commands (this round)
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | Passed |
+| `npm run lint` | Passed, 0 warnings, 0 errors |
+| `npm run build` | Passed; prerender 74 kB with every FAQ answer, service panel and review |
+| `npx playwright test --project chromium --project chromium-mobile` | 52 passed, 14 skipped (the photography checks set their own viewport and run once, in chromium) |

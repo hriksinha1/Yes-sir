@@ -15,7 +15,8 @@
 ## Folder map
 
 - `src/data/`: copy and business facts.
-- `src/components/`: shared React components.
+- `src/components/`: shared React components. `BookingLink` is the only "Book a Massage".
+- `src/components/ui/`: shadcn/ui primitives (Sheet, Tabs, Accordion) adapted to plain CSS. They keep Radix behaviour; never paste Tailwind classes back in.
 - `src/sections/`: page sections.
 - `src/styles/tokens.css`: shared design tokens and font declarations.
 - `src/styles/base.css`: global base styles.
@@ -50,7 +51,10 @@ Never invent copy, numbers, ratings, testimonials, awards, links or contact deta
 - Keep external links with `target="_blank"` labelled as safe.
 - Respect the 980/820/640 breakpoint system.
 - Preserve reduced-motion behavior.
-- Gold fill is for "Book a Massage" only, one per viewport; mark any new booking CTA with `data-primary-cta` so the header and sticky bar step aside.
+- Gold fill is for "Book a Massage" only, one per viewport; use `<BookingLink watched />` for any new inline booking CTA so the header and sticky bar step aside.
+- Icons come from `lucide-react` (named imports). Never draw a brand logo; store badges are the official artwork in `assets/images-source/`.
+- Contact details: take them from the live support record, never from yes-sir.in's server HTML (it carries a pre-load fallback number). See docs/OPEN_QUESTIONS.md.
+- The shadcn MCP server is configured in the parent folder's `.mcp.json`; approve it once in an interactive `claude` session.
 - One button height (`--control-md`); spacing from `--space-*`; photographs through the `Photo` component with an honest `sizes` (frames that crop with `object-fit: cover` need the cropped width).
 - Keep images dimensioned or aspect-ratio constrained.
 - Make no design changes until the page structure and copy are read and approved.
