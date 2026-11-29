@@ -1,6 +1,6 @@
 export const siteUrl = 'https://yes-sir.in'
 export const bookingUrl = `${siteUrl}/home`
-export const whatsappUrl = 'https://wa.me/+919147212865'
+export const whatsappUrl = 'https://wa.me/919147212865?text=Hi'
 export const phone = '+91 924 024 1690'
 export const phoneLink = '+919240241690'
 export const email = 'accounts@yes-sir.in'

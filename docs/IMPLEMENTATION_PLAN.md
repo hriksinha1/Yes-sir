@@ -122,3 +122,21 @@ Follow Architecture §12; keep the existing React/Vite project and evolve its si
 - Claims, counts, review content, and Instagram verification are business-sensitive. Keep uncertain claims explicitly marked `TODO(verify)`, default Instagram to unverified, and do not invent facts or URLs.
 - The specification asks for one gold primary button per viewport while D2 asks for a gold header booking button and the hero also has a primary booking action. Treat these as repeated instances of the same primary action if both are visible; preserve a single action hierarchy and avoid adding any other gold primary CTA in that viewport.
 - No baseline browser test suite exists. Browser/accessibility checks and any permitted dev-only tooling should be added only when their implementation phase requires them.
+
+## Phase 3 narrative and conversion update
+
+The homepage now follows the implemented order: Hero → Social proof → Problem → Value pillars → Services → Pricing/Coverage → How it works → FAQ → Final CTA/support. The update adds the problem framing, four value pillars, hero proof chips, city selection that highlights the matching pricing and coverage, collapsed supporting SEO copy, a consolidated closing CTA/support area, and a touch-only sticky mobile booking bar. The approved closing headline is “Your next hour is yours.” The city selector does not request geolocation.
+
+Recognition uses only the Business Standard and ANI media assets whose source links match the published descriptions. Four other official-site award images were excluded because their imagery did not match their labels. The Figma reference previously available for inspection was a Zomato design, not a Yes Sir page; the original Figma file was not modified and was not treated as a visual source for this Yes Sir-specific phase.
+
+### Phase 3 verification
+
+- Full-page screenshots were captured at 1440 × 900, 768 × 1024, and 390 × 844; a separate mobile sticky-booking capture is in `docs/screenshots/phase-3/`.
+- Playwright checks from 320 to 1920 CSS pixels found no horizontal overflow or browser errors; page images loaded. City selection updates the selected rate/city and announcement, FAQ toggles work, and the mobile sticky bar appears after the hero and hides at the booking CTA. Touch/mobile hides the QR.
+- The local QR asset was decoded offline to `https://wa.me/919147212865?text=Hi`; `src/data/site.ts` now uses that exact URL.
+- `npm run build`, `npm run lint`, `git diff --check`, and the Impeccable detector passed. Production deployment and a dedicated automated test suite remain outside this phase.
+
+### Items requiring business confirmation
+
+- The current source contact number remains `+91 924 024 1690`; the official site showed `+91 760 307 0744` during the audit. It was intentionally not changed without confirmation.
+- Only the Business Standard and ANI recognition items are currently included; confirm the other award image/label pairings before restoring them.

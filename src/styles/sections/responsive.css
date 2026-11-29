@@ -118,6 +118,10 @@
 }
 
 @media (max-width: 640px) {
+  body:has(.sticky-booking) {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
   .container {
     width: min(calc(100% - 32px), var(--content));
   }
