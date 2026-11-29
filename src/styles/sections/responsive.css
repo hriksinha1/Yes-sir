@@ -433,25 +433,6 @@
     font-size: var(--fs-body-sm);
   }
 
-  .recognition-content {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .recognition-grid {
-    width: 100%;
-    justify-self: stretch;
-    gap: 16px;
-  }
-
-  .recognition-item a {
-    min-height: 84px;
-  }
-
-  .recognition-item img {
-    height: 84px;
-  }
-
   .contact-strip__inner {
     grid-template-columns: 1fr;
   }
