@@ -75,16 +75,20 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
   gap: var(--grid-gap);
-  margin-top: var(--section-pad);
+  margin-top: var(--space-10);
 }
 
 .trust-photo {
-  grid-column: 1 / span 6;
+  grid-column: 1 / span 5;
   aspect-ratio: 4 / 5;
 }
 
 .trust-copy {
-  grid-column: 8 / span 5;
+  grid-column: 7 / span 6;
+}
+
+.trust-copy .section-title {
+  max-width: none;
 }
 
 .trust-stats {
@@ -123,7 +127,7 @@
 
 .trust-badges img {
   width: auto;
-  height: 88px;
+  height: 72px;
 }
 
 @media (max-width: 980px) {

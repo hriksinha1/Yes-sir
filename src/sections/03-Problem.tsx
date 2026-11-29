@@ -23,15 +23,13 @@ export default function Problem() {
   return (
     <section className="problem-section section" id="problem" aria-labelledby="problem-title">
       <div className="container">
-        <div className="section-intro">
-          <SectionHeading
-            id="problem-title"
-            className="section-heading--wide"
-            eyebrow={copy.eyebrow}
-            title={problemCopy.title}
-          />
-          <p className="section-lead section-intro__aside">{problemCopy.description}</p>
-        </div>
+        <SectionHeading
+          id="problem-title"
+          className="section-heading--wide"
+          eyebrow={copy.eyebrow}
+          title={problemCopy.title}
+          lead={problemCopy.description}
+        />
         <div className="problem-body">
           <figure className="problem-photo frame">
             <Photo photo={photos.problem} sizes="(max-width: 820px) 100vw, 40vw" />
@@ -54,7 +52,7 @@ export default function Problem() {
                     </div>
                     {pillar && Icon && (
                       <div className="worry-card__answer">
-                        <span className="worry-card__label">{copy.answerLabel}</span>
+                        <span className="sr-only">{copy.answerLabel}: </span>
                         <div className="worry-card__answer-body">
                           <Icon className="worry-card__icon" aria-hidden="true" size={22} strokeWidth={1.6} />
                           <div>

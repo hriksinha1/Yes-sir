@@ -18,7 +18,7 @@ export default function HowItWorks() {
         />
         <ol className="steps-list">
           {copy.items.map((step) => (
-            <li className="step" key={step.number}>
+            <li className="step panel" key={step.number}>
               <span className="step__number" aria-hidden="true">{step.number}</span>
               <h3 className="step__title">{step.title}</h3>
               <p>{step.text}</p>

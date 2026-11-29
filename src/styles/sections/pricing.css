@@ -67,12 +67,23 @@
   font-size: var(--fs-body-sm);
 }
 
+.rate-card__list-label {
+  margin-top: auto;
+  padding-top: var(--space-7);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--fs-overline);
+  font-weight: var(--fw-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-feature-settings: "case" 1;
+}
+
 .rate-card__cities {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-6);
+  margin-top: var(--space-3);
 }
 
 /* City page links as compact rounded-rectangle tags. */

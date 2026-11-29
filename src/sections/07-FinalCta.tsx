@@ -33,11 +33,11 @@ export default function FinalCta() {
 
   return (
     <>
-      <section className="final-cta" id="book" aria-labelledby="final-cta-title">
-        <div className="final-cta__media">
-          <Photo photo={photos.closing} className="final-cta__image" sizes="(max-width: 820px) 100vw, 108vw" />
-        </div>
+      <section className="final-cta section" id="book" aria-labelledby="final-cta-title">
         <div className="container final-cta__layout">
+          <figure className="final-cta__media frame">
+            <Photo photo={photos.closing} className="final-cta__image" sizes="(max-width: 820px) 100vw, 45vw" />
+          </figure>
           <div className="final-cta__content">
             <p className="eyebrow">{copy.eyebrow}</p>
             <h2 id="final-cta-title" className="section-title final-cta__title">

@@ -298,14 +298,8 @@
 
   /* Photography: one grade for every frame; scrims only where text meets a photo. */
   --photo-filter: saturate(0.92) contrast(1.04);
-  --scrim-0: rgb(0 0 0 / 0);
-  --scrim-55: rgb(0 0 0 / 0.55);
-  --scrim-80: rgb(0 0 0 / 0.80);
   --bg-header: rgb(0 0 0 / 0.82);
   --bg-overlay: rgb(0 0 0 / 0.96);
-  --g-photo-edge: linear-gradient(90deg, var(--bg-canvas) 0%, var(--scrim-55) 7%, var(--scrim-0) 20%);
-  --g-photo-headline: radial-gradient(70% 52% at 0% 32%, var(--scrim-80) 0%, var(--scrim-0) 100%);
-  --g-photo-floor: linear-gradient(0deg, var(--bg-canvas) 0%, var(--scrim-0) 16%);
 }
 
 @media (max-width: 820px) {

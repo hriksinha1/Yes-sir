@@ -42,6 +42,7 @@ export default function PricingCoverage() {
                 <p className="rate-card__note">
                   {copy.gst} · {copy.tierNote}
                 </p>
+                <p className="rate-card__list-label" aria-hidden="true">{copy.cityPagesLabel}</p>
                 <ul className="rate-card__cities" aria-label={copy.citiesTitle}>
                   {tier.cities.map((city) => (
                     <li key={city.slug}>
