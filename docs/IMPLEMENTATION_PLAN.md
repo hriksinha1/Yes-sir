@@ -125,7 +125,7 @@ Follow Architecture §12; keep the existing React/Vite project and evolve its si
 
 ## Phase 3 narrative and conversion update
 
-The homepage now follows the implemented order: Hero → Social proof → Problem → Value pillars → Services → Pricing/Coverage → How it works → FAQ → Final CTA/support. The update adds the problem framing, four value pillars, hero proof chips, city selection that highlights the matching pricing and coverage, collapsed supporting SEO copy, a consolidated closing CTA/support area, and a touch-only sticky mobile booking bar. The approved closing headline is “Your next hour is yours.” The city selector does not request geolocation.
+The homepage now follows the implemented order: Hero → Social proof → Problem → Value pillars → Services → Pricing/Coverage → How it works → FAQ → Final CTA/support. The update adds the problem framing, four value pillars, hero proof chips, city selection that highlights the matching pricing and coverage, collapsed supporting SEO copy, a consolidated closing CTA/support area, and a touch-only sticky mobile booking bar. The mobile bar uses a safe-area-aware bottom rail and scroll clearance so it does not expose partially covered copy. The approved closing headline is “Your next hour is yours.” The city selector does not request geolocation.
 
 Recognition uses only the Business Standard and ANI media assets whose source links match the published descriptions. Four other official-site award images were excluded because their imagery did not match their labels. The Figma reference previously available for inspection was a Zomato design, not a Yes Sir page; the original Figma file was not modified and was not treated as a visual source for this Yes Sir-specific phase.
 

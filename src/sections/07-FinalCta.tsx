@@ -31,10 +31,12 @@ function StickyBookingBar() {
   if (heroVisible || bookingVisible) return null
 
   return (
-    <a className="button button--gold sticky-booking" href={bookingUrl}>
-      {pageCopy.finalCta.bookingAction}
-      <Icon name="arrow" />
-    </a>
+    <div className="sticky-booking-bar">
+      <a className="button button--gold sticky-booking" href={bookingUrl}>
+        {pageCopy.finalCta.bookingAction}
+        <Icon name="arrow" />
+      </a>
+    </div>
   )
 }
 

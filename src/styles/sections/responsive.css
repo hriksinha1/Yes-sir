@@ -118,8 +118,8 @@
 }
 
 @media (max-width: 640px) {
-  body:has(.sticky-booking) {
-    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  body:has(.sticky-booking-bar) {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
   }
 
   .container {
@@ -470,13 +470,22 @@
     min-height: 54px;
   }
 
-  .sticky-booking {
+  .sticky-booking-bar {
     position: fixed;
     z-index: 20;
-    right: 16px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    left: 16px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border-default);
+    background: var(--bg-canvas);
+  }
+
+  .sticky-booking {
     display: inline-flex;
+    width: min(100%, 358px);
     min-height: 54px;
     justify-content: center;
   }
